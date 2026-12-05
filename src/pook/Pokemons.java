@@ -8,24 +8,33 @@ import javax.swing.JOptionPane;
 
 public abstract class Pokemons {
 	// ========== Attributes ========== //
-	private int hp;				// Pokemon's health
-	private int dmgOutput; 		// how much 'the pokemon deals damage 
-	private int dmgInput;  		// Incoming damage
-	private int evlLVL;	   		// Evolution points to get a new level
-	private int evlMULT;   		// Damage, health points and resistance multiplying
-	private int rst;	   		// Resistance against specific type of damage
-	private String type;   		// Pokemon's type
-	private String name;  		// Pokemon's name
-	private String evolution;	// Name of pokemon's evolution
-	private ImageIcon image;	// Image for the pokemon
+	protected int hp;					// Pokemon's health
+	protected int Basehp;				// Base value of hp
+	protected int dmgOutput; 			// how much 'the pokemon deals damage 
+	protected int BasedmgOutput; 		// Base value of dmgOutput
+	protected int SpecialdmgOutput; 	// how much 'the pokemon deals special damage 
+	protected int BaseSpecialDEF; 		// Base value of SpecialDEF
+	protected int SpecialDEF; 			// Resistance against special type of damage
+	protected int BaseSpecialdmgOutput; // Base value of SpecialdmgOutput
+	protected int LVL = 1;  			// Pokemon's level
+	protected int LVLpoints = 0;		// Level points to get a new level
+	protected int evlMULT;   			// Damage, health points and resistance multiplying
+	protected int DEF;	   				// Resistance against physical type of damage
+	protected int BaseDEF;	   			// Base value of DEF
+	protected String type;   			// Pokemon's type
+	protected String name;  			// Pokemon's name
+	//protected String Rarity;			// Pokemon's rarity
+	protected String evolution;			// Name of pokemon's evolution
+	protected ImageIcon image;			// Image for the pokemon
+	protected boolean isWet=false;		// Status effect
 	
 	// ========== Pokemons constructor ========== //
-	public Pokemons(int hp, int dmgOutput, int dmgInput, int evlLVL, int rst, int rstElectricity, String type, String name, String evolution, String way) {
-	    this.hp = hp;
-	    this.dmgOutput = dmgOutput;
-	    this.dmgInput = dmgInput;
-	    this.evlLVL = evlLVL;
-	    this.rst = rst;
+	public Pokemons(int hp,int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type, String name, String evolution, String way) {
+		Basehp = this.hp = hp;
+	    LVL = lvl;
+	    BasedmgOutput = this.dmgOutput = dmgOutput;
+	    BaseSpecialdmgOutput = SpecialdmgOutput = sDMGOutput;
+	    BaseDEF = DEF = def;
 	    this.type = type;
 	    this.name = name;
 	    this.evolution = evolution;
@@ -36,8 +45,10 @@ public abstract class Pokemons {
 
 
 	// ========== Abstract methods ========== //
-	public abstract void attack();  // Pocket monster will attack with its type of damage
-	public abstract void injured(); // Uses specific pokemon's sound when injured and calculate incoming damage
+	public abstract double attack(int def); // Pocket monster will attack with its type of damage
+	public abstract double injured(double damage);  				// Uses specific pokemon's sound when injured and calculate incoming damage
+	public abstract void showInfo(); 								// Shows actual information about the pokemon
+	
 	
 	
 	
@@ -45,12 +56,35 @@ public abstract class Pokemons {
 	// ========== evolve ========== //
 	public void evolve() {
 		JOptionPane.showMessageDialog(null, "Your pokemon has been evolved!");
-		}// evolve
+	}// evolve
 
 	// ========== FreePokemon ========== // 
 	public void FreePokemon() {
-		
+		JOptionPane.showMessageDialog(null, getName() + " was released from your team!"
+													  + "\nBye bye " + getName() + "!");
 	}// FreePokemon
+	
+	// ========== lvlProgress ========== //
+	public void lvlProgress() {
+		double x = Math.pow(LVL, 3);
+		double x2 = Math.pow(LVL + 1, 3);
+		JOptionPane.showMessageDialog(null, "LVL points to level up " + LVL + " ===> " + (LVL+1) + ": \n" + (x2 - x));
+	}// lvlProgress
+	
+	// ========== lvlUp ========== //
+	public void lvlUp() {
+		LVL++;
+		hp += StatUp(Basehp);
+		dmgOutput += StatUp(BasedmgOutput);
+		SpecialdmgOutput += StatUp(BaseSpecialdmgOutput);
+		DEF += StatUp(BaseDEF);
+		SpecialDEF += StatUp(BaseSpecialDEF);
+	}//lvlUp
+	
+	// ========== StatUp ========== //
+	public int StatUp(int base) {
+		return (base * LVL) / 50;
+	}// StatUp
 	
 	// ========== makeAnImage ========== // 
 	public ImageIcon makeAnImage(String way) {
@@ -69,16 +103,20 @@ public abstract class Pokemons {
 	
 	
 	
-	
 	//get related methods
 	// ========== getHP ========== //
 	public int getHP() 		{return hp;}	   // getHP
 	// ========== getDMG ========== //
 	public int getDMG() 	{return dmgOutput;}// getDMG
+	// ========== getHP ========== //
+	public int getevlLVL() 	{return LVL;}      // getevlLVL
+	// ========== getDMG ========== //
+	public double getDEF() 	{return DEF;}	   // getRST
 	// ========== getName ========== //
 	public String getName() {return name;}	   // getName
 	// ========== getType ========== //
 	public String getType() {return type;}	   // getType
 	// ========== getEVL ========== //
 	public String getEVL() 	{return evolution;}// getEVL
+
 }// class

@@ -1,9 +1,28 @@
 package pook;
 
-public class DMG_Booster {
+public abstract class DMG_Booster {
+	// ========== Attributes ========== //
+	private int multiplier;  // Item's multiplying booster
+	private String ItemName; // Item's name
+	
+	// ========== DMG_Booster constructor ========== //
+	public DMG_Booster(String name, int hp, int mult) {
+		ItemName  = name;
+		multiplier = mult;
+	}// DMG_Booster constructor
 
-	public DMG_Booster() {
-		// TODO Auto-generated constructor stub
-	}
-
-}
+	
+	
+	// ========== Abstract methods ========== //
+	public abstract void effect(); // Applies item's effect on the pokemon  
+	
+	
+	// Regular methods	
+	// get related methods
+		// ========== getHP ========== //
+		public String getMedName() {return ItemName;}   // getHP
+		// ========== getDMG ========== //
+		public int getMult() 	   {return multiplier;} // getMult
+		// ========== getDMG ========== //
+	
+}// class

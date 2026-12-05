@@ -1,19 +1,20 @@
 package pook;
 
+import java.awt.Image;
+import java.net.URL;
+
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public abstract class PokeBalls {
 	// ========== Attributes ========== //
-	private int restore_hp;
-	private int multiplier;
-	private String ItemName;
-	
-	// ========== HP_Item constructor ========== //
-	public PokeBalls(String name, int hp, int mult) {
-		ItemName  = name;
-		restore_hp = hp;
-		multiplier = mult;
-	}// HP_Item constructor
+	private int ball_lvl;		// Level of the pokeball (the higher level, the higher chance to get powerful pokemon)
+	private ImageIcon image;	// Image for the PokeBall
+	// ========== PokeBalls constructor ========== //
+	public PokeBalls(int lvl, String way) {
+		ball_lvl = lvl;
+		image = makeAnImage(way);
+	}// PokeBalls constructor
 
 	
 	
@@ -22,11 +23,23 @@ public abstract class PokeBalls {
 	
 	
 	// Regular methods
-	// ========== heal ========== //
-	public void heal() {
-		JOptionPane.showMessageDialog(null, "Your pokemon has been healed!");
-	}// heal
+	// ========== makeAnImage ========== // 
+		public ImageIcon makeAnImage(String way) {
+				if(!way.endsWith(".jpg")) {
+					way += ".jpg";
+				}
+				URL Resource = getClass().getResource("/images/" + way);
+				if(Resource != null) {
+					return new ImageIcon(new ImageIcon(Resource).getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH));
+				} else {
+					JOptionPane.showMessageDialog(null, "Can not find any images: " + way, "Warning", JOptionPane.WARNING_MESSAGE);
+					return null;
+				}
+		}// makeAnImage	
 	
-	
+		
+		//get related methods
+		// ========== getHP ========== //
+		public int getLVL() {return ball_lvl;}	// getHP
 	
 }// class

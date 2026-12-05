@@ -1,7 +1,5 @@
 package pook;
 
-import javax.swing.JOptionPane;
-
 public abstract class HP_Item {
 	// ========== Attributes ========== //
 	private int restore_hp;
@@ -21,12 +19,13 @@ public abstract class HP_Item {
 	public abstract void effect(); // Applies item's effect on the pokemon  
 	
 	
-	// Regular methods
-	// ========== heal ========== //
-	public void heal() {
-		JOptionPane.showMessageDialog(null, "Your pokemon has been healed!");
-	}// heal
-	
-	
+	// Regular methods	
+	// get related methods
+		// ========== getHP ========== //
+		public String getMedName() {return ItemName;}   // getHP
+		// ========== getDMG ========== //
+		public int getMult() 	   {return multiplier;} // getMult
+		// ========== getDMG ========== //
+		public int getRestoreHP()  {return restore_hp;} // getRestoreHP
 	
 }// class

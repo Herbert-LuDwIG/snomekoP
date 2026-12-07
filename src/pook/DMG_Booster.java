@@ -4,6 +4,7 @@ public abstract class DMG_Booster {
 	// ========== Attributes ========== //
 	private int multiplier;  // Item's multiplying booster
 	private String ItemName; // Item's name
+	private int duration;    // Item's duration
 	
 	// ========== DMG_Booster constructor ========== //
 	public DMG_Booster(String name, int hp, int mult) {

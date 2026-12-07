@@ -22,10 +22,9 @@ public class ElectricP extends Pokemons {
 	// @Override methods
 		@Override // Calculates the damage output
 		public double attack(int def) {
-			double damage = (((2.0 * LVL / 5 + 2)* dmgOutput / def) / 50) * 1.5 + 2;   // Formula for damage calculation 
-			double random = 0.85 + Math.random() * 0.15;						 // From 0.85 to 1
-			System.out.println(Math.ceil(damage * random));
-			return Math.floor(damage * random);									 // Damage * random
+			double damage = (((2.0 * LVL / 5 + 2)* dmgOutput / def) / 50) * 1.5 + 2;  // Formula for damage calculation 
+			double random = 0.85 + Math.random() * 0.15;						 	  // From 0.85 to 1
+			return Math.floor(damage * random);									 	  // Damage * random
 		}// attack
 		// ----------------------------------------------------------------------//
 		@Override // Uses sound when the pokemon is injured
@@ -40,7 +39,7 @@ public class ElectricP extends Pokemons {
 		        clip.start();
 		    } catch (Exception e) {
 		        e.printStackTrace();
-		    }
+		    }// try...catch
 		    
 		    return hp;
 		}// injured 

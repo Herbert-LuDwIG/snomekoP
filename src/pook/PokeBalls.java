@@ -6,20 +6,19 @@ import java.net.URL;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
-public abstract class PokeBalls {
+public class PokeBalls {
 	// ========== Attributes ========== //
-	private int ball_lvl;		// Level of the pokeball (the higher level, the higher chance to get powerful pokemon)
-	private ImageIcon image;	// Image for the PokeBall
+	protected static double ball_chances;		// 1 - 255
+	protected ImageIcon image;			// Image for the PokeBall
+	
+	
+	
 	// ========== PokeBalls constructor ========== //
-	public PokeBalls(int lvl, String way) {
-		ball_lvl = lvl;
+	public PokeBalls(double chances, String way) {
+		ball_chances = chances;
 		image = makeAnImage(way);
 	}// PokeBalls constructor
-
 	
-	
-	// ========== Abstract methods ========== //
-	public abstract void effect(); // Applies item's effect on the pokemon  
 	
 	
 	// Regular methods
@@ -35,11 +34,32 @@ public abstract class PokeBalls {
 					JOptionPane.showMessageDialog(null, "Can not find any images: " + way, "Warning", JOptionPane.WARNING_MESSAGE);
 					return null;
 				}
-		}// makeAnImage	
+		}// makeAnImage
+		
+		
+	// ========== catchThePokemon ========== //
+	public static double catchThePokemon(int maxhp, int currenthp, int times) {
+		double a = ((3.0 * maxhp - 2.0 * currenthp) * ball_chances) / (3.0 * maxhp);
+		double p = Math.pow((a / 225.0), 0.75);
+		
+		if(a >= 255.0) {
+			System.out.println("odd: 1.0");
+			return 1.0;
+		}
+		
+		double odd = 1.0 - Math.pow(1.0 - p, times);
+		System.out.println(Pokedatnis.df1.format(odd));
+		System.out.println("odd: " + odd);
+		return odd;
+	}// catchThePokemon
+		
+	
+	
+	//get related methods
+	// ========== getChances ========== //
+	public double getChances() {return ball_chances;}	// getChances
+	
 	
 		
-		//get related methods
-		// ========== getHP ========== //
-		public int getLVL() {return ball_lvl;}	// getHP
-	
+		
 }// class

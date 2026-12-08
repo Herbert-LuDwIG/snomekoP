@@ -2,14 +2,14 @@ package pook;
 
 public abstract class DMG_Booster {
 	// ========== Attributes ========== //
-	private int multiplier;  // Item's multiplying booster
+	private int bonus;  // Item's multiplying booster
 	private String ItemName; // Item's name
 	private int duration;    // Item's duration
 	
 	// ========== DMG_Booster constructor ========== //
 	public DMG_Booster(String name, int hp, int mult) {
-		ItemName  = name;
-		multiplier = mult;
+		ItemName = name;
+		bonus = mult;
 	}// DMG_Booster constructor
 
 	
@@ -23,7 +23,7 @@ public abstract class DMG_Booster {
 		// ========== getHP ========== //
 		public String getMedName() {return ItemName;}   // getHP
 		// ========== getDMG ========== //
-		public int getMult() 	   {return multiplier;} // getMult
+		public int getBonus() 	   {return bonus;} 		// getBonus
 		// ========== getDMG ========== //
-	
+		public int getDuration()   {return duration;} 	// getDuration
 }// class

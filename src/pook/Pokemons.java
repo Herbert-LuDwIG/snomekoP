@@ -9,10 +9,11 @@ import javax.swing.JOptionPane;
 public abstract class Pokemons {
 	// ========== Attributes ========== //
 	protected int hp;					// Pokemon's health
+	protected int Maxhp;				// Pokemon's max hp
 	protected int Basehp;				// Base value of hp
-	protected int dmgOutput; 			// how much 'the pokemon deals damage 
+	protected int dmgOutput; 			// Pokemon's damage 
 	protected int BasedmgOutput; 		// Base value of dmgOutput
-	protected int SpecialdmgOutput; 	// how much 'the pokemon deals special damage 
+	protected int SpecialdmgOutput; 	// Pokemon's special damage 
 	protected int BaseSpecialDEF; 		// Base value of SpecialDEF
 	protected int SpecialDEF; 			// Resistance against special type of damage
 	protected int BaseSpecialdmgOutput; // Base value of SpecialdmgOutput
@@ -21,23 +22,25 @@ public abstract class Pokemons {
 	protected int evlMULT;   			// Damage, health points and resistance multiplying
 	protected int DEF;	   				// Resistance against physical type of damage
 	protected int BaseDEF;	   			// Base value of DEF
-	protected String type;   			// Pokemon's type
+	protected String type;   			// Pokemon's type (Electrical, Grass, Fire, Water)
 	protected String name;  			// Pokemon's name
-	//protected String Rarity;			// Pokemon's rarity
-	protected String evolution;			// Name of pokemon's evolution
+	protected String Rarity;			// Pokemon's rarity (Common, Rare, Epic, Legendary)
+	//protected String evolution;			// Name of pokemon's evolution
 	protected ImageIcon image;			// Image for the pokemon
 	protected boolean isWet=false;		// Status effect
 	
 	// ========== Pokemons constructor ========== //
-	public Pokemons(int hp,int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type, String name, String evolution, String way) {
+	public Pokemons(int hp,int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type, String name, String way, String Rarity, int maxhp) {
 		Basehp = this.hp = hp;
+		Maxhp = maxhp;
 	    LVL = lvl;
 	    BasedmgOutput = this.dmgOutput = dmgOutput;
 	    BaseSpecialdmgOutput = SpecialdmgOutput = sDMGOutput;
 	    BaseDEF = DEF = def;
 	    this.type = type;
 	    this.name = name;
-	    this.evolution = evolution;
+	    //this.evolution = evolution;
+	    this.Rarity = Rarity;
 	    image = makeAnImage(way);
 	} // Pokemons constructor
 
@@ -45,8 +48,8 @@ public abstract class Pokemons {
 
 
 	// ========== Abstract methods ========== //
-	public abstract double attack(int def); // Pocket monster will attack with its type of damage
-	public abstract double injured(double damage);  				// Uses specific pokemon's sound when injured and calculate incoming damage
+	public abstract double attack(int def); 						// Pocket monster will attack with its ability
+	public abstract double injured(double damage);  				// Uses sound when pokemon is injured and calculates incoming damage
 	public abstract void showInfo(); 								// Shows actual information about the pokemon
 	
 	
@@ -74,7 +77,7 @@ public abstract class Pokemons {
 	// ========== lvlUp ========== //
 	public void lvlUp() {
 		LVL++;
-		hp += StatUp(Basehp);
+		Maxhp += StatUp(Basehp);
 		dmgOutput += StatUp(BasedmgOutput);
 		SpecialdmgOutput += StatUp(BaseSpecialdmgOutput);
 		DEF += StatUp(BaseDEF);
@@ -116,7 +119,9 @@ public abstract class Pokemons {
 	public String getName() {return name;}	   // getName
 	// ========== getType ========== //
 	public String getType() {return type;}	   // getType
+	
+	
 	// ========== getEVL ========== //
-	public String getEVL() 	{return evolution;}// getEVL
+	//public String getEVL() 	{return evolution;}// getEVL
 
 }// class

@@ -13,8 +13,8 @@ public class ElectricP extends Pokemons {
 	
 	// ========== ElectricP constructor ========== //
 	public ElectricP(int hp, int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type, String name,
-			String evolution, String way) {
-		super(hp, lvl, dmgOutput, sDMGOutput, def, sDEF, type, name, evolution, way);
+			String way, String rarity,int maxhp) {
+		super(hp, lvl, dmgOutput, sDMGOutput, def, sDEF, type, name, way, rarity, maxhp);
 		SpecialDMG = sDMGOutput;
 		SpecialDEF = sDEF;
 	}// ElectricP constructor

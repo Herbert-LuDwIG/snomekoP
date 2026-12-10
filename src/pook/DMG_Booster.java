@@ -23,4 +23,8 @@ public abstract class DMG_Booster {
 		public String getDMGName() {return ItemName;}   // getDMGName
 		// ========== getBonus ========== //
 		public double getBonus()   {return bonus;} 		// getBonus
+		
+	
+		
+		
 }// class

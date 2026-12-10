@@ -32,11 +32,8 @@ public abstract class Pokemons {
 	protected ImageIcon image;						 // Image for the pokemon
 	private String status;							 // Pokemon's status effect
 	private boolean inFight = false;				 // Is the pokemon in the fight
-	private String[][] abilities = new String[3][2]; // Contains pokemon's abilities and abilities' damage
-	private String[] abilitiesType = new String[3];	 // Contains type of abilities (Electrical, Grass, Fire, Water)
-	
-	//private int evlMULT;   							// Damage, health points and resistance multiplying
-	//private String evolution;			// Name of pokemon's evolution
+	private String[][] abilities; 					 // Contains pokemon's abilities and abilities' damage
+	private String[] abilitiesType;	  				 // Contains type of abilities (Electrical, Grass, Fire, Water)
 	
 	
 	
@@ -45,8 +42,7 @@ public abstract class Pokemons {
 		Vuln = vuln;
 		UnVuln = unVuln;
 	    status = "None";
-		Basehp = this.hp = hp;
-		Maxhp = hp;
+		Maxhp = Basehp = this.hp = hp;
 	    LVL = lvl;
 	    BasedmgOutput = this.dmgOutput = dmgOutput;
 	    BaseSpecialdmgOutput = SpecialdmgOutput = sDMGOutput;
@@ -207,37 +203,42 @@ public abstract class Pokemons {
 	
 	//get related methods
 	// ========== getHP ========== //
-	public int getHP() 		{return hp;}	    			// getHP
+	public int getHP() 		{return hp;}	    			  // getHP
 	// ========== getHP ========== //
-	public int getMaxHP() 		{return Maxhp;}	    		// getMaxHP
+	public int getMaxHP() 		{return Maxhp;}	    		  // getMaxHP
 	// ========== getDMG ========== //
-	public int getDMG() 	{return dmgOutput;} 			// getDMG
+	public int getDMG() 	{return dmgOutput;} 			  // getDMG
 	// ========== getLVL ========== //
-	public int getLVL() 	{return LVL;}       			// getlLVL
+	public int getLVL() 	{return LVL;}       			  // getlLVL
 	// ========== getLVL ========== //
-	public int getLVLpoints() 	{return LVLpoints;}      	// getLVLpoints
+	public int getLVLpoints() 	{return LVLpoints;}      	  // getLVLpoints
 	// ========== getDEF ========== //
-	public int getDEF() 	{return DEF;}	    			// getDEF
+	public int getDEF() 	{return DEF;}	    			  // getDEF
 	// ========== getName ========== //
-	public String getName() {return name;}	    			// getName
+	public String getName() {return name;}	    			  // getName
 	// ========== getType ========== //
-	public String getType() {return type;}	    			// getType
+	public String getType() {return type;}	    			  // getType
 	// ========== getStatus ========== //
-	public String getStatus() {return status;}  			// getStatus
+	public String getStatus() {return status;}  			  // getStatus
 	// ========== getSpecialDMG ========== //
-	public int getSpecialDMG()  {return SpecialdmgOutput;}	// getSpecialDMG
+	public int getSpecialDMG()  {return SpecialdmgOutput;}	  // getSpecialDMG
 	// ========== getSpecialDEF ========== //
-	public int getSpecialDEF()  {return SpecialDEF;}		// getSpecialDEF
+	public int getSpecialDEF()  {return SpecialDEF;}		  // getSpecialDEF
 	// ========== getVuln ========== //
-	public String getVuln()     {return Vuln;}				// getVuln
+	public String getVuln()     {return Vuln;}				  // getVuln
 	// ========== getUnVuln ========== //
-	public String getUnVuln()   {return UnVuln;}			// getUnVuln
+	public String getUnVuln()   {return UnVuln;}			  // getUnVuln
 	// ========== getImage ========== //
-	public ImageIcon getImage() {return image;}				// getImage
+	public ImageIcon getImage() {return image;}				  // getImage
 	// ========== getRarity ========== //
-	public String getRarity() {return Rarity;}				// getRarity
+	public String getRarity() {return Rarity;}				  // getRarity
 	// ========== getRarity ========== //
-	public boolean getFight() {return inFight;}				// getFight
+	public boolean getFight() {return inFight;}				  // getFight
+	// ========== getAbilities ==========
+	public String[][] getAbilities(){return abilities;}		  // getAbilities
+	// ========== getAbilities ==========
+	public String[] getAbilitiesType(){return abilitiesType;} // getAbilities
+	
 	
 	
 	//set related methods

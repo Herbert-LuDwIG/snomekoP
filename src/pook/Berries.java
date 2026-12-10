@@ -19,11 +19,13 @@ public class Berries extends HP_Item {
 		int before = pokemon.getHP();
 	    pokemon.setHP(Math.min(pokemon.getMaxHP(), pokemon.getHP() + restHP));
 	    JOptionPane.showMessageDialog(null, pokemon.getName() + " ate " + MedName + "!\nYummy!\nRestored health points: " + (pokemon.getHP() - before), "A " + MedName + " was eaten!", JOptionPane.INFORMATION_MESSAGE); 
+	  
 	  } else if(pokemon.getHP() == pokemon.getMaxHP()){
-		  JOptionPane.showMessageDialog(null, pokemon.getName() + " doesn't need a medical attention!", "", JOptionPane.WARNING_MESSAGE);
+		  JOptionPane.showMessageDialog(null, pokemon.getName() + " doesn't need a medical attention!", "Oh no!", JOptionPane.WARNING_MESSAGE);
+	  
 	  } else if(pokemon.getHP() <= 0) {
-		  JOptionPane.showMessageDialog(null, pokemon.getName() + " needs a special item!", "", JOptionPane.WARNING_MESSAGE);
+		  JOptionPane.showMessageDialog(null, pokemon.getName() + " needs a special item!", "Oh no!", JOptionPane.WARNING_MESSAGE);
 	  }
-	}// resoreHP
+	}// effect
 
 }// class

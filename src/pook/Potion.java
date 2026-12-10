@@ -6,12 +6,12 @@ public class Potion extends HP_Item {
 	private int restHP;
 	private String MedName;
 	
-	// ========== Berries construct ========== //
+	// ========== Potion construct ========== //
 	public Potion(String name, int restorehp) {
 		super(name, restorehp);
 		restHP = restorehp;
 		MedName = name;
-	}// Berries construct
+	}// Potion construct
 
 	@Override
 	public void effect(Pokemons pokemon) {

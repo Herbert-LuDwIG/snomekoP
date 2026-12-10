@@ -2,27 +2,29 @@ package pook;
 
 import javax.swing.JOptionPane;
 
-public class DamageItemSimple extends DMG_Booster {
+public class Damage_Item_Simple extends DMG_Booster {
 	// ========== Attributes ========== //
 	private double bonus;  	 // Item's multiplying booster
 	private String ItemName; // Item's name
 	
 	
-	public DamageItemSimple(String name, double mult) {
+	
+	// =========== Damage_Item_Simple constructor ========== //
+	public Damage_Item_Simple(String name, double mult) {
 		super(name, mult);
 		bonus = mult;
 		ItemName = name;
-	}
+	}// Damage_Item_Simple constructor
 
+	
+	
 	@Override
 	public void effect(Pokemons pokemon) {
 		if(pokemon.getFight()) {// if getFight == true
 			pokemon.setDMG((int) Math.ceil(pokemon.getDMG() * bonus));
+			JOptionPane.showMessageDialog(null, pokemon.getName() + "'s power is growing up!", ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE);
 		} else {
 			JOptionPane.showMessageDialog(null, pokemon.getName() + " is not in a fight at the moment!", "Warning", JOptionPane.WARNING_MESSAGE);
 		}// if...else
 	}// effect
-
-	
-	
 }// class

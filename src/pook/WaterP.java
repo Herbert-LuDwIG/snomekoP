@@ -17,9 +17,15 @@ public class WaterP extends Pokemons {
 	
 	
 	@Override
+	// ========== evolve ========== //
 	public void evolve(Pokemons pokemon) {
-		// TODO Auto-generated method stub
-		
-	}
+			
+	}// evolve
+	
+	
+	// ========== getVuln2 ========== //
+	public String getVuln2()     {return Vuln2;}	// getVuln2
+	// ========== getUnVuln2 ========== //
+	public String getUnVuln2()   {return UnVuln2;}  // getUnVuln2
 
 }

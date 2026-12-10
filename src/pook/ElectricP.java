@@ -44,5 +44,4 @@ public class ElectricP extends Pokemons {
 			        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)",
 			        "Evolution!", JOptionPane.INFORMATION_MESSAGE, image2);
 		}// evolve
-		
-}
+}// class

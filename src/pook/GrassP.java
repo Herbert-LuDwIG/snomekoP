@@ -14,9 +14,12 @@ public class GrassP extends Pokemons {
 	
 
 	@Override
+	// ========== evolve ========== //
 	public void evolve(Pokemons pokemon) {
-		// TODO Auto-generated method stub
-		
-	}
+			
+	}// evolve
+
 	
-}
+	// ========== getUnVuln2 ========== //
+	public String getUnVuln2()   {return UnVuln2;}  // getUnVuln2
+}// class

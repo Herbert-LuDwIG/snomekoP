@@ -5,25 +5,47 @@ import javax.swing.JOptionPane;
 public class Reviver extends HP_Item {
 	//private int restHP;
 	private String ItemName;
+	private double bonusDMG, bonusDEF;
 	
-	// ========== Berries construct ========== //
+	
+	// ========== Reviver construct ========== //
 	public Reviver(String name, int restorehp) {
 		super(name, restorehp);
 		ItemName = name;
-	}// Berries construct
+	}// Reviver construct
 
+	
+	// ========== Reviver construct ========== //
+	public Reviver(String name, int restorehp, double bonusDMG, double bonusDEF) {
+		super(name, restorehp);
+		ItemName = name;
+		this.bonusDMG = bonusDMG;
+		this.bonusDEF = bonusDEF;
+	}// Reviver construct
+	
+	
 	@Override
 	public void effect(Pokemons pokemon) {
-		  if(pokemon.getHP() <= 0) {
+		  if(pokemon.getHP() <= 0 && ItemName.equals("Reviver")) {
 		    pokemon.setHP(pokemon.getMaxHP());
 		    JOptionPane.showMessageDialog(null, "A bright light shines around " + pokemon.getName(), "A " + ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE); 
-		    JOptionPane.showMessageDialog(null, pokemon.getName() + " back in action and is very angry!"); 
-		  } else {
-			  JOptionPane.showMessageDialog(null, pokemon.getName() + " still standing!", "", JOptionPane.WARNING_MESSAGE);
+		    JOptionPane.showMessageDialog(null, pokemon.getName() + " is back!"); 
+		  // ----------------------------------------------------------------------------------------------------------------------------------------------------------- // if pokemon.getHP() <= 0 && ItemName.equals("Reviver")
+		  } else if(pokemon.getFight() && pokemon.getHP() <= 0 && ItemName.equals("Rejuvinator")){
+			  pokemon.setHP(pokemon.getMaxHP());
+			  pokemon.setDMG((int) Math.ceil(pokemon.getDMG() * bonusDMG));
+			  pokemon.setDEF((int) Math.floor(pokemon.getDEF() * bonusDEF));
+			  JOptionPane.showMessageDialog(null, "A bright light shines around " + pokemon.getName(), "A " + ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE); 
+			  JOptionPane.showMessageDialog(null, pokemon.getName() + " is back and full of power!");   
+		  // ----------------------------------------------------------------------------------------------------------------------------------------------------------- // pokemon.getFight() && pokemon.getHP() <= 0 && ItemName.equals("Rejuvinator")
+		  } else if(!pokemon.getFight() && pokemon.getHP() <= 0 && ItemName.equals("Rejuvinator")) {
+			  pokemon.setHP(pokemon.getMaxHP());
+			  JOptionPane.showMessageDialog(null, "A bright light shines around " + pokemon.getName(), "A " + ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE); 
+			  JOptionPane.showMessageDialog(null, pokemon.getName() + " is back but without any blessing");
+		  // ----------------------------------------------------------------------------------------------------------------------------------------------------------- // !pokemon.getFight() && pokemon.getHP() <= 0 && ItemName.equals("Rejuvinator")
+		  } else if(pokemon.getHP() == pokemon.getMaxHP()) {
+			     JOptionPane.showMessageDialog(null, pokemon.getName() + " still standing!", "", JOptionPane.WARNING_MESSAGE);
 		  }
-		    
-		}// resoreHP
-
-	
-	
+		  // ----------------------------------------------------------------------------------------------------------------------------------------------------------- // if pokemon.getHP() <= 0 && ItemName.equals("Reviver")
+	}// effect
 }// class

@@ -2,8 +2,6 @@ package pook;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -27,9 +25,10 @@ public class Pokedatnis {
 	
 	// ========== main ========== //
 	public void main(String[] args) {
+		/*
 		String[][] str = null;
 		String[] str2 = null;
-		/*
+		
 		Pokemons pokemon = new ElectricP(12, 1, 5, 10, 10, 20, "Electric", "Pikachu", "pikachu", "Common", str, str2, "E;leel", "daw");
 		pokemon.showInfo();
 		pokemon.evolve(pokemon);
@@ -287,7 +286,7 @@ public class Pokedatnis {
 					 JOptionPane.showMessageDialog(null, berrie.getMedName() + " was added to your inventory!");
 					 pHPItem.add(berrie);
 					} else {
-					 berrie2 = new DamageItemSimple("Spicy Berrie", 1.1); // 10%
+					 berrie2 = new Damage_Item_Simple("Spicy Berrie", 1.1); // 10%
 					 JOptionPane.showMessageDialog(null, berrie2.getDMGName() + " was added to your inventory!");
 					 pDMGItem.add(berrie2);
 					}// if...else if...else
@@ -409,51 +408,76 @@ public class Pokedatnis {
 		
 		// ========== HealArray =========== //
 		public void HealArray() {
-			int green = 0, red = 0, reviver = 0, rejuvinator = 0;
+			int green = 0, red = 0, reviver = 0, rejuvinator = 0, potion = 0, mPotion = 0, gPotion = 0, applePie = 0;
 
 			for (int i = 0; i < pHPItem.size(); i++) {
 			    switch (pHPItem.get(i).getMedName()) {
-			        case "Green Berrie": green++; 		break;
-			        case "Red Berrie":   red++;   		break;
-			        case "Reviver":   	 reviver++;     break;
-			        case "Rejuvinator":  rejuvinator++; break;
+			        case "Green Berrie":  green++; 		 break;
+			        case "Red Berrie":    red++;   		 break;
+			        case "Reviver":   	  reviver++;     break;
+			        case "Rejuvinator":   rejuvinator++; break;
+			        case "Small Potion":  potion++; 	 break;
+			        case "Great Potion":  gPotion++;	 break;
+			        case "Master Potion": mPotion++;     break;
+			        case "Apple Pie":     applePie++;	 break;
 			    }// switch "pHPItem.get(i).getMedName()"
 			}// i < pHPItem.size();
 
 			String str = "";
-			if (green > 0) 		 str += "Green Berrie: " + green + "x (+5 HP)\n";
-			if (red > 0)   		 str += "Red Berrie: " + red + "x (+10 HP)\n";
-			if (reviver > 0)   	 str += "Reviver: " + reviver + "x (revives pokemon)\n";
-			if (rejuvinator > 0) str += "Rejuvinator: " + rejuvinator + "x (revives pokemon +20% DMG in one battle)\n";
+			if (green > 0) str += "Green Berrie: " + green + "x (+5 HP)\n";
+			if (red > 0) str += "Red Berrie: " + red + "x (+10 HP)\n";
+			if (reviver > 0) str += "Reviver: " + reviver + "x (revives pokemon)\n";
+			if (rejuvinator > 0) str += "Rejuvinator: " + rejuvinator + "x (revives pokemon +20% DMG, +10% DEF)\n";
+			if (potion > 0) str += "Small Potion: " + potion + "x (+20 HP)\n";
+			if (gPotion > 0) str += "Great Potion: " + gPotion + "x (+50 HP)\n";
+			if (mPotion > 0) str += "Master Potion: " + mPotion + "x (+100 HP)\n";
+			if (applePie > 0) str += "Apple Pie: " + applePie + "x (+30 HP)\n";
 
 		    if (str.isEmpty()) {
 		    	JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
 		    } else {
 		        JOptionPane.showMessageDialog(null, str, "Healing items", JOptionPane.INFORMATION_MESSAGE);
-		    }
+		    }// if.else
 		}// HealArray
 		
 		
-		
+
 		// ========== DMGArray =========== //
 		public void DMGArray() {
-			int xAttack = 0, xSpecial = 0, champCrown = 0;
+		    int spicyBerrie = 0, xAttack = 0, champCrown = 0, thunderShard = 0, tsunami = 0, fireTornado = 0, poisonedSpike = 0;
 
-			for (int i = 0; i < pHPItem.size(); i++) {
-			    switch (pDMGItem.get(i).getDMGName()) {
-			        
-			    }// switch "pHPItem.get(i).getMedName()"
-			}// i < pHPItem.size();
+		    for (int i = 0; i < pDMGItem.size(); i++) {
 
-			String str = "";
+		        switch (pDMGItem.get(i).getDMGName()) {
 
+		            case "Spicy Berrie":  spicyBerrie++;  break;
+		            case "X Attack":      xAttack++;      break;
+		            case "Champ Crown":   champCrown++;   break;
+		            case "Thunder Shard": thunderShard++; break;
+		            case "Earth Mover":   tsunami++;   break;
+		            case "Fire Tornado":  fireTornado++;  break;
+		            case "Poisoned Spike": poisonedSpike++; break;
+
+		        }// switch "pDMGItem.get(i).getDMGName()"
+
+		    }// i < pDMGItem.size();
+
+		    String str = "";
+		    if (spicyBerrie > 0)   str += "Spicy Berrie: " + spicyBerrie + "x (+5 DMG)\n";
+		    if (xAttack > 0) 	   str += "X Attack: " + xAttack + "x (+20 DMG)\n";
+		    if (champCrown > 0)    str += "Champ Crown: " + champCrown + "x (+30 DMG +20 elemental DMG)\n";
+		    if (thunderShard > 0)  str += "Thunder Shard: " + thunderShard + "x (+20 electric DMG)\n";
+		    if (tsunami > 0)       str += "Tsunami: " + tsunami + "x (+30 water DMG)\n";
+		    if (fireTornado > 0)   str += "Fire Tornado: " + fireTornado + "x (+20 fire DMG)\n";
+		    if (poisonedSpike > 0) str += "Poisoned Spike: " + poisonedSpike + "x (+10 grass DMG)\n";
+
+		    
 		    if (str.isEmpty()) {
 		        JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
 		    } else {
 		        JOptionPane.showMessageDialog(null, str, "Damage boosters", JOptionPane.INFORMATION_MESSAGE);
 		    }
 		}// DMGArray
-	
 }// class
 	
 	

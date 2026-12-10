@@ -8,8 +8,8 @@ import javax.swing.JOptionPane;
 
 public class PokeBalls {
 	// ========== Attributes ========== //
-	protected static double ball_chances;		// 1 - 255
-	protected ImageIcon image;			// Image for the PokeBall
+	private double ball_chances;		// 1 - 255
+	private ImageIcon image;			// Image for a PokeBall
 	
 	
 	
@@ -38,8 +38,8 @@ public class PokeBalls {
 		
 		
 	// ========== catchThePokemon ========== //
-	public static double catchThePokemon(int maxhp, int currenthp, int times) {
-		double a = ((3.0 * maxhp - 2.0 * currenthp) * ball_chances) / (3.0 * maxhp);
+	public  double catchThePokemon(Pokemons enemy, int times) {
+		double a = ((3.0 * enemy.getMaxHP() - 2.0 * enemy.getHP()) * getChances()) / (3.0 * enemy.getMaxHP());
 		double p = Math.pow((a / 225.0), 0.75);
 		
 		if(a >= 255.0) {
@@ -58,7 +58,8 @@ public class PokeBalls {
 	//get related methods
 	// ========== getChances ========== //
 	public double getChances() {return ball_chances;}	// getChances
-	
+	// ========== getChances ========== //
+	public ImageIcon getImage() {return image;}	// getImage
 	
 		
 		

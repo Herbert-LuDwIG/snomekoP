@@ -11,8 +11,8 @@ import javax.swing.JOptionPane;
 
 public abstract class Pokemons {
 	// ========== Attributes ========== //
-	protected int hp;									 // Pokemon's health
-	protected int Maxhp;								 // Pokemon's max hp
+	private int hp;									 // Pokemon's health
+	private int Maxhp;								 // Pokemon's max hp
 	private int Basehp;								 // Base value of hp
 	private int dmgOutput; 							 // Pokemon's damage 
 	private int BasedmgOutput; 						 // Base value of dmgOutput
@@ -29,8 +29,9 @@ public abstract class Pokemons {
 	private String Rarity;							 // Pokemon's rarity (Common, Rare, Epic, Legendary)
 	private String Vuln;							 // Pokemon's weakness to a specific type of attack
 	private String UnVuln;							 // Pokemon's resistance to a specific type of attack;
-	private ImageIcon image;						 // Image for the pokemon
+	protected ImageIcon image;						 // Image for the pokemon
 	private String status;							 // Pokemon's status effect
+	private boolean inFight = false;				 // Is the pokemon in the fight
 	private String[][] abilities = new String[3][2]; // Contains pokemon's abilities and abilities' damage
 	private String[] abilitiesType = new String[3];	 // Contains type of abilities (Electrical, Grass, Fire, Water)
 	
@@ -57,30 +58,23 @@ public abstract class Pokemons {
 	   	this.abilitiesType = abilitiesType;
 	    this.Rarity = Rarity;
 	    
-	    image = makeAnImage(way);
-	    
+	    image = makeAnImage(way);  
 	} // Pokemons constructor
 
 
 
 
 	// ========== Abstract methods ========== //
-	public abstract double attack(int def); 		 // Pocket monster will attack with its ability
-	public abstract void showInfo(); 				 // Shows actual information about the pokemon
-	
+	//public abstract double attack(int def);   
+	//public abstract void showInfo(); 		  // Shows actual information about the pokemon
+	public abstract void evolve(Pokemons pokemon);			  // Evolution of pokemon
 	
 	
 	
 	// Regular methods
-	// ========== evolve ========== //
-	public void evolve() {
-		JOptionPane.showMessageDialog(null, "Your pokemon has been evolved!");
-	}// evolve
-
 	// ========== FreePokemon ========== // 
 	public void FreePokemon() {
-		JOptionPane.showMessageDialog(null, getName() + " was released from your team!"
-													  + "\nBye bye " + getName() + "!");
+		JOptionPane.showMessageDialog(null, getName() + " was released from your team!" + "\nBye bye " + getName() + "!");
 	}// FreePokemon
 	
 	// ========== lvlProgress ========== //
@@ -98,6 +92,12 @@ public abstract class Pokemons {
 		SpecialdmgOutput += StatUp(BaseSpecialdmgOutput);
 		DEF += StatUp(BaseDEF);
 		SpecialDEF += StatUp(BaseSpecialDEF);
+		
+		if(LVL >= 20) {
+			Rarity = "Epic";
+		} else if(LVL >= 40) {
+			Rarity = "Legendary";
+		}
 	}//lvlUp
 	
 	// ========== StatUp ========== //
@@ -174,10 +174,42 @@ public abstract class Pokemons {
 	    }// try...catch
 	}// damageSound
 	
+	// ========== attack ========== // Pocket monster will attack with its ability 
+	public double attack(int def, int DMGOutput) {
+        double damage = (((2.0 * getLVL() / 5 + 2) * DMGOutput / def) / 50) * 1.5 + 2;
+        double random = 0.85 + Math.random() * 0.15;
+        return Math.floor(damage * random);
+    }// attack
+	
+	// ========== showInfo ========== //
+	public void showInfo() {
+		JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
+											"\n Name: " + getName() + 
+											"\n ----------------------------" +
+											"\n Level: " + getLVL() + 
+											"\n ----------------------------" +
+											"\n Health Points: " + getHP() +
+											"\n ----------------------------" +
+											"\n Physical damage: " + getDMG() +
+											"\n ----------------------------" +
+											"\n Elemental damage: " + getSpecialDMG()  + " (" + getType() + ")" + 
+											"\n ----------------------------" +
+											"\n Elemental defense: " + getSpecialDEF() + " (" + getType() + ")" + 
+											"\n ----------------------------" +
+											"\n Defense: " + getDEF() + 
+											"\n ----------------------------" +
+											"\n Resistance (Elemental): " + getUnVuln() + 
+											"\n ----------------------------" +
+											"\n Vulnerabilities: " + getVuln(), "Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, getImage());
+										
+	}// showInfo
+	
 	
 	//get related methods
 	// ========== getHP ========== //
 	public int getHP() 		{return hp;}	    			// getHP
+	// ========== getHP ========== //
+	public int getMaxHP() 		{return Maxhp;}	    		// getMaxHP
 	// ========== getDMG ========== //
 	public int getDMG() 	{return dmgOutput;} 			// getDMG
 	// ========== getLVL ========== //
@@ -185,7 +217,7 @@ public abstract class Pokemons {
 	// ========== getLVL ========== //
 	public int getLVLpoints() 	{return LVLpoints;}      	// getLVLpoints
 	// ========== getDEF ========== //
-	public double getDEF() 	{return DEF;}	    			// getDEF
+	public int getDEF() 	{return DEF;}	    			// getDEF
 	// ========== getName ========== //
 	public String getName() {return name;}	    			// getName
 	// ========== getType ========== //
@@ -204,12 +236,36 @@ public abstract class Pokemons {
 	public ImageIcon getImage() {return image;}				// getImage
 	// ========== getRarity ========== //
 	public String getRarity() {return Rarity;}				// getRarity
+	// ========== getRarity ========== //
+	public boolean getFight() {return inFight;}				// getFight
+	
 	
 	//set related methods
 	// ========== setStatus ========== //
-	public void setStatus(String status) {this.status = status;} // setStatus
-	
-	// ========== getEVL ========== //
-	//public String getEVL() 	{return evolution;}// getEVL
-
+	public void setStatus(String status) {this.status = status;}   // setStatus
+	// ========== setHP ========== //
+	public void setHP(int hp) {this.hp = hp;} 					   // setHP
+	// ========== setHP ========== //
+	public void setMaxHP(int Maxhp) {this.Maxhp = Maxhp;} 		   // setMaxHP
+	// ========== setHP ========== //
+	public void setDEF(int DEF) {this.DEF = DEF;} 		 	 	   // setHP
+	// ========== setHP ========== //
+	public void setSpDEF(int sDEF) {this.SpecialDEF = sDEF;} 	   // setHP
+	// ========== setHP ========== //
+	public void setDMG(int DMG) {this.dmgOutput = DMG;} 		   // setHP
+	// ========== setHP ========== //
+	public void setSpDMG(int sDMG) {this.SpecialdmgOutput = sDMG;} // setHP
+	// ========== setImage ========= // 
+	public ImageIcon setImage(String way) {
+		if(!way.endsWith(".jpg")) {
+			way += ".jpg";
+		}
+		URL Resource = getClass().getResource("/images/" + way);
+		if(Resource != null) {
+			return new ImageIcon(new ImageIcon(Resource).getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH));
+		} else {
+			JOptionPane.showMessageDialog(null, "Can not find any images: " + way, "Warning", JOptionPane.WARNING_MESSAGE);
+			return null;
+		}
+	}// setImage
 }// class

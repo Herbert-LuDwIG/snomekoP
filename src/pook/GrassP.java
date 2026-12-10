@@ -11,16 +11,12 @@ public class GrassP extends Pokemons {
 	}// GrassP constructor
 	// vuln: fire | unvuln: grass, electrical
 	
-	@Override
-	public double attack(int def) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+	
 
 	@Override
-	public void showInfo() {
+	public void evolve(Pokemons pokemon) {
 		// TODO Auto-generated method stub
-
+		
 	}
-
+	
 }

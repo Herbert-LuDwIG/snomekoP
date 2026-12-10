@@ -2,12 +2,11 @@ package pook;
 
 public abstract class DMG_Booster {
 	// ========== Attributes ========== //
-	private int bonus;  // Item's multiplying booster
+	private double bonus;  	 // Item's multiplying booster
 	private String ItemName; // Item's name
-	private int duration;    // Item's duration
 	
 	// ========== DMG_Booster constructor ========== //
-	public DMG_Booster(String name, int hp, int mult) {
+	public DMG_Booster(String name, double mult) {
 		ItemName = name;
 		bonus = mult;
 	}// DMG_Booster constructor
@@ -15,15 +14,13 @@ public abstract class DMG_Booster {
 	
 	
 	// ========== Abstract methods ========== //
-	public abstract void effect(); // Applies item's effect on the pokemon  
+	public abstract void effect(Pokemons pokemon); // Applies item's effect on a pokemon  
 	
 	
 	// Regular methods	
 	// get related methods
-		// ========== getHP ========== //
-		public String getMedName() {return ItemName;}   // getHP
-		// ========== getDMG ========== //
-		public int getBonus() 	   {return bonus;} 		// getBonus
-		// ========== getDMG ========== //
-		public int getDuration()   {return duration;} 	// getDuration
+		// ========== getDMGName ========== //
+		public String getDMGName() {return ItemName;}   // getDMGName
+		// ========== getBonus ========== //
+		public double getBonus()   {return bonus;} 		// getBonus
 }// class

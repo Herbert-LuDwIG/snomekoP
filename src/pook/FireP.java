@@ -11,16 +11,14 @@ public class FireP extends Pokemons {
 	}// FireP constructor
 	// vuln: water | unvuln: fire, grass
 	
-	@Override
-	public double attack(int def) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+	
+
+	
 
 	@Override
-	public void showInfo() {
+	public void evolve(Pokemons pokemon) {
 		// TODO Auto-generated method stub
-
+		
 	}
 
 }

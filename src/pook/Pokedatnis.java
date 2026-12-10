@@ -2,6 +2,8 @@ package pook;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -16,16 +18,23 @@ public class Pokedatnis {
 	public static Scanner scan = new Scanner(System.in);
 	public static DecimalFormat df1 = new DecimalFormat( "#.##" );
 	public static Random rand = new Random();
-	public static ArrayList<Pokemons> 	    pObj  = new ArrayList<>(); // ArrayList for a pokemons
-	public static ArrayList<Pokemons> 	   pTeam  = new ArrayList<>(); // ArrayList to make a team
-	public static ArrayList<HP_Item> 	 pHPItem  = new ArrayList<>(); // ArrayList for a medical items
-	public static ArrayList<DMG_Booster> pDMGItem = new ArrayList<>(); // ArrayList for a damage items
-	public static ArrayList<PokeBalls>   PokeBall = new ArrayList<>(); // ArrayList for a pokeballs
+	public ArrayList<Pokemons> 	       pObj = new ArrayList<>(); // ArrayList for a pokemons
+	public ArrayList<Pokemons>		  pTeam = new ArrayList<>(); // Array to make a team
+	public ArrayList<HP_Item> 	 	pHPItem = new ArrayList<>(); // ArrayList for a medical items
+	public ArrayList<DMG_Booster>  pDMGItem = new ArrayList<>(); // ArrayList for a damage items
+	public ArrayList<PokeBalls>    PokeBall = new ArrayList<>(); // ArrayList for a pokeballs
 	public static int credits = 1500;
 	
 	// ========== main ========== //
-	public static void main(String[] args) {
-		
+	public void main(String[] args) {
+		String[][] str = null;
+		String[] str2 = null;
+		/*
+		Pokemons pokemon = new ElectricP(12, 1, 5, 10, 10, 20, "Electric", "Pikachu", "pikachu", "Common", str, str2, "E;leel", "daw");
+		pokemon.showInfo();
+		pokemon.evolve(pokemon);
+		pokemon.showInfo();
+		*/
 		
 		MapGenerating();
 		mapPrint(WorldMap);
@@ -143,67 +152,24 @@ public class Pokedatnis {
 		 
 		 
 		//================= rCTRL =================// Allows player to move
-			public static void rCTRL() {
-				String wasd;
-				//Random rand = new Random();
+		public void rCTRL() {
+			String wasd;
 			
-					do {
-					System.out.print("WASD = movement\nx - menu");
-				wasd = VirknesParbaude();
-				
-				
-				
-
-				switch (wasd) {
-				    case "w":
-				        if (rX > 0) {
-				            rX--;
-				             
-				            event(WorldMap[rX][rY]);
-				        }// if
-				        break;
-
-				    case "a":
-				        if (rY > 0) {
-				            rY--;
-				      
-				            event(WorldMap[rX][rY]);
-				        }// if
-				        break;
-
-				    case "s":
-				        if (rX < MapX - 1) {
-				            rX++;
-				          
-				            event(WorldMap[rX][rY]);
-				        }// if
-				        break;
-
-				    case "d":
-				        if (rY < MapY - 1) {
-				            rY++;
-				          
-				            event(WorldMap[rX][rY]);
-				        }// if
-				        break;
-
-				    case "x":
-				    	ShowInfo();
-				        break;
-
-				    default:
-				        System.out.println("Incorrect input");
-				}// switch
-
-				
-				mapPrint(WorldMap);
-				
-				}while(wasd != "x"); // do{}while
-					
-				
-					mapPrint(WorldMap);
-					
-			}//rCTRL
+			do {
+			System.out.print("WASD = movement\nx - menu");
+			wasd = VirknesParbaude();
+			
+			switch (wasd.toLowerCase()) {
+			    case "w": if (rX > 0)        {rX--; event(WorldMap[rX][rY]);} break;
+			    case "a": if (rY > 0)        {rY--; event(WorldMap[rX][rY]);} break;
+			    case "s": if (rX < MapX - 1) {rX++; event(WorldMap[rX][rY]);} break;
+			    case "d": if (rY < MapY - 1) {rY++; event(WorldMap[rX][rY]);} break;
+			    case "x": ShowInfo(); break;
+			    default:  System.out.println("Incorrect input");
+			}// switch
+			mapPrint(WorldMap);
+			}while(wasd != "x"); // do{}while					
+		}//rCTRL
 		 
 		 
 		//================= VirknesParbaude =================// Checks the input
@@ -224,7 +190,7 @@ public class Pokedatnis {
 	
 	
 	// ========== event ========== // Initialize a various methods
-	private static void event(char symbl) {	
+	private void event(char symbl) {	
 		switch(symbl) {
 		case ' ': break;
 		case '!': fight(); 		 break;
@@ -246,7 +212,7 @@ public class Pokedatnis {
 	
 	
 	// ========== fight ========== // Starts a fight 
-	public static void fight() {
+	public void fight() {
 		String[] options = {"Fight", "Avoid"};
 		String[] enemyNames = {"charmander", "bulbasaur", "pikachu", "squirtle"};
 		int names = rand.nextInt(enemyNames.length); 
@@ -297,7 +263,7 @@ public class Pokedatnis {
 		
 		
 	// ========== bushNomNom ========== // Allows you to take a berries
-	public static void bushNomNom() {
+	public  void bushNomNom() {
 			String[] options = {"Yes", "Hell naaah"};
 			
 			int answer = JOptionPane.showOptionDialog(null, "Do you want to gather the berries from this bush?", "Bush",JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
@@ -307,12 +273,29 @@ public class Pokedatnis {
 			}// if answer == -1
 			
 			switch(answer) {
-			case 0: HP_Item hpitem = new Berries("Green Berrie", 10);
+			case 0: // if "Yes"
+					int x = rand.nextInt(100) + 1;
+					HP_Item berrie;
+					DMG_Booster berrie2;
+					
+					if(x < 60) {
+					 berrie = new Berries("Green Berrie", 5);          	  // 60%
+					 JOptionPane.showMessageDialog(null, berrie.getMedName() + " was added to your inventory!");
+					 pHPItem.add(berrie);
+					} else if(x < 90 && x >= 60) {
+					 berrie = new Berries("Red Berrie", 7);   		  	  // 30%
+					 JOptionPane.showMessageDialog(null, berrie.getMedName() + " was added to your inventory!");
+					 pHPItem.add(berrie);
+					} else {
+					 berrie2 = new DamageItemSimple("Spicy Berrie", 1.1); // 10%
+					 JOptionPane.showMessageDialog(null, berrie2.getDMGName() + " was added to your inventory!");
+					 pDMGItem.add(berrie2);
+					}// if...else if...else
+					
 					WorldMap[rX][rY] = ' ';
-					JOptionPane.showMessageDialog(null, hpitem.getMedName() + " was added to your inventory!");
-					pHPItem.add(hpitem);
 					break;
-			case 1: JOptionPane.showMessageDialog(null, "You decided to leave this bush alone");
+			case 1: //if "Hell naaah"
+				    JOptionPane.showMessageDialog(null, "You decided to leave this bush alone");
 			}// switch "answer"
 	}// bushNomNom
 	
@@ -333,7 +316,7 @@ public class Pokedatnis {
 	
 	
 	//================= ShowInfo =================// Opens the main menu
-		public static void ShowInfo() {	
+		public void ShowInfo() {	
 	    String[] methodList2 = {
 	        "W/A/S/D - Move",
 	        "Inventory",
@@ -385,7 +368,7 @@ public class Pokedatnis {
 	
 	
 		// ========== inventory =========== //
-		public static void inventory() {
+		public void inventory() {
 			    String[] methodList2 = {
 			        "Healing items",
 			        "Damage boosters",
@@ -425,52 +408,50 @@ public class Pokedatnis {
 		
 		
 		// ========== HealArray =========== //
-		public static void HealArray() {
+		public void HealArray() {
+			int green = 0, red = 0, reviver = 0, rejuvinator = 0;
+
+			for (int i = 0; i < pHPItem.size(); i++) {
+			    switch (pHPItem.get(i).getMedName()) {
+			        case "Green Berrie": green++; 		break;
+			        case "Red Berrie":   red++;   		break;
+			        case "Reviver":   	 reviver++;     break;
+			        case "Rejuvinator":  rejuvinator++; break;
+			    }// switch "pHPItem.get(i).getMedName()"
+			}// i < pHPItem.size();
+
 			String str = "";
-			ArrayList<String> berries = new ArrayList<>();
-			
-			for(int i = 0; i < pHPItem.size(); i++) {
-				switch(pHPItem.get(i).getMedName()) {
-				case "Green Berrie": berries.add("Green Berries"); break;
-				}// switch "pHPItem.get(i).getMedName()"
-			}// i < pHPItem.size()
-			
-			if(!berries.isEmpty()) {
-					str +=  berries.get(0) + ": " + berries.size() + "x\n";
-			}// if berries.isEmpty()
-			
-			
-			if(!str.equals("")) {
-				JOptionPane.showMessageDialog(null, str, "Healing items", JOptionPane.INFORMATION_MESSAGE);
-			} else {
-				JOptionPane.showMessageDialog(null, "There's no any of medical items!");
-			}// if(!str.equals(""))...else
-			
-			
+			if (green > 0) 		 str += "Green Berrie: " + green + "x (+5 HP)\n";
+			if (red > 0)   		 str += "Red Berrie: " + red + "x (+10 HP)\n";
+			if (reviver > 0)   	 str += "Reviver: " + reviver + "x (revives pokemon)\n";
+			if (rejuvinator > 0) str += "Rejuvinator: " + rejuvinator + "x (revives pokemon +20% DMG in one battle)\n";
+
+		    if (str.isEmpty()) {
+		    	JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
+		    } else {
+		        JOptionPane.showMessageDialog(null, str, "Healing items", JOptionPane.INFORMATION_MESSAGE);
+		    }
 		}// HealArray
 		
 		
 		
 		// ========== DMGArray =========== //
-		public static void DMGArray() {
+		public void DMGArray() {
+			int xAttack = 0, xSpecial = 0, champCrown = 0;
+
+			for (int i = 0; i < pHPItem.size(); i++) {
+			    switch (pDMGItem.get(i).getDMGName()) {
+			        
+			    }// switch "pHPItem.get(i).getMedName()"
+			}// i < pHPItem.size();
+
 			String str = "";
-			
-			// Add damage boosting items
-			
-			for(int i = 0; i < pDMGItem.size(); i++) {
-				switch(pDMGItem.get(i).getMedName()) {
-				case "": break;
-				}// switch "pHPItem.get(i).getMedName()"
-			}// i < pHPItem.size()
-			
-			
-			
-			
-			if(!str.equals("")) {
-				JOptionPane.showMessageDialog(null, str, "Damage boosting items", JOptionPane.INFORMATION_MESSAGE);
-			} else {
-				JOptionPane.showMessageDialog(null, "There's no any damage boosting items!");
-			}// if(!str.equals(""))...else
+
+		    if (str.isEmpty()) {
+		        JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
+		    } else {
+		        JOptionPane.showMessageDialog(null, str, "Damage boosters", JOptionPane.INFORMATION_MESSAGE);
+		    }
 		}// DMGArray
 	
 }// class

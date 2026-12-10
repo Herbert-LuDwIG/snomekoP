@@ -14,16 +14,12 @@ public class WaterP extends Pokemons {
 	}// WaterP constructor
 	// vuln: electrical, grass | unvuln: water, fire
 	
+	
+	
 	@Override
-	public double attack(int def) {
+	public void evolve(Pokemons pokemon) {
 		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public void showInfo() {
-		// TODO Auto-generated method stub
-
+		
 	}
 
 }

@@ -1,5 +1,6 @@
 package pook;
 
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class ElectricP extends Pokemons {
@@ -12,39 +13,36 @@ public class ElectricP extends Pokemons {
     }// ElectricP constructor
 
 	
-	
-	
-	
-	// @Override methods
-		@Override // Calculates the damage output
-		public double attack(int def) {
-	        double damage = (((2.0 * getLVL() / 5 + 2) * getDMG() / def) / 50) * 1.5 + 2;
-	        double random = 0.85 + Math.random() * 0.15;
-	        return Math.floor(damage * random);
-	    }// attack
-	// ----------------------------------------------------------------------//
-		@Override // Shows information about the pokemon
-		public void showInfo() {
-			JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
-												"\n Name: " + getName() + 
-												"\n ----------------------------" +
-												"\n Level: " + getLVL() + 
-												"\n ----------------------------" +
-												"\n Health Points: " + getHP() +
-												"\n ----------------------------" +
-												"\n Physical damage: " + getDMG() +
-												"\n ----------------------------" +
-												"\n Elemental damage: " + getSpecialDMG()  + " (" + getType() + ")" + 
-												"\n ----------------------------" +
-												"\n Elemental defense: " + getSpecialDEF() + " (" + getType() + ")" + 
-												"\n ----------------------------" +
-												"\n Defense: " + getDEF() + 
-												"\n ----------------------------" +
-												"\n Resistance (Elemental): " + getUnVuln() + 
-												"\n ----------------------------" +
-												"\n Vulnerabilities: " + getVuln(), "Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, getImage());
-											
-		}// showInfo
 		// ----------------------------------------------------------------------//
-
+		@Override // Evolves the pokemon
+		public void evolve(Pokemons pokemon) {
+			ImageIcon image2 = pokemon.makeAnImage("EvolutionE");
+			
+			int hp = pokemon.getHP();
+			int maxhp = pokemon.getMaxHP();
+			int dmg = pokemon.getDMG();
+			int sdmg = pokemon.getSpecialDMG();
+			int def = pokemon.getDEF();
+			int sdef = pokemon.getSpecialDEF();
+			
+			pokemon.setMaxHP(pokemon.getMaxHP() * 2);   
+			pokemon.setHP(pokemon.getHP() * 2);
+			pokemon.setDMG(pokemon.getDMG() * 2);
+			pokemon.setSpDMG(pokemon.getSpecialDMG() * 2);
+			pokemon.setDEF((int) Math.floor(pokemon.getDEF() * 1.5));
+			pokemon.setSpDEF((int) Math.floor(pokemon.getSpecialDEF() * 1.5));
+			
+			
+			
+			JOptionPane.showMessageDialog(null,
+			        "Lightning bolts are coming out of " + pokemon.getName()
+			        + "\n" + hp + " ---> " + pokemon.getHP() + " (HP)"
+			        + "\n" + maxhp + " ---> " + pokemon.getMaxHP() + " (Max HP)"
+			        + "\n" + dmg + " ---> " + pokemon.getDMG() + " (Damage)"
+			        + "\n" + sdmg + " ---> " + pokemon.getSpecialDMG() + " (Special damage)"
+			        + "\n" + def + " ---> " + pokemon.getDEF() + " (Defense)"
+			        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)",
+			        "Evolution!", JOptionPane.INFORMATION_MESSAGE, image2);
+		}// evolve
+		
 }

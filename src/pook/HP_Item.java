@@ -17,7 +17,7 @@ public abstract class HP_Item {
 	
 	
 	// ========== Abstract method ========== //
-	public abstract int resoreHP(int hp, String name); // Applies item's effect on the pokemon  
+	public abstract void restoreHP(Pokemons pokemon); // Applies item's effect on the pokemon  
 	
 	
 	// Regular methods	

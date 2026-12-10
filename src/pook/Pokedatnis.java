@@ -21,18 +21,16 @@ public class Pokedatnis {
 	public static ArrayList<HP_Item> 	 pHPItem  = new ArrayList<>(); // ArrayList for a medical items
 	public static ArrayList<DMG_Booster> pDMGItem = new ArrayList<>(); // ArrayList for a damage items
 	public static ArrayList<PokeBalls>   PokeBall = new ArrayList<>(); // ArrayList for a pokeballs
-	
+	public static int credits = 1500;
 	
 	// ========== main ========== //
 	public static void main(String[] args) {
 		
-		int credits = 1500;
 		
-//		Pokemons pokemon = new ElectricP(credits, credits, credits, credits, credits, credits, "", "", "masterball", "Common", credits);
-//		pokemon.showInfo();
 		MapGenerating();
-		ShowInfo();
 		mapPrint(WorldMap);
+		ShowInfo();
+		
 	
 	}// main
 
@@ -42,10 +40,10 @@ public class Pokedatnis {
 		public static void MapGenerating() {
 			int n = 0;
 			int fMapX = MapX;
-			String micro = "Micro (" + fMapX + "x" + fMapX + ")", 
-				   small = "Small (" + fMapX*2 + "x" + fMapX*2 + ")",
+			String micro  = "Micro (" + fMapX + "x" + fMapX + ")", 
+				   small  = "Small (" + fMapX*2 + "x" + fMapX*2 + ")",
 				   medium = "Medium (" + fMapX*3 + "x" + fMapX*3 + ")",
-				   big = "Big (" + fMapX*6 + "x" + fMapX*6 + ")";
+				   big    =	"Big (" + fMapX*6 + "x" + fMapX*6 + ")";
 			
 			String[] size = {micro, small, medium, big};  
 		    String choice = (String) JOptionPane.showInputDialog(null, "Chose world's size","World Size",JOptionPane.QUESTION_MESSAGE,null, size, size[2]);
@@ -95,7 +93,6 @@ public class Pokedatnis {
 				}// else
 			  }// j	 	
 			}// i
-		shuffle(WorldMap);
 		}//MapGenerating
 	
 	
@@ -141,32 +138,6 @@ public class Pokedatnis {
 		
 		
 		
-		//================= Shuffle =================// Shuffles the world map
-		 public static void shuffle(char[][] map) {
-		        Random random = new Random();
-
-		        int rows = map.length;
-		        int cols = map[0].length;
-
-		        
-		        for (int i = rows * cols - 1; i > 0; i--) {
-
-		            int j = random.nextInt(i + 1);
-		            
-		            int row1 = i / cols;
-		            int col1 = i % cols;
-
-		            int row2 = j / cols;
-		            int col2 = j % cols;
-	      
-		            char temp = map[row1][col1];
-		            map[row1][col1] = map[row2][col2];
-		            map[row2][col2] = temp;
-		        }// i
-		    }// shuffle
-		 
-		 
-		 
 		 
 		 
 		 
@@ -177,7 +148,7 @@ public class Pokedatnis {
 				//Random rand = new Random();
 			
 					do {
-					System.out.print("WASD = movement\nx - shop/menu");
+					System.out.print("WASD = movement\nx - menu");
 				wasd = VirknesParbaude();
 				
 				
@@ -276,7 +247,43 @@ public class Pokedatnis {
 	
 	// ========== fight ========== // Starts a fight 
 	public static void fight() {
+		String[] options = {"Fight", "Avoid"};
+		String[] enemyNames = {"charmander", "bulbasaur", "pikachu", "squirtle"};
+		int names = rand.nextInt(enemyNames.length); 
+		Pokemons enemy = new ElectricP(names, names, names, names, names, names, "Electrical", "Charmander", "charmander", "Common", null, enemyNames, "Grass", "Electricity"); 
+		enemy.lvlUp();
 		
+		int answer = JOptionPane.showOptionDialog(null,enemy.getName() + " is attacking you!\n----------------", "Fight!",JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,enemy.getImage(), options, options[0]);
+		
+		
+		
+		if(answer == -1) {
+			answer = 1;
+		}// if answer == -1
+		
+		switch(answer) {
+		case 0: JOptionPane.showMessageDialog(null, "Insert fighting here..."); WorldMap[rX][rY] = ' ';
+				break;
+		case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); WorldMap[rX][rY] = ' ';
+			
+			break;
+		}// switch "answer"
+		
+		
+		
+		
+		/*
+		int x = rand.nextInt(4) + 1; 
+		
+		switch(x) {
+		case 1: 
+			
+			break;
+		case 2: break;
+		case 3:	break;
+		case 4:	break;
+		}// switch "x"
+		*/
 	}// fight
 	
 	
@@ -293,7 +300,7 @@ public class Pokedatnis {
 	public static void bushNomNom() {
 			String[] options = {"Yes", "Hell naaah"};
 			
-			int answer =  JOptionPane.showOptionDialog(null, "Do you want to gather the berries from this bush?", "Bush",JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+			int answer = JOptionPane.showOptionDialog(null, "Do you want to gather the berries from this bush?", "Bush",JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 			
 			if(answer == -1) {
 				answer = 1;
@@ -312,7 +319,7 @@ public class Pokedatnis {
 	
 	// ========== randomEvent ========== // Initialize a random event
 	public static void randomEvent() {
-		int x = rand.nextInt(3) + 1; 
+			int x = rand.nextInt(3) + 1; 
 				
 			switch(x) {
 			case 1: break;

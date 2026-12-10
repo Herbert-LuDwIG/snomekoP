@@ -1,69 +1,48 @@
 package pook;
 
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
 import javax.swing.JOptionPane;
 
 public class ElectricP extends Pokemons {
-	// ========== Attributes ========== //
-	private int SpecialDMG;
-	private int SpecialDEF;
 	
 	
 	// ========== ElectricP constructor ========== //
-	public ElectricP(int hp, int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type, String name,
-			String way, String rarity,int maxhp) {
-		super(hp, lvl, dmgOutput, sDMGOutput, def, sDEF, type, name, way, rarity, maxhp);
-		SpecialDMG = sDMGOutput;
-		SpecialDEF = sDEF;
-	}// ElectricP constructor
+	public ElectricP(int hp, int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type,
+            String name, String way, String rarity, String[][] abilities, String[] abilitiesType, String vuln, String unvuln) {
+        super(hp, lvl, dmgOutput, sDMGOutput, def, sDEF, type, name, way, rarity, abilities, abilitiesType, vuln, unvuln);
+    }// ElectricP constructor
 
+	
+	
+	
+	
 	// @Override methods
 		@Override // Calculates the damage output
 		public double attack(int def) {
-			double damage = (((2.0 * LVL / 5 + 2)* dmgOutput / def) / 50) * 1.5 + 2;  // Formula for damage calculation 
-			double random = 0.85 + Math.random() * 0.15;						 	  // From 0.85 to 1
-			return Math.floor(damage * random);									 	  // Damage * random
-		}// attack
-		// ----------------------------------------------------------------------//
-		@Override // Uses sound when the pokemon is injured
-		public double injured(double damage) {
-			hp -= damage;
-			
-		    try {
-		        java.net.URL soundURL = ElectricP.class.getResource("/SFX/ring.wav"); // Searches sound 
-		        AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL);	  // Does some stuff
-		        Clip clip = AudioSystem.getClip();									  // Clip stuff
-		        clip.open(ais);
-		        clip.start();
-		    } catch (Exception e) {
-		        e.printStackTrace();
-		    }// try...catch
-		    
-		    return hp;
-		}// injured 
-		// ----------------------------------------------------------------------//
+	        double damage = (((2.0 * getLVL() / 5 + 2) * getDMG() / def) / 50) * 1.5 + 2;
+	        double random = 0.85 + Math.random() * 0.15;
+	        return Math.floor(damage * random);
+	    }// attack
+	// ----------------------------------------------------------------------//
 		@Override // Shows information about the pokemon
 		public void showInfo() {
 			JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
-												"\n Name: " + name + 
+												"\n Name: " + getName() + 
 												"\n ----------------------------" +
-												"\n Level: " + LVL + 
+												"\n Level: " + getLVL() + 
 												"\n ----------------------------" +
-												"\n Health Points: " + hp +
+												"\n Health Points: " + getHP() +
 												"\n ----------------------------" +
-												"\n Physical damage: " + dmgOutput +
+												"\n Physical damage: " + getDMG() +
 												"\n ----------------------------" +
-												"\n Elemental damage: " + SpecialDMG  + " (" + type + ")" + 
+												"\n Elemental damage: " + getSpecialDMG()  + " (" + getType() + ")" + 
 												"\n ----------------------------" +
-												"\n Elemental defense: " + SpecialDEF + " (" + type + ")" + 
+												"\n Elemental defense: " + getSpecialDEF() + " (" + getType() + ")" + 
 												"\n ----------------------------" +
-												"\n Defense: " + DEF + 
+												"\n Defense: " + getDEF() + 
 												"\n ----------------------------" +
-												"\n Defense (Elemental): Electrical damage" + 
+												"\n Resistance (Elemental): " + getUnVuln() + 
 												"\n ----------------------------" +
-												"\n Vulnerabilities: Grass damage", "Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, image);
+												"\n Vulnerabilities: " + getVuln(), "Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, getImage());
 											
 		}// showInfo
 		// ----------------------------------------------------------------------//

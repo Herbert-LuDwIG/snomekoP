@@ -25,20 +25,25 @@ public class Pokedatnis {
 	
 	// ========== main ========== //
 	public void main(String[] args) {
-		/*
+		
+		
 		String[][] str = null;
 		String[] str2 = null;
 		
-		Pokemons pokemon = new ElectricP(12, 1, 5, 10, 10, 20, "Electric", "Pikachu", "pikachu", "Common", str, str2, "E;leel", "daw");
+		Pokemons pokemon = new WaterP(0, 0, 0, 0, 0, 0, "", "", "", "", str, str2, "", "", "", "");
 		pokemon.showInfo();
 		pokemon.evolve(pokemon);
 		pokemon.showInfo();
-		*/
 		
+		
+	
+		
+		
+		/*
 		MapGenerating();
 		mapPrint(WorldMap);
 		ShowInfo();
-		
+		*/
 	
 	}// main
 

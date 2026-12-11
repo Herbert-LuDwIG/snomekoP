@@ -1,5 +1,8 @@
 package pook;
 
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+
 public class FireP extends Pokemons {
 	private String UnVuln2;
 	
@@ -16,9 +19,34 @@ public class FireP extends Pokemons {
 	
 
 	@Override
-	// ========== evolve ========== //
 	public void evolve(Pokemons pokemon) {
-			
+		ImageIcon image2 = pokemon.makeAnImage("EvolutionF");
+		
+		int hp = pokemon.getHP();
+		int maxhp = pokemon.getMaxHP();
+		int dmg = pokemon.getDMG();
+		int sdmg = pokemon.getSpecialDMG();
+		int def = pokemon.getDEF();
+		int sdef = pokemon.getSpecialDEF();
+		
+		pokemon.setMaxHP(pokemon.getMaxHP() * 2);   
+		pokemon.setHP(pokemon.getHP() * 2);
+		pokemon.setDMG(pokemon.getDMG() * 2);
+		pokemon.setSpDMG(pokemon.getSpecialDMG() * 2);
+		pokemon.setDEF((int) Math.floor(pokemon.getDEF() * 1.5));
+		pokemon.setSpDEF((int) Math.floor(pokemon.getSpecialDEF() * 1.5));
+		
+		
+		
+		JOptionPane.showMessageDialog(null,
+		        "Lightning bolts are coming out of " + pokemon.getName()
+		        + "\n" + hp + " ---> " + pokemon.getHP() + " (HP)"
+		        + "\n" + maxhp + " ---> " + pokemon.getMaxHP() + " (Max HP)"
+		        + "\n" + dmg + " ---> " + pokemon.getDMG() + " (Damage)"
+		        + "\n" + sdmg + " ---> " + pokemon.getSpecialDMG() + " (Special damage)"
+		        + "\n" + def + " ---> " + pokemon.getDEF() + " (Defense)"
+		        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)",
+		        "Evolution!", JOptionPane.INFORMATION_MESSAGE, image2);
 	}// evolve
 
 	

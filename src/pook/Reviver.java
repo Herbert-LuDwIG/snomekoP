@@ -1,5 +1,8 @@
 package pook;
 
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.JOptionPane;
 
 public class Reviver extends HP_Item {
@@ -48,4 +51,31 @@ public class Reviver extends HP_Item {
 		  }
 		  // ----------------------------------------------------------------------------------------------------------------------------------------------------------- // if pokemon.getHP() <= 0 && ItemName.equals("Reviver")
 	}// effect
+	
+	
+	
+	
+	// ========== reviveSound ========== //
+			public static void reviveSound() {
+				
+			    java.net.URL soundURL = HP_Item.class.getResource("/SFX/revive.wav");
+			    
+			    try (AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL)) {
+			        Clip clip = AudioSystem.getClip();
+			        clip.open(ais);
+			        clip.start();
+			        //System.out.println("Length (ms): " + clip.getMicrosecondLength() / 1000);
+			        Thread.sleep(clip.getMicrosecondLength() / 1000);
+			    } catch (Exception e) {
+			        e.printStackTrace();
+			    }
+			}// reviveSound
+	
+	
+	
+	
+	
+	
+	
+	
 }// class

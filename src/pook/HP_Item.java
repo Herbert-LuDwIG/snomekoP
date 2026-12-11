@@ -1,5 +1,9 @@
 package pook;
 
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+
 public abstract class HP_Item {
 	// ========== Attributes ========== //
 	private int restore_hp;		// How many health this item will restore
@@ -21,7 +25,22 @@ public abstract class HP_Item {
 	
 	
 	// Regular methods	
-	// get related methods
+	// ========== healSound ========== //
+		public static void healSound() {
+			
+		    java.net.URL soundURL = HP_Item.class.getResource("/SFX/heal.wav");
+		    
+		    try (AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL)) {
+		        Clip clip = AudioSystem.getClip();
+		        clip.open(ais);
+		        clip.start();
+		        Thread.sleep(clip.getMicrosecondLength() / 1000);
+		    } catch (Exception e) {
+		        e.printStackTrace();
+		    }
+		}// healSound
+	
+		// get related methods
 		// ========== getMedName ========== //
 		public String getMedName() {return ItemName;}   // getMedName
 		// ========== getRestoreHP ========== //

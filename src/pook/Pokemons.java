@@ -61,10 +61,8 @@ public abstract class Pokemons {
 
 
 	// ========== Abstract methods ========== //
-	//public abstract double attack(int def);   
-	//public abstract void showInfo(); 		  // Shows actual information about the pokemon
-	public abstract void evolve(Pokemons pokemon);			  // Evolution of pokemon
-	
+	public abstract void evolve(Pokemons pokemon);			  				// Evolution of pokemon
+	public abstract void injured(double enemyDamage, String attack_type);   //
 	
 	
 	// Regular methods
@@ -73,26 +71,26 @@ public abstract class Pokemons {
 		JOptionPane.showMessageDialog(null, getName() + " was released from your team!" + "\nBye bye " + getName() + "!");
 	}// FreePokemon
 	
-	// ========== lvlProgress ========== //
-	public void lvlProgress() {
-		double x = Math.pow(LVL, 3);
-		double x2 = Math.pow(LVL + 1, 3);
-		JOptionPane.showMessageDialog(null, "LVL points to level up " + LVL + " ===> " + (LVL+1) + ": \n" + (x2 - x));
-	}// lvlProgress
-	
 	// ========== lvlUp ========== //
-	public void lvlUp() {
-		LVL++;
-		Maxhp += StatUp(Basehp);
-		dmgOutput += StatUp(BasedmgOutput);
-		SpecialdmgOutput += StatUp(BaseSpecialdmgOutput);
-		DEF += StatUp(BaseDEF);
-		SpecialDEF += StatUp(BaseSpecialDEF);
-		
-		if(LVL >= 20) {
-			Rarity = "Epic";
-		} else if(LVL >= 40) {
-			Rarity = "Legendary";
+	public void lvlUp(Pokemons pokemon) {
+		if(pokemon.getLVLpoints() >= Math.pow(LVL + 1, 3)) {
+			LVL++;
+			pokemon.setMaxHP(pokemon.getMaxHP() + StatUp(Basehp));
+			pokemon.setDMG(pokemon.getDMG() + StatUp(BasedmgOutput));
+			pokemon.setSpDMG(pokemon.getSpecialDMG() + StatUp(BaseSpecialdmgOutput));
+			pokemon.setDEF(pokemon.getDEF() + StatUp(BasedmgOutput));
+			pokemon.setSpDEF(pokemon.getSpecialDEF() + StatUp(BaseSpecialdmgOutput));
+			
+			if (LVL >= 40) {
+			    Rarity = "Legendary";
+			} else if (LVL >= 20) {
+			    Rarity = "Epic";
+			}
+			
+		} else {	
+			double x = Math.pow(LVL, 3);
+			double x2 = Math.pow(LVL + 1, 3);
+			JOptionPane.showMessageDialog(null, "LVL points to level up " + LVL + " ===> " + (LVL+1) + ": \n" + (x2 - x), "Not enough points!", JOptionPane.ERROR_MESSAGE);
 		}
 	}//lvlUp
 	
@@ -115,43 +113,8 @@ public abstract class Pokemons {
 			}
 	}// makeAnImage	
 	
-	public double injured(double enemyDamage, String attack_type) {
-		double damage = enemyDamage; // incoming damage
-		
-		if(attack_type.equals(Vuln)) {
-			damage *= 2; 
-		} else if(attack_type.equals(UnVuln)){
-			damage /= 2;
-		} else {
-			damage = enemyDamage;
-		}// calculates flat damage without status effects
-		
-		if(status.equals("Wet") && attack_type.equals("Electrical")) {
-			damage *= 1.5;
-		}// if the pokemon is wet than electric type of damage will be greater
-		
-		
-		if (status.equals("Ignited")) {
-		    hp -= UnVuln.equals("Fire") ? 5 : 10;
-		}// if Ignited
-		if (status.equals("Poisened")) {
-		    hp -= hp * (UnVuln.equals("Grass") ? 0.05 : 0.10);
-		}// if isPoisened
-		
-		damageSound();
-	    
-	    hp -= damage;
-	    
-	    if(hp <= 0) {
-	    	hp = 0;
-	    	JOptionPane.showMessageDialog(null, getName() + " has been defeated!", "Oh no!", JOptionPane.ERROR_MESSAGE);
-	    }// if hp <= 0
-	    
-	    return hp;
-	}// injured 
-	
 	// ========== damageSound ========== //
-	private void damageSound() {
+	public void damageSound() {
 		String sound = "";
 		int x = Pokedatnis.rand.nextInt(2);
 		switch(x) {
@@ -181,6 +144,8 @@ public abstract class Pokemons {
 	public void showInfo() {
 		JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
 											"\n Name: " + getName() + 
+											"\n ----------------------------" +
+											"\n Rarity: " + getRarity() + 
 											"\n ----------------------------" +
 											"\n Level: " + getLVL() + 
 											"\n ----------------------------" +
@@ -238,35 +203,37 @@ public abstract class Pokemons {
 	public String[][] getAbilities(){return abilities;}		  // getAbilities
 	// ========== getAbilities ==========
 	public String[] getAbilitiesType(){return abilitiesType;} // getAbilities
-	
+	// ========== getLVLPoints ========== //
+	public int getLVLPoints() {return LVLpoints;} 			  // getLVLPoints
 	
 	
 	//set related methods
+	// ========== setName ========== //
+	public void setName(String name) {this.name = name;}		     // setName
 	// ========== setStatus ========== //
-	public void setStatus(String status) {this.status = status;}   // setStatus
+	public void setStatus(String status) {this.status = status;}     // setStatus
 	// ========== setHP ========== //
-	public void setHP(int hp) {this.hp = hp;} 					   // setHP
+	public void setHP(int hp) {this.hp = hp;} 					     // setHP
 	// ========== setHP ========== //
-	public void setMaxHP(int Maxhp) {this.Maxhp = Maxhp;} 		   // setMaxHP
-	// ========== setHP ========== //
-	public void setDEF(int DEF) {this.DEF = DEF;} 		 	 	   // setHP
-	// ========== setHP ========== //
-	public void setSpDEF(int sDEF) {this.SpecialDEF = sDEF;} 	   // setHP
-	// ========== setHP ========== //
-	public void setDMG(int DMG) {this.dmgOutput = DMG;} 		   // setHP
-	// ========== setHP ========== //
-	public void setSpDMG(int sDMG) {this.SpecialdmgOutput = sDMG;} // setHP
+	public void setMaxHP(int Maxhp) {this.Maxhp = Maxhp;} 		     // setMaxHP
+	// ========== setDEF ========== //
+	public void setDEF(int DEF) {this.DEF = DEF;} 		 	 	     // setDEF
+	// ========== setSpDEF ========== //
+	public void setSpDEF(int sDEF) {this.SpecialDEF = sDEF;} 	     // setSpDEF
+	// ========== setDMG ========== //
+	public void setDMG(int DMG) {this.dmgOutput = DMG;} 		     // setDMG
+	// ========== setLVLPoints ========== //
+	public void setLVLPoints(int points) {this.LVLpoints += points;} // setLVLPoints
+	// ========== setSpDMG ========== //
+	public void setSpDMG(int sDMG) {this.SpecialdmgOutput = sDMG;}   // setSpDMG
 	// ========== setImage ========= // 
 	public ImageIcon setImage(String way) {
-		if(!way.endsWith(".jpg")) {
-			way += ".jpg";
-		}
-		URL Resource = getClass().getResource("/images/" + way);
-		if(Resource != null) {
-			return new ImageIcon(new ImageIcon(Resource).getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH));
-		} else {
-			JOptionPane.showMessageDialog(null, "Can not find any images: " + way, "Warning", JOptionPane.WARNING_MESSAGE);
-			return null;
-		}
-	}// setImage
+	    ImageIcon image2 = makeAnImage(way);
+	    if (image2 != null) image = image2;
+		return image2;   
+	}																 // setImage
+
+
+
+
 }// class

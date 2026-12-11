@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.JOptionPane;
 
 
@@ -25,25 +28,40 @@ public class Pokedatnis {
 	
 	// ========== main ========== //
 	public void main(String[] args) {
+		/*
+		HP_Item berrie = new Berries("Green Berrie", 5); 
+		berrie.healSound();
+		pokemon.showInfo();
+		pokemon.injured(30, "Electrical");
+		pokemon.showInfo();
+		pokemon.injured(30, "Electrical");
+		pokemon.showInfo();
 		
 		
 		String[][] str = null;
 		String[] str2 = null;
+		Pokemons pokemon = new ElectricP(40, 19, 20, 30, 45, 50, "Electrical", "Mareep", "mareep", "Common", str, str2, "Grass", "Electrical");
 		
-		Pokemons pokemon = new WaterP(0, 0, 0, 0, 0, 0, "", "", "", "", str, str2, "", "", "", "");
-		pokemon.showInfo();
-		pokemon.evolve(pokemon);
-		pokemon.showInfo();
+		*/
+	
+		MapGenerating();
+		mapPrint(WorldMap);
+		ShowInfo();	
+		
+//		pokemon.lvlUp(pokemon);
+//		pokemon.setLVLPoints(8000);
+//		System.out.println(pokemon.getLVLPoints());
+//		pokemon.lvlUp(pokemon);
+//		pokemon.showInfo();
+//		pokemon.evolve(pokemon);
+//		pokemon.showInfo();
+		//pokemon.evolve(pokemon);
+		//pokemon.showInfo();
+		
+		
 		
 		
 	
-		
-		
-		/*
-		MapGenerating();
-		mapPrint(WorldMap);
-		ShowInfo();
-		*/
 	
 	}// main
 
@@ -197,17 +215,12 @@ public class Pokedatnis {
 	private void event(char symbl) {	
 		switch(symbl) {
 		case ' ': break;
-		case '!': fight(); 		 break;
 		case '#': store(); 		 break;
 		case '&': bushNomNom();  break;
+		case '!': fight();
 		case '?': 
 				int x = rand.nextInt(100) + 1; 
-				
-				if(x == 50) {
-					randomEvent();
-					break;
-				}// if x == 50
-				
+				if(x <= 50) { randomEvent(); break; }// if x == 50	
 		 break;
 		}// switch "symbl"
 		
@@ -218,11 +231,8 @@ public class Pokedatnis {
 	// ========== fight ========== // Starts a fight 
 	public void fight() {
 		String[] options = {"Fight", "Avoid"};
-		String[] enemyNames = {"charmander", "bulbasaur", "pikachu", "squirtle"};
-		int names = rand.nextInt(enemyNames.length); 
-		Pokemons enemy = new ElectricP(names, names, names, names, names, names, "Electrical", "Charmander", "charmander", "Common", null, enemyNames, "Grass", "Electricity"); 
-		enemy.lvlUp();
-		
+		Pokemons enemy;
+		enemy = makeAPokemon();
 		int answer = JOptionPane.showOptionDialog(null,enemy.getName() + " is attacking you!\n----------------", "Fight!",JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,enemy.getImage(), options, options[0]);
 		
 		
@@ -232,28 +242,14 @@ public class Pokedatnis {
 		}// if answer == -1
 		
 		switch(answer) {
-		case 0: JOptionPane.showMessageDialog(null, "Insert fighting here..."); WorldMap[rX][rY] = ' ';
-				break;
+		case 0: 
+			enemy.showInfo();
+			WorldMap[rX][rY] = ' ';
+			break;
 		case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); WorldMap[rX][rY] = ' ';
 			
 			break;
 		}// switch "answer"
-		
-		
-		
-		
-		/*
-		int x = rand.nextInt(4) + 1; 
-		
-		switch(x) {
-		case 1: 
-			
-			break;
-		case 2: break;
-		case 3:	break;
-		case 4:	break;
-		}// switch "x"
-		*/
 	}// fight
 	
 	
@@ -305,11 +301,11 @@ public class Pokedatnis {
 	
 	
 	// ========== randomEvent ========== // Initialize a random event
-	public static void randomEvent() {
+	public void randomEvent() {
 			int x = rand.nextInt(3) + 1; 
 				
 			switch(x) {
-			case 1: break;
+			case 1: randomLVLUp(); break;
 			case 2: break;
 			case 3:	break;
 			}// switch "x"
@@ -483,7 +479,121 @@ public class Pokedatnis {
 		        JOptionPane.showMessageDialog(null, str, "Damage boosters", JOptionPane.INFORMATION_MESSAGE);
 		    }
 		}// DMGArray
+		
+		
+		
+		// ========== makeAPokemon ========== //
+		public Pokemons makeAPokemon() {
+			Pokemons object = null;
+			String name;
+			String way;
+			int hp    = Pokedatnis.rand.nextInt(21) + 40;  
+			int lvl   = Pokedatnis.rand.nextInt(8)  +  1;   
+			int dmg   = Pokedatnis.rand.nextInt(21) + 40;  
+			int spDMG = Pokedatnis.rand.nextInt(26) + 40;  
+			int def   = Pokedatnis.rand.nextInt(21) + 35;  
+			int spDEF = Pokedatnis.rand.nextInt(21) + 35;  
+			String[][] abilities;
+			String[]   abilitiesType;
+			String[] elecP = {"Pikachu", "Mareep", "Shinx", "Electrike"};
+			String[] waterP= {"Squirtle", "Mudkip", "Magikarp", "Totodile"};
+			String[] fireP = {"Charmander", "Cyndaquil", "Torchic", "Vulpix"};
+			String[] grassP= {"Bulbasaur", "Treecko", "Rowlet", "Chikorita"};
+
+			
+			
+			switch(rand.nextInt(4) + 1) {
+			case 1:
+				 name = elecP[rand.nextInt(elecP.length)];
+				 way = name.toLowerCase();
+				 abilities = abilitietArr(name, dmg, spDMG);
+				 abilitiesType = abilitietTypeArr(way);
+				object = new ElectricP(hp, lvl, dmg, spDMG, def, spDEF, "Electrical", name, way, "Common", abilities, abilitiesType, "Grass", "Electrical");
+				break;
+			case 2:
+				 name = fireP[rand.nextInt(fireP.length)];
+				 way = name.toLowerCase();
+				 abilities = abilitietArr(name, dmg, spDMG);
+				 abilitiesType = abilitietTypeArr(way);
+				object = new FireP(hp, lvl, dmg, spDMG, def, spDEF, "Fire", name, way, "Common", abilities, abilitiesType, "Water", "Fire", "Grass");
+				break;
+			case 3:
+				 name = grassP[rand.nextInt(grassP.length)];
+				 way = name.toLowerCase();
+				 abilities = abilitietArr(name, dmg, spDMG);
+				 abilitiesType = abilitietTypeArr(way);
+				object = new GrassP(hp, lvl, dmg, spDMG, def, spDEF, "Grass", name, way, "Common", abilities, abilitiesType, "Fire", "Grass", "Electrical");
+				break;
+			case 4:
+				 name = waterP[rand.nextInt(waterP.length)];
+				 way = name.toLowerCase();
+				 abilities = abilitietArr(name, dmg, spDMG);
+				 abilitiesType = abilitietTypeArr(way);
+				object = new WaterP(hp, lvl, dmg, spDMG, def, spDEF, "Water", name, way, "Common", abilities, abilitiesType, "Grass", "Electrical", "Fire", "Fire");
+				break;
+			}// switch "rand 1-4"
+			
+			return object;
+		}// makeAPokemon
+		
+		// ========== abilitietArr ========== // { {ability, power}, ... }
+				public String[][] abilitietArr(String name, int dmg, int spdmg) {
+					String[][] arr = null;
+					switch(name.toLowerCase()) {
+					// Electrical
+					case "pikachu":    arr = new String[][] { {"Quick Attack", Integer.toString(dmg)}, {"Electric Hit", Integer.toString(spdmg)}, {"Thunderbolt", Integer.toString((int) Math.ceil(spdmg * 2))} }; break;
+					case "mareep":     arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Static Shock", Integer.toString(spdmg)}, {"Thunder Wave", Integer.toString((int) Math.ceil(spdmg * 2))}}; break;
+					case "shinx":      arr = new String[][] { {"Bite", Integer.toString(dmg)},         {"Spark", Integer.toString(spdmg)},        {"Thunder Fang", Integer.toString((int) Math.ceil(spdmg * 2))}}; break;
+					case "electrike":  arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Charge Beam", Integer.toString(spdmg)},  {"Discharge", Integer.toString((int) Math.ceil(spdmg * 2))}   }; break;
+					// Water
+					case "squirtle":   arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Water Gun", Integer.toString(spdmg)},    {"Hydro Pump", Integer.toString((int) Math.ceil(spdmg * 2))}  }; break;
+					case "mudkip":     arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Water Gun", Integer.toString(spdmg)},    {"Surf", Integer.toString((int) Math.ceil(spdmg * 2))} 		}; break;
+					case "magikarp":   arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Flail", Integer.toString(spdmg)},        {"Bubble Beam", Integer.toString((int) Math.ceil(spdmg * 2))} }; break;
+					case "totodile":   arr = new String[][] { {"Scratch", Integer.toString(dmg)},      {"Water Gun", Integer.toString(spdmg)},    {"Aqua Tail", Integer.toString((int) Math.ceil(spdmg * 2))}   }; break;
+					// Fire
+					case "charmander": arr = new String[][] { {"Scratch", Integer.toString(dmg)},      {"Ember", Integer.toString(spdmg)},        {"Flamethrower", Integer.toString((int) Math.ceil(spdmg * 2))}}; break;
+					case "cyndaquil":  arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Ember", Integer.toString(spdmg)},        {"Flame Wheel", Integer.toString((int) Math.ceil(spdmg * 2))} }; break;
+					case "torchic":    arr = new String[][] { {"Peck", Integer.toString(dmg)},         {"Ember", Integer.toString(spdmg)},        {"Fire Blast", Integer.toString((int) Math.ceil(spdmg * 2))}  }; break;
+					case "vulpix":     arr = new String[][] { {"Quick Attack", Integer.toString(dmg)}, {"Ember", Integer.toString(spdmg)},        {"Fire Spin", Integer.toString((int) Math.ceil(spdmg * 2))}   }; break;
+					// Grass
+					case "bulbasaur":  arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Vine Whip", Integer.toString(spdmg)},    {"Solar Beam", Integer.toString((int) Math.ceil(spdmg * 2))}  }; break;
+					case "treecko":    arr = new String[][] { {"Pound", Integer.toString(dmg)},        {"Absorb", Integer.toString(spdmg)},       {"Leaf Blade", Integer.toString((int) Math.ceil(spdmg * 2))}  }; break;
+					case "rowlet":     arr = new String[][] { {"Peck", Integer.toString(dmg)},         {"Razor Leaf", Integer.toString(spdmg)},   {"Leaf Storm", Integer.toString((int) Math.ceil(spdmg * 2))}  }; break;
+					case "chikorita":  arr = new String[][] { {"Tackle", Integer.toString(dmg)},       {"Razor Leaf", Integer.toString(spdmg)},   {"Petal Dance", Integer.toString((int) Math.ceil(spdmg * 2))} }; break;
+					}// switch "name"
+					return arr;
+				}// abilitietArr
+
+				// ========== abilitietTypeArr ========== // Same order as abilitietArr. "None" = physical damage
+				public String[] abilitietTypeArr(String name) {
+					switch(name.toLowerCase()) {
+					// Electrical
+					case "pikachu": case "mareep": case "shinx": case "electrike":
+						return new String[] {"None", "Electrical", "Electrical"};
+
+					// Water
+					case "squirtle": case "mudkip": case "magikarp": case "totodile":
+						return new String[] {"None", "Water", "Water"};
+
+					// Fire
+					case "charmander": case "cyndaquil": case "torchic": case "vulpix":
+						return new String[] {"None", "Fire", "Fire"};
+
+					// Grass
+					case "bulbasaur": case "treecko": case "rowlet": case "chikorita":
+						return new String[] {"None", "Grass", "Grass"};
+
+					default:
+						return new String[] {"None", "None", "None"};
+					}// switch "name"
+				}// abilitietTypeArr
+		
+		// ========== radnomLVLUp ========== //
+		public void randomLVLUp(){
+			if(!pObj.isEmpty()) {
+				int x = rand.nextInt(pObj.size());
+				pObj.get(x).lvlUp(pObj.get(x));
+				JOptionPane.showMessageDialog(null, pObj.get(x).getName() + "'s level was increased by 1!");
+			}//
+		}// radnomLVLUp
 }// class
-	
-	
-	

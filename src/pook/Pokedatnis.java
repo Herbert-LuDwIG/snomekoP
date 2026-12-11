@@ -5,9 +5,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
 import javax.swing.JOptionPane;
 
 
@@ -15,7 +12,7 @@ public class Pokedatnis {
 	public static int rX, rY, MapX = 15, MapY = 15;
 	public static char[][] WorldMap;
 	public static char Enemy = '!', Stone = '.', Store = '#', Event = '?', Bush = '&';
-	public static char Player = '@';
+	public static char Player = 'P';
 	public static Scanner scan = new Scanner(System.in);
 	public static DecimalFormat df1 = new DecimalFormat( "#.##" );
 	public static Random rand = new Random();
@@ -31,19 +28,22 @@ public class Pokedatnis {
 		/*
 		HP_Item berrie = new Berries("Green Berrie", 5); 
 		berrie.healSound();
-		pokemon.showInfo();
+				
+		
+		
 		pokemon.injured(30, "Electrical");
 		pokemon.showInfo();
 		pokemon.injured(30, "Electrical");
 		pokemon.showInfo();
-		
-		
+
 		String[][] str = null;
 		String[] str2 = null;
-		Pokemons pokemon = new ElectricP(40, 19, 20, 30, 45, 50, "Electrical", "Mareep", "mareep", "Common", str, str2, "Grass", "Electrical");
-		
 		*/
-	
+			String[][] str = new String[][] { {"Quick Attack", Integer.toString(1)}, {"Electric Hit", Integer.toString(2)}, {"Thunderbolt", Integer.toString((int) Math.ceil(2 * 2))} };
+		String[] str2 = new String[] {"Physical", "Electrical", "Electrical"};	
+
+		Pokemons pokemon = new ElectricP(40, 19, 20, 30, 45, 50, "Electrical", "Mareep", "mareep", "Common", str, str2, "Grass", "Electrical");
+		pObj.add(pokemon);
 		MapGenerating();
 		mapPrint(WorldMap);
 		ShowInfo();	
@@ -57,11 +57,6 @@ public class Pokedatnis {
 //		pokemon.showInfo();
 		//pokemon.evolve(pokemon);
 		//pokemon.showInfo();
-		
-		
-		
-		
-	
 	
 	}// main
 
@@ -131,7 +126,7 @@ public class Pokedatnis {
 	
 	
 	//================= mapPrint =================// Prints the map
-		public static void mapPrint(char[][] arr) {
+	public static void mapPrint(char[][] arr) {
 			System.out.println("\n".repeat(WorldMap.length));		
 			System.out.println("--".repeat(WorldMap.length));
 			
@@ -147,7 +142,7 @@ public class Pokedatnis {
 			        System.out.print("|\n");
 			    }// i < fog.length
 		    System.out.println("--".repeat(WorldMap.length));	
-		}//mapPrint
+	}//mapPrint
 	
 		
 		
@@ -243,7 +238,62 @@ public class Pokedatnis {
 		
 		switch(answer) {
 		case 0: 
+			enemy.setFight(true);
 			enemy.showInfo();
+			
+			int num = selectPokemon();
+			/*
+			String[] methodList = {"Attack", "Heal", "Revive", "Run"};
+
+		        String method = (String) JOptionPane.showInputDialog(
+			            null,
+			            "Choose an action",
+			            "Choose method",
+			            JOptionPane.QUESTION_MESSAGE,
+			            null,
+			            methodList,
+			            methodList[0]);
+			
+			        if (method == null) // cancer button
+			            break;
+			        
+			
+			        switch (method) {
+			            case "Attack":
+			                pObj.get(num).showInfo();
+			                break;				
+			            case "Heal":
+			                if(pObj.get(num).getHP() <= 0) {
+			                	JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " can not be healed!\nA reviver is needed!", "Oh no!", JOptionPane.ERROR_MESSAGE);
+			                }
+			                break;				
+			            case "Revive":
+			                // Revive selected Pokemon
+			                break;			
+			            case "Run":
+			            	JOptionPane.showMessageDialog(null, "You decided to escape this battle");
+			                break;
+			        }// switch "method"
+			 */
+			//while(enemy.getHP() > 0 && pObj.get(num).getHP() > 0) {
+				int x = rand.nextInt(3);
+				JOptionPane.showMessageDialog(null, enemy.getName() + " attacks with " + enemy.getAbilities()[x][0], "ATTACK!", JOptionPane.WARNING_MESSAGE, enemy.getImage());
+			
+				int enemyDamage = Integer.parseInt(enemy.getAbilities()[x][1]);
+				String enemyDamageType = enemy.getAbilitiesType()[x];
+				int def;
+				
+				if(enemyDamageType.equals("Physical")) {
+					def = pObj.get(num).getDEF();
+				} else {
+					def = pObj.get(num).getSpecialDEF();
+				}
+				
+				
+				pObj.get(num).injured(enemy.attack(def, enemyDamage), enemyDamageType);
+			//}// while enemy's hp > 0
+			
+			
 			WorldMap[rX][rY] = ' ';
 			break;
 		case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); WorldMap[rX][rY] = ' ';
@@ -279,11 +329,11 @@ public class Pokedatnis {
 					DMG_Booster berrie2;
 					
 					if(x < 60) {
-					 berrie = new Berries("Green Berrie", 5);          	  // 60%
+					 berrie = new Berries("Green Berrie", 5);          	    // 60%
 					 JOptionPane.showMessageDialog(null, berrie.getMedName() + " was added to your inventory!");
 					 pHPItem.add(berrie);
-					} else if(x < 90 && x >= 60) {
-					 berrie = new Berries("Red Berrie", 7);   		  	  // 30%
+					} else if(x < 90) {
+					 berrie = new Berries("Red Berrie", 7);   		  	    // 30%
 					 JOptionPane.showMessageDialog(null, berrie.getMedName() + " was added to your inventory!");
 					 pHPItem.add(berrie);
 					} else {
@@ -357,9 +407,59 @@ public class Pokedatnis {
 	            	//Pokemonsinventory();
 	            	break;
 	            
-	            case "Pokemons actions":
-	            	//SpaceShip.UpgradesCheck();
-	            	break;
+
+				case "Pokemons actions":
+				
+				    if (!pObj.isEmpty()) {
+				
+				        int num = selectPokemon();
+				
+				        String[] methodList = {
+				            "Information",
+				            "Heal",
+				            "Revive",
+				            "Free"
+				        };
+				
+				        String method = (String) JOptionPane.showInputDialog(
+				            null,
+				            "Choose an action",
+				            "Choose method",
+				            JOptionPane.QUESTION_MESSAGE,
+				            null,
+				            methodList,
+				            methodList[0]
+				        );
+				
+				        if (method == null) // cancer button
+				            break;
+				        
+				
+				        switch (method) {
+				            case "Information":
+				                pObj.get(num).showInfo();
+				                break;				
+				            case "Heal":
+				                // Heal selected Pokemon
+				                break;				
+				            case "Revive":
+				                // Revive selected Pokemon
+				                break;			
+				            case "Free":
+				            	 pObj.get(num).setImage("Despair" + pObj.get(num).getName());
+				            	JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " says:  :(", 
+				            														"Bye bye, "  + pObj.get(num).getName() + "!",
+				            														JOptionPane.INFORMATION_MESSAGE, pObj.get(num).getImage());
+				                pObj.remove(num);
+				                break;
+				        }// switch "method"
+				
+				    } else {
+				    	JOptionPane.showMessageDialog(null, "There's no any pokemon with you", "Oh no!", JOptionPane.ERROR_MESSAGE);
+				    }// if !pObj.isEmpty()
+				
+				    break;
+
 
 	            
 	        }// switch "method2"
@@ -425,14 +525,14 @@ public class Pokedatnis {
 			}// i < pHPItem.size();
 
 			String str = "";
-			if (green > 0) str += "Green Berrie: " + green + "x (+5 HP)\n";
-			if (red > 0) str += "Red Berrie: " + red + "x (+10 HP)\n";
-			if (reviver > 0) str += "Reviver: " + reviver + "x (revives pokemon)\n";
+			if (green > 0) 		 str += "Green Berrie: " + green + "x (+5 HP)\n";
+			if (red > 0) 		 str += "Red Berrie: " + red + "x (+10 HP)\n";
+			if (reviver > 0) 	 str += "Reviver: " + reviver + "x (revives pokemon)\n";
 			if (rejuvinator > 0) str += "Rejuvinator: " + rejuvinator + "x (revives pokemon +20% DMG, +10% DEF)\n";
-			if (potion > 0) str += "Small Potion: " + potion + "x (+20 HP)\n";
-			if (gPotion > 0) str += "Great Potion: " + gPotion + "x (+50 HP)\n";
-			if (mPotion > 0) str += "Master Potion: " + mPotion + "x (+100 HP)\n";
-			if (applePie > 0) str += "Apple Pie: " + applePie + "x (+30 HP)\n";
+			if (potion > 0) 	 str += "Small Potion: " + potion + "x (+20 HP)\n";
+			if (gPotion > 0) 	 str += "Great Potion: " + gPotion + "x (+50 HP)\n";
+			if (mPotion > 0) 	 str += "Master Potion: " + mPotion + "x (+100 HP)\n";
+			if (applePie > 0) 	 str += "Apple Pie: " + applePie + "x (+30 HP)\n";
 
 		    if (str.isEmpty()) {
 		    	JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
@@ -450,15 +550,13 @@ public class Pokedatnis {
 		    for (int i = 0; i < pDMGItem.size(); i++) {
 
 		        switch (pDMGItem.get(i).getDMGName()) {
-
-		            case "Spicy Berrie":  spicyBerrie++;  break;
-		            case "X Attack":      xAttack++;      break;
-		            case "Champ Crown":   champCrown++;   break;
-		            case "Thunder Shard": thunderShard++; break;
-		            case "Earth Mover":   tsunami++;   break;
-		            case "Fire Tornado":  fireTornado++;  break;
+		            case "Spicy Berrie":  spicyBerrie++;  	break;
+		            case "X Attack":      xAttack++;      	break;
+		            case "Champ Crown":   champCrown++;   	break;
+		            case "Thunder Shard": thunderShard++; 	break;
+		            case "Earth Mover":   tsunami++;   	    break;
+		            case "Fire Tornado":  fireTornado++;    break;
 		            case "Poisoned Spike": poisonedSpike++; break;
-
 		        }// switch "pDMGItem.get(i).getDMGName()"
 
 		    }// i < pDMGItem.size();
@@ -569,23 +667,21 @@ public class Pokedatnis {
 					switch(name.toLowerCase()) {
 					// Electrical
 					case "pikachu": case "mareep": case "shinx": case "electrike":
-						return new String[] {"None", "Electrical", "Electrical"};
+						return new String[] {"Physical", "Electrical", "Electrical"};
 
 					// Water
 					case "squirtle": case "mudkip": case "magikarp": case "totodile":
-						return new String[] {"None", "Water", "Water"};
+						return new String[] {"Physical", "Water", "Water"};
 
 					// Fire
 					case "charmander": case "cyndaquil": case "torchic": case "vulpix":
-						return new String[] {"None", "Fire", "Fire"};
+						return new String[] {"Physical", "Fire", "Fire"};
 
 					// Grass
 					case "bulbasaur": case "treecko": case "rowlet": case "chikorita":
-						return new String[] {"None", "Grass", "Grass"};
-
-					default:
-						return new String[] {"None", "None", "None"};
+						return new String[] {"Physical", "Grass", "Grass"};
 					}// switch "name"
+					return null;
 				}// abilitietTypeArr
 		
 		// ========== radnomLVLUp ========== //
@@ -596,4 +692,33 @@ public class Pokedatnis {
 				JOptionPane.showMessageDialog(null, pObj.get(x).getName() + "'s level was increased by 1!");
 			}//
 		}// radnomLVLUp
+		
+		
+		public int selectPokemon() {
+			 if (!pObj.isEmpty()) {
+			int num;
+			ArrayList<String> SMTH = new ArrayList<>();
+			
+	        for (int i = 0; i < pObj.size(); i++) {
+	            SMTH.add(pObj.get(i).getName());
+	        }
+	
+	        String answer = (String) JOptionPane.showInputDialog(
+	        	    null,
+	        	    "Which Pokemon will you select?",
+	        	    "Select a Pokemon",
+	        	    JOptionPane.QUESTION_MESSAGE,
+	        	    null,
+	        	    SMTH.toArray(),
+	        	    SMTH.get(0)
+	        	);
+	
+	        if (answer == null) {
+	           return -1;
+	        }
+	
+	        return num = SMTH.indexOf(answer);
+			 }
+			 return 0;
+		}
 }// class

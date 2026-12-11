@@ -149,17 +149,19 @@ public abstract class Pokemons {
 											"\n ----------------------------" +
 											"\n Level: " + getLVL() + 
 											"\n ----------------------------" +
-											"\n Health Points: " + getHP() +
+											"\n Health Points: " + getHP() + "/" + getMaxHP() +
 											"\n ----------------------------" +
-											"\n Physical damage: " + getDMG() +
+											"\n" + getAbilities()[0][0] + ": "+ getDMG() + " (" + getAbilitiesType()[0] + ")" +
 											"\n ----------------------------" +
-											"\n Elemental damage: " + getSpecialDMG()  + " (" + getType() + ")" + 
+											"\n" + getAbilities()[1][0] + ": "+ getSpecialDMG() + " (" + getAbilitiesType()[1] + ")" + 
+											"\n ----------------------------" +
+											"\n" + getAbilities()[2][0] + ": "+ getAbilities()[2][1] + " (" + getAbilitiesType()[2] + ")" + 
 											"\n ----------------------------" +
 											"\n Elemental defense: " + getSpecialDEF() + " (" + getType() + ")" + 
 											"\n ----------------------------" +
 											"\n Defense: " + getDEF() + 
 											"\n ----------------------------" +
-											"\n Resistance (Elemental): " + getUnVuln() + 
+											"\n Resistance: " + getUnVuln() + 
 											"\n ----------------------------" +
 											"\n Vulnerabilities: " + getVuln(), "Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, getImage());
 										
@@ -206,7 +208,6 @@ public abstract class Pokemons {
 	// ========== getLVLPoints ========== //
 	public int getLVLPoints() {return LVLpoints;} 			  // getLVLPoints
 	
-	
 	//set related methods
 	// ========== setName ========== //
 	public void setName(String name) {this.name = name;}		     // setName
@@ -232,7 +233,19 @@ public abstract class Pokemons {
 	    if (image2 != null) image = image2;
 		return image2;   
 	}																 // setImage
-
+	// ========== setFight ========== //
+	public void setFight(boolean x){
+		inFight = x;
+		if(inFight) {
+			setImage(getName().toLowerCase() + "InFight");
+		} else {
+			if(getHP() <= (getMaxHP() * 0.5)){// if hp <= 0
+		    	setImage("Despair" + getName());
+			} else if(getHP() > (getMaxHP() * 0.5)) {
+				setImage(getName().toLowerCase());
+			}
+		}// if InFight 																 
+	}																// setFight
 
 
 

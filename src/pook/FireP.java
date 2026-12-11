@@ -82,8 +82,9 @@ public class FireP extends Pokemons {
 		}// if Poisened
 		
 		damageSound();
-	    
+	    int hpbefore = getHP();
 	    setHP((int) Math.floor(getHP() - (damage + x)));
+	    JOptionPane.showMessageDialog(null, getName() + " has lost " + (getHP() - hpbefore));
 	    
 	    if(getHP() <= 0) {
 	    	setHP(0);

@@ -8,7 +8,6 @@ public class Damage_Item_Simple extends DMG_Booster {
 	private String ItemName; // Item's name
 	
 	
-	
 	// =========== Damage_Item_Simple constructor ========== //
 	public Damage_Item_Simple(String name, double mult) {
 		super(name, mult);
@@ -20,7 +19,7 @@ public class Damage_Item_Simple extends DMG_Booster {
 	
 	@Override
 	public void effect(Pokemons pokemon) {
-		if(pokemon.getFight()) {// if getFight == true
+		if(pokemon.getFight()) {// if getFight
 			pokemon.setDMG((int) Math.ceil(pokemon.getDMG() * bonus));
 			JOptionPane.showMessageDialog(null, pokemon.getName() + "'s power is growing up!", ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE);
 		} else {

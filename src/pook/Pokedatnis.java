@@ -300,15 +300,15 @@ public class Pokedatnis {
 				if(pTeam.get(num).getHP() <= 0) {
 					JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
 					pTeam.get(num).setFight(false);
-					return;
+					break;
 				}// if hp <= 0
 				// ------------------------------------------------------------------- // Enemy's turn. Now it is your turn	
 				
 				//num = selectPokemon();
 				String[] methodList = {"Attack", "Heal", "Boost", "Revive", "Catch the enemy pokemon", "Run"};
 				String hpShow = "|";
-				for(int i = 0; i < 10; i++) {
-					if(i * pTeam.get(num).getMaxHP() < pTeam.get(num).getHP() * 10) {
+				for(int i = 0; i < 25; i++) {
+					if(i * pTeam.get(num).getMaxHP() < pTeam.get(num).getHP() * 25) {
 						hpShow += "=";
 					} else {
 						hpShow += " ";
@@ -396,6 +396,7 @@ public class Pokedatnis {
 				            } else {
 			            		 JOptionPane.showMessageDialog(null, "There's no any item to revive " + pTeam.get(num).getName() + "!"
 				 						   , "Oh no!", JOptionPane.ERROR_MESSAGE);
+			            		 break;
 				            }// if !isEmpty()
 			                break;	
 				        // -------------------------------------------------------------------------------------------------------------------------------------------- // Revive
@@ -403,22 +404,25 @@ public class Pokedatnis {
 			            case "Catch the enemy pokemon":
 			               if(PokeBall.isEmpty()) {
 			            	   JOptionPane.showMessageDialog(null, "There's no any pokeball with you!", "Oh no!", JOptionPane.ERROR_MESSAGE);
+			            	   break;
 			               }// if !isEmpty()
 			               
 			               int numBall = selectPokeBall();
+			               if (numBall == -1) break;
 			               double y;
 			               int r = rand.nextInt(100) + 1;
 			               y = PokeBall.get(numBall).catchThePokemon(enemy, 1);
 			               
 			               if(r < (y * 100)) {
 			            	   JOptionPane.showMessageDialog(null, enemy.getName() + " was catched!", "Oh yes!", JOptionPane.INFORMATION_MESSAGE);
+			            	   
 			            	   Pokemons pokemon = enemy;
 			            	   pObj.add(pokemon);
 			            	   enemy.setHP(0);
 			               } else {
 			            	  JOptionPane.showMessageDialog(null, "Catch wasn't successful!", "Oh no!", JOptionPane.ERROR_MESSAGE);
 			               }// if catch was successful
-			               
+			               PokeBall.remove(numBall);
 			                break;
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Catch the enemy pokemon  
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Run
@@ -426,30 +430,46 @@ public class Pokedatnis {
 			            	JOptionPane.showMessageDialog(null, "You decided to escape this battle");
 			                break;
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Run
+			            case "Boost":
+			            	if(!pDMGItem.isEmpty()) {
+				            	int revive = selectDMG();
+				            	if(revive == -1) break;
+				            	pDMGItem.get(revive).effect(pTeam.get(num));
+				            } else {
+			            		 JOptionPane.showMessageDialog(null, "There's no any item to revive " + pTeam.get(num).getName() + "!"
+				 						   , "Oh no!", JOptionPane.ERROR_MESSAGE);
+				            }// if !isEmpty()
+			            	break;
 			        }// switch "method"
 				
 			        
 					String hpShow2 = "|";
-					for(int i = 0; i < 10; i++) {
-						if(i * pTeam.get(num).getMaxHP() < pTeam.get(num).getHP() * 10) {
-							hpShow += "=";
+					for(int i = 0; i < 25; i++) {
+						if(i * enemy.getMaxHP() < enemy.getHP() * 25) {
+							hpShow2 += "=";
 						} else {
-							hpShow += " ";
+							hpShow2 += " ";
 						}
 					}// i < 10
 					hpShow2 += "|";
 			        JOptionPane.showMessageDialog(
 				            null,
-				            enemy.getName() + " hp ===> " + enemy.getHP() + "/" + pTeam.get(num).getMaxHP() + "\n" + hpShow2,
+				            enemy.getName() + " hp ===> " + enemy.getHP() + "/" + enemy.getMaxHP() + "\n" + hpShow2,
 				            "Random Easter egg",
 				            JOptionPane.QUESTION_MESSAGE,
 				            enemy.getImage());
 			}// while enemy's hp > 0
 			if(enemy.getHP() <= 0) {
 				JOptionPane.showMessageDialog(null, enemy.getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
-				int exp = rand.nextInt(100) + 10;	
-				JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " got " + exp + " experience points!");
-				pTeam.get(num).setLVLPoints(exp);
+					
+				int exp = rand.nextInt(200) + 10;	
+				exp /= pTeam.size();
+				JOptionPane.showMessageDialog(null, "Every pokemon in the team got " + exp + " experience points!");
+				
+				for(int i = 0; i < pTeam.size(); i++) {
+				pTeam.get(num).setLVLPoints(exp);	
+				}
+				
 				int x2 = rand.nextInt(2000) + 100;
 				credits += x2;
 				JOptionPane.showMessageDialog(null, "Credits in a reward: " + x2);
@@ -480,7 +500,46 @@ public class Pokedatnis {
 	
 	
 	// ========== store ========== // Shows the store menu
-	public static void store() {
+	public void store() {
+			var products = new String[20][2];
+			Pokemons p1 = makeAPokemon(), p2 = makeAPokemon();
+			// product names
+			products[1][0]  = "Small Potion";
+			products[2][0]  = "Great Potion";
+			products[3][0]  = "Master Potion";
+			products[4][0]  = "Reviver";
+			products[4][0]  = "Rejuvenator";
+			products[5][0]  = "X Attack";
+			products[6][0]  = "PokeBall";
+			products[7][0] = "PokeBall Ultra";
+			products[8][0] = "PokeBall Master";
+			products[9][0] = p1.getName();
+			products[10][0] = p2.getName();
+			products[11][0] = "Champ Crown";
+			products[12][0] = "Thunder Shard";
+			products[13][0] = "Tsunami";
+			products[14][0] = "Fire Tornado";
+			products[15][0] = "Poisoned Spike";
+			products[16][0] = "Earth Mover";
+			//product prices
+			products[1][1]  = "200";
+			products[2][1]  = "450";
+			products[3][1]  = "800";
+			products[4][1]  = "600";
+			products[5][1]  = "1200";
+			products[6][1]  = "700";
+			products[7][1]  = "200";
+			products[8][1] = "500";
+			products[9][1] = "3000";
+			products[10][1] = "1000";
+			products[11][1] = "1000";
+			products[12][1] = "1500";
+			products[13][1] = "900";
+			products[14][1] = "1200";
+			products[15][1] = "900";
+			products[16][1] = "500";
+			
+			
 			
 	}// store
 		
@@ -815,7 +874,7 @@ public class Pokedatnis {
 
 		    for (int i = 0; i < PokeBall.size(); i++) {
 
-		        switch (pDMGItem.get(i).getDMGName()) {
+		        switch (PokeBall.get(i).getBallName()) {
 		            case "PokeBall":  		ball++;  		break;
 		            case "PokeBall Ultra":  ballGreat++;  break;
 		            case "PokeBall Master": masterBall++; break;
@@ -983,7 +1042,7 @@ public class Pokedatnis {
 		
 		// ========== selectPokeBall ========== //
 		public int selectPokeBall() {
-			 if (!pObj.isEmpty()) {
+			 if (!PokeBall.isEmpty()) {
 			int num;
 			ArrayList<String> SMTH = new ArrayList<>();
 			
@@ -1014,7 +1073,7 @@ public class Pokedatnis {
 		
 		// ========== selectTeam ========== //
 		public int selectTeam() {
-			 if (!pObj.isEmpty()) {
+			 if (!pTeam.isEmpty()) {
 			int num;
 			ArrayList<String> SMTH = new ArrayList<>();
 			
@@ -1043,7 +1102,7 @@ public class Pokedatnis {
 		
 		// ========== selectHeal ========== //
 		public int selectHeal() {
-			 if (!pObj.isEmpty()) {
+			 if (!pHPItem.isEmpty()) {
 			int num;
 			ArrayList<String> SMTH = new ArrayList<>();
 			
@@ -1073,7 +1132,7 @@ public class Pokedatnis {
 		
 		// ========== selectRevive ========== //
 		public int selectRevive() {
-			 if (!pObj.isEmpty()) {
+			 if (!pRevivers.isEmpty()) {
 			int num;
 			ArrayList<String> SMTH = new ArrayList<>();
 			
@@ -1099,4 +1158,34 @@ public class Pokedatnis {
 		}// if !is.Empty()
 			 return 0;
 		}// selectRevive	
+		
+		
+		// ========== selectRevive ========== //
+		public int selectDMG() {
+			 if (!pDMGItem.isEmpty()) {
+			int num;
+			ArrayList<String> SMTH = new ArrayList<>();
+			
+	        for (int i = 0; i < pDMGItem.size(); i++) {
+	            SMTH.add(pDMGItem.get(i).getDMGName() + " (+" + pDMGItem.get(i).getBonus() + "DMG)");
+	        }
+	
+	        String answer = (String) JOptionPane.showInputDialog(
+	        	    null,
+	        	    "Which reviver will you select?",
+	        	    "Select a reviver",
+	        	    JOptionPane.QUESTION_MESSAGE,
+	        	    null,
+	        	    SMTH.toArray(),
+	        	    SMTH.get(0)
+	        	);
+	
+	        if (answer == null) {
+	           return -1;
+	        }
+	
+	        return num = SMTH.indexOf(answer);
+		}// if !is.Empty()
+			 return 0;
+		}// selectRevive
 }// class

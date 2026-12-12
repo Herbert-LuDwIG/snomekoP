@@ -138,6 +138,10 @@ public class WaterP extends Pokemons {
 	@Override
 	// ========== showInfo ========== //
 	public void showInfo() {
+		System.out.println(getVuln());
+		System.out.println(getVuln2());
+		System.out.println(getUnVuln());
+		System.out.println(getUnVuln2());
 		JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
 											"\n Name: " + getName() + 
 											"\n ----------------------------" +
@@ -157,9 +161,9 @@ public class WaterP extends Pokemons {
 											"\n ----------------------------" +
 											"\n Defense: " + getDEF() + 
 											"\n ----------------------------" +
-											"\n Resistance: " + getUnVuln() + (getUnVuln2().equals(null) ? "" : " " + UnVuln2) +
+											"\n Resistance: " + getUnVuln() + ", " + getUnVuln2() +
 											"\n ----------------------------" +
-											"\n Vulnerabilities: " + getVuln()+ (getVuln2().equals(null) ? "" : " " + Vuln2), 
+											"\n Vulnerabilities: " + getVuln() + ", " + getVuln2(), 
 											"Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, getImage());
 										
 	}// showInfo

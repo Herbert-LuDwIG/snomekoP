@@ -4,10 +4,11 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class FireP extends Pokemons {
+	// ========== Attributes ========== //
 	private String UnVuln2;
 	
 	// ========== FireP constructor ========== //
-	public FireP(int hp, int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type, String name, String way, String Rarity, String[][] abilities, String[] abilitiesType, String vuln, String unVuln2, String unVuln) {
+	public FireP(int hp, int lvl, int dmgOutput, int sDMGOutput, int def, int sDEF, String type, String name, String way, String Rarity, String[][] abilities, String[] abilitiesType, String vuln, String unVuln, String unVuln2) {
 		super(hp, lvl, dmgOutput, sDMGOutput, def, sDEF, type, name, way, Rarity, abilities, abilitiesType, vuln, unVuln);
 		UnVuln2 = unVuln2;
 	}// FireP constructor

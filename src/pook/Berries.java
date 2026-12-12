@@ -3,6 +3,7 @@ package pook;
 import javax.swing.JOptionPane;
 
 public class Berries extends HP_Item {
+	// ========== Attributes ========== //
 	private int restHP;
 	private String MedName;
 	

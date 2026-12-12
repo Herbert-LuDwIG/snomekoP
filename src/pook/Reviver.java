@@ -6,6 +6,7 @@ import javax.sound.sampled.Clip;
 import javax.swing.JOptionPane;
 
 public class Reviver extends HP_Item {
+	// ========== Attributes ========== //
 	//private int restHP;
 	private String ItemName;
 	private double bonusDMG, bonusDEF;

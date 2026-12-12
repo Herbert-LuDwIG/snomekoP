@@ -511,9 +511,9 @@ public class Pokedatnis {
 			products[4][0]  = "Rejuvenator";
 			products[5][0]  = "X Attack";
 			products[6][0]  = "PokeBall";
-			products[7][0] = "PokeBall Ultra";
-			products[8][0] = "PokeBall Master";
-			products[9][0] = p1.getName();
+			products[7][0]  = "PokeBall Ultra";
+			products[8][0]  = "PokeBall Master";
+			products[9][0]  = p1.getName();
 			products[10][0] = p2.getName();
 			products[11][0] = "Champ Crown";
 			products[12][0] = "Thunder Shard";
@@ -529,10 +529,10 @@ public class Pokedatnis {
 			products[5][1]  = "1200";
 			products[6][1]  = "700";
 			products[7][1]  = "200";
-			products[8][1] = "500";
-			products[9][1] = "3000";
+			products[8][1]  = "500";
+			products[9][1]  = "1000";
 			products[10][1] = "1000";
-			products[11][1] = "1000";
+			products[11][1] = "3000";
 			products[12][1] = "1500";
 			products[13][1] = "900";
 			products[14][1] = "1200";
@@ -540,6 +540,10 @@ public class Pokedatnis {
 			products[16][1] = "500";
 			
 			
+			
+			
+//			int x1 = rand.nextInt(16);
+//			String product1 = products[x1][0] + products[x1][1];
 			
 	}// store
 		
@@ -1137,7 +1141,7 @@ public class Pokedatnis {
 			ArrayList<String> SMTH = new ArrayList<>();
 			
 	        for (int i = 0; i < pRevivers.size(); i++) {
-	            SMTH.add(pRevivers.get(i).getMedName() + " (+" + pRevivers.get(i).getEffect(pRevivers.get(i)) + " HP)");
+	            SMTH.add(pRevivers.get(i).getMedName() + " (+" + pRevivers.get(i).getEffect(pRevivers.get(i)) + ")");
 	        }
 	
 	        String answer = (String) JOptionPane.showInputDialog(

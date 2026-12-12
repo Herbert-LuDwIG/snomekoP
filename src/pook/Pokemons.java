@@ -178,10 +178,6 @@ public abstract class Pokemons {
 	public String getVuln()     {return Vuln;}				  // getVuln
 	// ========== getUnVuln ========== //
 	public String getUnVuln()   {return UnVuln;}			  // getUnVuln
-	// ========== getVuln2 ========== //
-	public String getVuln2()     {return Vuln2;}			  // getVuln2
-	// ========== getUnVuln2 ========== //
-	public String getUnVuln2()   {return UnVuln2;}			  // getUnVuln2
 	// ========== getImage ========== //
 	public ImageIcon getImage() {return image;}				  // getImage
 	// ========== getRarity ========== //

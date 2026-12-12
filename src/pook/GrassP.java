@@ -4,6 +4,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class GrassP extends Pokemons {
+	// ========== Attributes ========== //
 	private String UnVuln2;
 	
 	// ========== GrassP constructor ========== //

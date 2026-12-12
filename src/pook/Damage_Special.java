@@ -3,10 +3,12 @@ package pook;
 import javax.swing.JOptionPane;
 
 public class Damage_Special extends DMG_Booster {
+	// ========== Attributes ========== //
 	private double bonus;  	 // Item's multiplying booster
 	private String ItemName; // Item's name
 	private String type; 	 // Item's type of multiplying damage (Electrical, Grass, Fire, Water, Universal)
 	private double bonus2;	 // Item's multiplying booster
+	
 	// ========== Damage_Special constructor ========== //
 	public Damage_Special(String name, double mult, String type) {
 		super(name, mult);

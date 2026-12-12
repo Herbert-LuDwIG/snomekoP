@@ -28,25 +28,35 @@ public class Pokedatnis {
 		/*
 		HP_Item berrie = new Berries("Green Berrie", 5); 
 		berrie.healSound();
-				
 		
 		
-		pokemon.injured(30, "Electrical");
-		pokemon.showInfo();
-		pokemon.injured(30, "Electrical");
-		pokemon.showInfo();
+		
 
+		pokemon.injured(30, "Electrical");
+		pokemon.showInfo();
+		pokemon.injured(30, "Electrical");
+		pokemon.showInfo();
+		
+		
+		pokemon.showInfo();
+		pokemon.setLVLPoints(122222);
+		pokemon.lvlUp(pokemon);
+		System.out.println(pokemon.getAbilities()[1][1]);
+		pokemon.showInfo();
 		String[][] str = null;
 		String[] str2 = null;
 		*/
-			String[][] str = new String[][] { {"Quick Attack", Integer.toString(1)}, {"Electric Hit", Integer.toString(2)}, {"Thunderbolt", Integer.toString((int) Math.ceil(2 * 2))} };
-		String[] str2 = new String[] {"Physical", "Electrical", "Electrical"};	
-
-		Pokemons pokemon = new ElectricP(40, 19, 20, 30, 45, 50, "Electrical", "Mareep", "mareep", "Common", str, str2, "Grass", "Electrical");
+		int x = 0;
+		while(x < 3) {
+		Pokemons pokemon = makeAPokemon();
 		pObj.add(pokemon);
+		x++;
+		}
 		MapGenerating();
 		mapPrint(WorldMap);
 		ShowInfo();	
+		
+		
 		
 //		pokemon.lvlUp(pokemon);
 //		pokemon.setLVLPoints(8000);
@@ -212,7 +222,7 @@ public class Pokedatnis {
 		case ' ': break;
 		case '#': store(); 		 break;
 		case '&': bushNomNom();  break;
-		case '!': fight();
+		case '!': fight();		 break;
 		case '?': 
 				int x = rand.nextInt(100) + 1; 
 				if(x <= 50) { randomEvent(); break; }// if x == 50	
@@ -241,41 +251,24 @@ public class Pokedatnis {
 			enemy.setFight(true);
 			enemy.showInfo();
 			
-			int num = selectPokemon();
-			/*
-			String[] methodList = {"Attack", "Heal", "Revive", "Run"};
+			int num ;
+			
+			num = selectPokemon();
+			
 
-		        String method = (String) JOptionPane.showInputDialog(
-			            null,
-			            "Choose an action",
-			            "Choose method",
-			            JOptionPane.QUESTION_MESSAGE,
-			            null,
-			            methodList,
-			            methodList[0]);
+			if (num == -1) {
+			    JOptionPane.showMessageDialog(null, "No Pokemon was sent to fight");
+			    break;
+			}
 			
-			        if (method == null) // cancer button
-			            break;
-			        
+			if(pObj.get(num).getHP() > 0) {
+			pObj.get(num).setFight(true);
+			pObj.get(num).setImage(pObj.get(num).getName() + "InFight");
+			} else {
+				JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " has fallen!\nUse Reviver or Rejuvenator to bring him back!", "Oh no!", JOptionPane.ERROR_MESSAGE, pObj.get(num).getImage());
+			}// if hp > 0
 			
-			        switch (method) {
-			            case "Attack":
-			                pObj.get(num).showInfo();
-			                break;				
-			            case "Heal":
-			                if(pObj.get(num).getHP() <= 0) {
-			                	JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " can not be healed!\nA reviver is needed!", "Oh no!", JOptionPane.ERROR_MESSAGE);
-			                }
-			                break;				
-			            case "Revive":
-			                // Revive selected Pokemon
-			                break;			
-			            case "Run":
-			            	JOptionPane.showMessageDialog(null, "You decided to escape this battle");
-			                break;
-			        }// switch "method"
-			 */
-			//while(enemy.getHP() > 0 && pObj.get(num).getHP() > 0) {
+			while(enemy.getHP() > 0 && pObj.get(num).getHP() > 0) {
 				int x = rand.nextInt(3);
 				JOptionPane.showMessageDialog(null, enemy.getName() + " attacks with " + enemy.getAbilities()[x][0], "ATTACK!", JOptionPane.WARNING_MESSAGE, enemy.getImage());
 			
@@ -287,18 +280,129 @@ public class Pokedatnis {
 					def = pObj.get(num).getDEF();
 				} else {
 					def = pObj.get(num).getSpecialDEF();
-				}
-				
-				
+				}// if
+					
 				pObj.get(num).injured(enemy.attack(def, enemyDamage), enemyDamageType);
-			//}// while enemy's hp > 0
+				
+				if(pObj.get(num).getHP() <= 0) {
+					JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
+					pObj.get(num).setFight(false);
+					return;
+				}// if hp <= 0
+				// ------------------------------------------------------------------- // Enemy's turn. Now it is your turn	
+				
+				//num = selectPokemon();
+				String[] methodList = {"Attack", "Heal", "Revive", "Catch the enemy pokemon", "Run"};
+				String hpShow = "|";
+				for(int i = 0; i < 10; i++) {
+					if(i * pObj.get(num).getMaxHP() < pObj.get(num).getHP() * 10) {
+						hpShow += "=";
+					} else {
+						hpShow += " ";
+					}
+				}// i < 10
+				hpShow += "|";
+		        String method = (String) JOptionPane.showInputDialog(
+			            null,
+			            pObj.get(num).getName() + " hp ===> " + pObj.get(num).getHP() + "/" + pObj.get(num).getMaxHP() + "\n" + hpShow,
+			            "Random Easter egg",
+			            JOptionPane.QUESTION_MESSAGE,
+			            pObj.get(num).getImage(),
+			            methodList,
+			            methodList[0]);
+			
+			        if (method == null) // cancer button
+			            break;
+			        
+			
+			        switch (method) {
+			        	// -------------------------------------------------------------------------------------------------------------------------------------------- // Attack
+			            case "Attack":			                
+			        			int numDMG;
+			        			ArrayList<String> Attacks = new ArrayList<>();
+			        			
+			        	        for (int i = 0; i < 3; i++) {
+			        	        	Attacks.add(pObj.get(num).getAbilities()[i][0] + " " + pObj.get(num).getAbilities()[i][1] + "(" + pObj.get(num).getAbilitiesType()[i] + ")");	 // Ability damage (type)
+			        	        }// i < pObj.get(num).getAbilities().length
+			        	
+			        	        String answerDMG = (String) JOptionPane.showInputDialog(
+			        	        	    null,
+			        	        	    "What Pokemon will attack with?",
+			        	        	    "Select a Pokemon's attack",
+			        	        	    JOptionPane.QUESTION_MESSAGE, null, Attacks.toArray(), Attacks.get(0));
+			        	
+			        	        if (answerDMG == null) {
+			        	           break;
+			        	        }// cancer button
+			   
+			        	         numDMG = Attacks.indexOf(answerDMG);
+			        	         JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " attacks with " + pObj.get(num).getAbilities()[numDMG][0], "ATTACK!", JOptionPane.INFORMATION_MESSAGE, pObj.get(num).getImage());
+			        	         
+			     				int yourDamage = Integer.parseInt(pObj.get(num).getAbilities()[numDMG][1]);
+			    				String yourDamageType = enemy.getAbilitiesType()[x];
+			    				int enemyDef;
+			    				
+			    				if(yourDamageType.equals("Physical")) {
+			    					enemyDef = enemy.getDEF();
+			    				} else {
+			    					enemyDef = enemy.getSpecialDEF();
+			    				}// if
+			    					
+			    				enemy.injured(pObj.get(num).attack(enemyDef, yourDamage), yourDamageType);
+			            	
+			                break;	
+			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Attack
+			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Heal
+			            case "Heal":
+			            	if(!pHPItem.isEmpty()) {
+			            		 JOptionPane.showMessageDialog(null, "There's no any item to heal the " + pObj.get(num).getName() + " with!"
+			            				 						   , "Oh no!", JOptionPane.ERROR_MESSAGE);
+			            	}// if !isEmpty()
+			            	
+			                if(pObj.get(num).getHP() <= 0) {
+			                	JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " can not be healed!\nA reviver is needed!", "Oh no!", JOptionPane.ERROR_MESSAGE);
+			                }// if can not be healed
+			                
+			                if(pObj.get(num).getHP() < pObj.get(num).getMaxHP()) {
+			                	// item choice
+			                }
+			                break;		
+			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Heal
+					    // -------------------------------------------------------------------------------------------------------------------------------------------- // Revive
+			            case "Revive":
+			                // Revive selected Pokemon
+			                break;	
+				        // -------------------------------------------------------------------------------------------------------------------------------------------- // Revive
+				        // -------------------------------------------------------------------------------------------------------------------------------------------- // Catch the enemy pokemon 
+			            case "Catch the enemy pokemon":
+			               if(!PokeBall.isEmpty()) {
+			            	   JOptionPane.showMessageDialog(null, "There's no any pokeball with you!", "Oh no!", JOptionPane.ERROR_MESSAGE);
+			               }// if !isEmpty()
+			                break;
+			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Catch the enemy pokemon  
+			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Run
+			            case "Run":
+			            	JOptionPane.showMessageDialog(null, "You decided to escape this battle");
+			                break;
+			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Run
+			        }// switch "method"
+				
+			}// while enemy's hp > 0
+			if(enemy.getHP() <= 0) {
+				JOptionPane.showMessageDialog(null, enemy.getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
+				int exp = rand.nextInt(100) + 10;	
+				JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " got " + exp + " experience points!");
+				pObj.get(num).setLVLPoints(exp);
+			} else if(pObj.get(num).getHP() <= 0){
+				JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
+				pObj.get(num).setFight(false);
+			}
 			
 			
 			WorldMap[rX][rY] = ' ';
 			break;
-		case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); WorldMap[rX][rY] = ' ';
 			
-			break;
+			case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); WorldMap[rX][rY] = ' '; break;
 		}// switch "answer"
 	}// fight
 	
@@ -370,7 +474,6 @@ public class Pokedatnis {
 	    String[] methodList2 = {
 	        "W/A/S/D - Move",
 	        "Inventory",
-	        "Pokemons",
 	        "Make a team",
 	        "Pokemons actions",
 	        "Quit"
@@ -401,12 +504,7 @@ public class Pokedatnis {
 
 	            case "Inventory":
 	                inventory();
-	                break;
-
-	            case "Pokemons":
-	            	//Pokemonsinventory();
-	            	break;
-	            
+	                break;	            
 
 				case "Pokemons actions":
 				
@@ -445,12 +543,9 @@ public class Pokedatnis {
 				            case "Revive":
 				                // Revive selected Pokemon
 				                break;			
-				            case "Free":
-				            	 pObj.get(num).setImage("Despair" + pObj.get(num).getName());
-				            	JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " says:  :(", 
-				            														"Bye bye, "  + pObj.get(num).getName() + "!",
-				            														JOptionPane.INFORMATION_MESSAGE, pObj.get(num).getImage());
-				                pObj.remove(num);
+				            case "Free":				
+				            	 pObj.get(num).FreePokemon();
+				                 pObj.remove(num);
 				                break;
 				        }// switch "method"
 				
@@ -472,6 +567,7 @@ public class Pokedatnis {
 			    String[] methodList2 = {
 			        "Healing items",
 			        "Damage boosters",
+			        "PokeBalls",
 			        "Quit"
 			    };
 
@@ -499,7 +595,11 @@ public class Pokedatnis {
 
 			            case "Damage boosters":
 			                DMGArray();
-			                break;			            
+			                break;	
+			                
+			            case "PokeBalls":
+			            	PokeBallsArray();
+			                break;
 			        }// switch "method2"
 			    }// while()
 		}// inventory
@@ -578,6 +678,32 @@ public class Pokedatnis {
 		    }
 		}// DMGArray
 		
+		// ========== PokeBallsArray =========== //
+		public void PokeBallsArray() {
+		    int ball = 0, ballGreat = 0, masterBall = 0;
+
+		    for (int i = 0; i < PokeBall.size(); i++) {
+
+		        switch (pDMGItem.get(i).getDMGName()) {
+		            case "PokeBall":  		ball++;  		break;
+		            case "PokeBall Ultra":  ballGreat++;  break;
+		            case "PokeBall Master": masterBall++; break;
+		        }// switch "pDMGItem.get(i).getDMGName()"
+
+		    }// i < pDMGItem.size();
+
+		    String str = "";
+		    if (ball > 0)   	 str += "PokeBall: " + ball + "x (1x chances to catch a pokemon)\n";
+		    if (ballGreat > 0) 	 str += "PokeBall Ultra: " + ballGreat + "x (2x chances to catch a pokemon)\n";
+		    if (masterBall > 0)  str += "PokeBall Master: " + masterBall + "x (guaranteed pokemon catch)\n";
+		    
+		    if (str.isEmpty()) {
+		        JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
+		    } else {
+		        JOptionPane.showMessageDialog(null, str, "PokeBalls", JOptionPane.INFORMATION_MESSAGE);
+		    }
+		}// PokeBallsArray
+		
 		
 		
 		// ========== makeAPokemon ========== //
@@ -589,8 +715,8 @@ public class Pokedatnis {
 			int lvl   = Pokedatnis.rand.nextInt(8)  +  1;   
 			int dmg   = Pokedatnis.rand.nextInt(21) + 40;  
 			int spDMG = Pokedatnis.rand.nextInt(26) + 40;  
-			int def   = Pokedatnis.rand.nextInt(21) + 35;  
-			int spDEF = Pokedatnis.rand.nextInt(21) + 35;  
+			int def   = Pokedatnis.rand.nextInt(5) + 10;  
+			int spDEF = Pokedatnis.rand.nextInt(10) + 20;  
 			String[][] abilities;
 			String[]   abilitiesType;
 			String[] elecP = {"Pikachu", "Mareep", "Shinx", "Electrike"};
@@ -700,7 +826,7 @@ public class Pokedatnis {
 			ArrayList<String> SMTH = new ArrayList<>();
 			
 	        for (int i = 0; i < pObj.size(); i++) {
-	            SMTH.add(pObj.get(i).getName());
+	            SMTH.add(pObj.get(i).getName() + " " + pObj.get(i).getHP() + "/" + pObj.get(i).getMaxHP() + " (" + pObj.get(i).getType() + ")");
 	        }
 	
 	        String answer = (String) JOptionPane.showInputDialog(
@@ -718,7 +844,7 @@ public class Pokedatnis {
 	        }
 	
 	        return num = SMTH.indexOf(answer);
-			 }
+		}// if !is.Empty()
 			 return 0;
 		}
 }// class

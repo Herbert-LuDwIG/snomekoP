@@ -29,6 +29,8 @@ public abstract class Pokemons {
 	private String Rarity;							 // Pokemon's rarity (Common, Rare, Epic, Legendary)
 	private String Vuln;							 // Pokemon's weakness to a specific type of attack
 	private String UnVuln;							 // Pokemon's resistance to a specific type of attack;
+	private String Vuln2;							 // Pokemon's weakness to a specific type of attack
+	private String UnVuln2;							 // Pokemon's resistance to a specific type of attack;
 	protected ImageIcon image;						 // Image for the pokemon
 	private String status;							 // Pokemon's status effect
 	private boolean inFight = false;				 // Is the pokemon in the fight
@@ -63,35 +65,41 @@ public abstract class Pokemons {
 	// ========== Abstract methods ========== //
 	public abstract void evolve(Pokemons pokemon);			  				// Evolution of pokemon
 	public abstract void injured(double enemyDamage, String attack_type);   //
-	
+	public abstract void showInfo();
 	
 	// Regular methods
 	// ========== FreePokemon ========== // 
 	public void FreePokemon() {
-		JOptionPane.showMessageDialog(null, getName() + " was released from your team!" + "\nBye bye " + getName() + "!");
+		setImage("Despair" + getName());
+		JOptionPane.showMessageDialog(null, getName() + " says:  :(", 
+				"Bye bye, "  + getName() + "!",
+				JOptionPane.INFORMATION_MESSAGE, getImage());
 	}// FreePokemon
 	
 	// ========== lvlUp ========== //
 	public void lvlUp(Pokemons pokemon) {
 		if(pokemon.getLVLpoints() >= Math.pow(LVL + 1, 3)) {
-			LVL++;
-			pokemon.setMaxHP(pokemon.getMaxHP() + StatUp(Basehp));
-			pokemon.setDMG(pokemon.getDMG() + StatUp(BasedmgOutput));
-			pokemon.setSpDMG(pokemon.getSpecialDMG() + StatUp(BaseSpecialdmgOutput));
-			pokemon.setDEF(pokemon.getDEF() + StatUp(BasedmgOutput));
-			pokemon.setSpDEF(pokemon.getSpecialDEF() + StatUp(BaseSpecialdmgOutput));
-			
-			if (LVL >= 40) {
-			    Rarity = "Legendary";
-			} else if (LVL >= 20) {
-			    Rarity = "Epic";
-			}
-			
-		} else {	
+			while(pokemon.getLVLpoints() >= Math.pow(LVL + 1, 3)) {
+				LVL++;
+				pokemon.setMaxHP((pokemon.getMaxHP() + StatUp(Basehp) / 4));
+				pokemon.setHP(pokemon.getMaxHP());
+				pokemon.setDMG(pokemon.getDMG() + StatUp(BasedmgOutput));
+				pokemon.setSpDMG(pokemon.getSpecialDMG() + StatUp(BaseSpecialdmgOutput));
+				pokemon.setDEF(pokemon.getDEF() + StatUp(BaseDEF / 17));
+				pokemon.setSpDEF(pokemon.getSpecialDEF() + StatUp(BaseSpecialDEF / 17));
+				pokemon.setUltimate(pokemon.getSpecialDMG() * 2);
+				if (LVL >= 40) {
+				    Rarity = "Legendary";
+				} else if (LVL >= 20) {
+				    Rarity = "Epic";
+				}// if
+				
+			}// while()
+		} else {
 			double x = Math.pow(LVL, 3);
 			double x2 = Math.pow(LVL + 1, 3);
 			JOptionPane.showMessageDialog(null, "LVL points to level up " + LVL + " ===> " + (LVL+1) + ": \n" + (x2 - x), "Not enough points!", JOptionPane.ERROR_MESSAGE);
-		}
+		}// if 
 	}//lvlUp
 	
 	// ========== StatUp ========== //
@@ -135,46 +143,21 @@ public abstract class Pokemons {
 	
 	// ========== attack ========== // Pocket monster will attack with its ability 
 	public double attack(int def, int DMGOutput) {
-        double damage = (((2.0 * getLVL() / 5 + 2) * DMGOutput / def) / 50) * 1.5 + 2;
+        double damage = ((2.0 * getLVL() / 5 + 2) * DMGOutput / def) * 1.5 + 2;
         double random = 0.85 + Math.random() * 0.15;
         return Math.floor(damage * random);
     }// attack
 	
-	// ========== showInfo ========== //
-	public void showInfo() {
-		JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
-											"\n Name: " + getName() + 
-											"\n ----------------------------" +
-											"\n Rarity: " + getRarity() + 
-											"\n ----------------------------" +
-											"\n Level: " + getLVL() + 
-											"\n ----------------------------" +
-											"\n Health Points: " + getHP() + "/" + getMaxHP() +
-											"\n ----------------------------" +
-											"\n" + getAbilities()[0][0] + ": "+ getDMG() + " (" + getAbilitiesType()[0] + ")" +
-											"\n ----------------------------" +
-											"\n" + getAbilities()[1][0] + ": "+ getSpecialDMG() + " (" + getAbilitiesType()[1] + ")" + 
-											"\n ----------------------------" +
-											"\n" + getAbilities()[2][0] + ": "+ getAbilities()[2][1] + " (" + getAbilitiesType()[2] + ")" + 
-											"\n ----------------------------" +
-											"\n Elemental defense: " + getSpecialDEF() + " (" + getType() + ")" + 
-											"\n ----------------------------" +
-											"\n Defense: " + getDEF() + 
-											"\n ----------------------------" +
-											"\n Resistance: " + getUnVuln() + 
-											"\n ----------------------------" +
-											"\n Vulnerabilities: " + getVuln(), "Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, getImage());
-										
-	}// showInfo
-	
 	
 	//get related methods
+	// ========== getUltimate ========== //
+	public int getUltimate() 	{return Integer.parseInt(abilities[2][1]);} // getUltimate
 	// ========== getHP ========== //
 	public int getHP() 		{return hp;}	    			  // getHP
 	// ========== getHP ========== //
 	public int getMaxHP() 		{return Maxhp;}	    		  // getMaxHP
 	// ========== getDMG ========== //
-	public int getDMG() 	{return dmgOutput;} 			  // getDMG
+	public int getDMG() 	{return Integer.parseInt(abilities[0][1]);} 			  // getDMG
 	// ========== getLVL ========== //
 	public int getLVL() 	{return LVL;}       			  // getlLVL
 	// ========== getLVL ========== //
@@ -188,13 +171,17 @@ public abstract class Pokemons {
 	// ========== getStatus ========== //
 	public String getStatus() {return status;}  			  // getStatus
 	// ========== getSpecialDMG ========== //
-	public int getSpecialDMG()  {return SpecialdmgOutput;}	  // getSpecialDMG
+	public int getSpecialDMG()  {return Integer.parseInt(abilities[1][1]);}	  // getSpecialDMG
 	// ========== getSpecialDEF ========== //
 	public int getSpecialDEF()  {return SpecialDEF;}		  // getSpecialDEF
 	// ========== getVuln ========== //
 	public String getVuln()     {return Vuln;}				  // getVuln
 	// ========== getUnVuln ========== //
 	public String getUnVuln()   {return UnVuln;}			  // getUnVuln
+	// ========== getVuln2 ========== //
+	public String getVuln2()     {return Vuln2;}			  // getVuln2
+	// ========== getUnVuln2 ========== //
+	public String getUnVuln2()   {return UnVuln2;}			  // getUnVuln2
 	// ========== getImage ========== //
 	public ImageIcon getImage() {return image;}				  // getImage
 	// ========== getRarity ========== //
@@ -209,6 +196,8 @@ public abstract class Pokemons {
 	public int getLVLPoints() {return LVLpoints;} 			  // getLVLPoints
 	
 	//set related methods
+	// ========== setUltimate ========== //	
+	public void setUltimate(int dmg) {this.abilities[2][1] = Integer.toString(dmg);} 	  // setUltimate
 	// ========== setName ========== //
 	public void setName(String name) {this.name = name;}		     // setName
 	// ========== setStatus ========== //
@@ -222,11 +211,16 @@ public abstract class Pokemons {
 	// ========== setSpDEF ========== //
 	public void setSpDEF(int sDEF) {this.SpecialDEF = sDEF;} 	     // setSpDEF
 	// ========== setDMG ========== //
-	public void setDMG(int DMG) {this.dmgOutput = DMG;} 		     // setDMG
+	public void setDMG(int dmg) {this.abilities[0][1] = Integer.toString(dmg);} 		     // setDMG
 	// ========== setLVLPoints ========== //
-	public void setLVLPoints(int points) {this.LVLpoints += points;} // setLVLPoints
+	public void setLVLPoints(int points) {
+		this.LVLpoints += points;
+		if(getLVLpoints() >= Math.pow(getLVL() + 1, 3)) {
+			JOptionPane.showMessageDialog(null, getName() + " is ready for LVL Up!");
+		}// if LVLpoints >= (lvl + 1)3
+	} 																// setLVLPoints
 	// ========== setSpDMG ========== //
-	public void setSpDMG(int sDMG) {this.SpecialdmgOutput = sDMG;}   // setSpDMG
+	public void setSpDMG(int spdmg) {this.abilities[1][1] = Integer.toString(spdmg);}   // setSpDMG
 	// ========== setImage ========= // 
 	public ImageIcon setImage(String way) {
 	    ImageIcon image2 = makeAnImage(way);
@@ -246,7 +240,4 @@ public abstract class Pokemons {
 			}
 		}// if InFight 																 
 	}																// setFight
-
-
-
 }// class

@@ -69,17 +69,34 @@ public class FireP extends Pokemons {
 			damage = enemyDamage;
 		}// calculates flat damage without status effects
 		
+		
+		// --------------------------------//
+		if(attack_type.equals("Fire")) {   //
+										   //
+		}// if attack_type is Fire		   //
+		// --------------------------------//
+		if(attack_type.equals("Grass")) {  //
+			setStatus("Poisened");		   //
+		}// if attack_type is Grass		   //
+		// --------------------------------//
+		if(attack_type.equals("Water")) {  //
+			setStatus("Wet");			   //
+		}// if attack_type is Water		   //
+		// --------------------------------//
+		// sets on the status effects
+		
 		if(getStatus().equals("Wet") && attack_type.equals("Electrical")) {
 			damage *= 1.5;
 		}// if the pokemon is wet than electric type of damage will be greater
-		
-		
 		if (getStatus().equals("Ignited")) {
 		     x += getUnVuln().equals("Fire") ? 5 : 10;
+		     JOptionPane.showMessageDialog(null, getName() + " is set on fire!");
 		}// if Ignited
 		if (getStatus().equals("Poisened")) {
 		     x += (int) Math.ceil(getMaxHP() * (getUnVuln().equals("Grass") ? 0.05 : 0.10));
+		     JOptionPane.showMessageDialog(null, getName() + " is poisened!");
 		}// if Poisened
+		// calculates damage with status effects
 		
 		damageSound();
 	    int hpbefore = getHP();
@@ -96,4 +113,37 @@ public class FireP extends Pokemons {
 	
 	// ========== getUnVuln2 ========== //
 	public String getUnVuln2()   {return UnVuln2;}  // getUnVuln2
+
+
+
+
+
+	@Override
+	// ========== showInfo ========== //
+	public void showInfo() {
+		JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
+											"\n Name: " + getName() + 
+											"\n ----------------------------" +
+											"\n Rarity: " + getRarity() + 
+											"\n ----------------------------" +
+											"\n Level: " + getLVL() + 
+											"\n ----------------------------" +
+											"\n Health Points: " + getHP() + "/" + getMaxHP() +
+											"\n ----------------------------" +
+											"\n" + getAbilities()[0][0] + ": "+ getDMG() + " (" + getAbilitiesType()[0] + ")" +
+											"\n ----------------------------" +
+											"\n" + getAbilities()[1][0] + ": "+ getSpecialDMG() + " (" + getAbilitiesType()[1] + ")" + 
+											"\n ----------------------------" +
+											"\n" + getAbilities()[2][0] + ": "+ getAbilities()[2][1] + " (" + getAbilitiesType()[2] + ")" + 
+											"\n ----------------------------" +
+											"\n Elemental defense: " + getSpecialDEF() + " (" + getType() + ")" + 
+											"\n ----------------------------" +
+											"\n Defense: " + getDEF() + 
+											"\n ----------------------------" +
+											"\n Resistance: " + getUnVuln() + (getUnVuln2().equals(null) ? "" : " " + UnVuln2) +
+											"\n ----------------------------" +
+											"\n Vulnerabilities: " + getVuln(), 
+											"Pokemon's specs", JOptionPane.INFORMATION_MESSAGE, getImage());
+										
+	}// showInfo
 }// class

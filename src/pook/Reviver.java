@@ -32,6 +32,7 @@ public class Reviver extends HP_Item {
 		  if(pokemon.getHP() <= 0 && ItemName.equals("Reviver")) {
 			reviveSound();  
 		    pokemon.setHP(pokemon.getMaxHP());
+		    pokemon.setImage(pokemon.getName().toLowerCase());
 		    JOptionPane.showMessageDialog(null, "A bright light shines around " + pokemon.getName(), "A " + ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE); 
 		    JOptionPane.showMessageDialog(null, pokemon.getName() + " is back!"); 
 		  
@@ -39,6 +40,7 @@ public class Reviver extends HP_Item {
 		  } else if(pokemon.getFight() && pokemon.getHP() <= 0 && ItemName.equals("Rejuvenator")){
 			  reviveSound();
 			  pokemon.setHP(pokemon.getMaxHP());
+			  pokemon.setImage(pokemon.getName().toLowerCase());
 			  pokemon.setDMG((int) Math.ceil(pokemon.getDMG() * bonusDMG));
 			  pokemon.setDEF((int) Math.floor(pokemon.getDEF() * bonusDEF));
 			  JOptionPane.showMessageDialog(null, "A bright light shines around " + pokemon.getName(), "A " + ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE); 
@@ -48,6 +50,7 @@ public class Reviver extends HP_Item {
 		  } else if(!pokemon.getFight() && pokemon.getHP() <= 0 && ItemName.equals("Rejuvenator")) {
 			  reviveSound();
 			  pokemon.setHP(pokemon.getMaxHP());
+			  pokemon.setImage(pokemon.getName().toLowerCase());
 			  JOptionPane.showMessageDialog(null, "A bright light shines around " + pokemon.getName(), "A " + ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE); 
 			  JOptionPane.showMessageDialog(null, pokemon.getName() + " is back but without any blessing");
 			  

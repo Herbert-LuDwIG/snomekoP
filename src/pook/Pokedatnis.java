@@ -49,14 +49,13 @@ public class Pokedatnis {
 		*/
 		
 		int x = 0;
-		while(x < 3) {
+		while(x < 4) {
 		Pokemons pokemon = makeAPokemon();
 		pObj.add(pokemon);
 		x++;
 		}
 		HP_Item rejuvenator = new Reviver("Rejuvenator", 100, 1.2, 1.1);
 		pRevivers.add(rejuvenator);
-		pHPItem.add(rejuvenator);
 		
 		
 		MapGenerating();
@@ -254,6 +253,7 @@ public class Pokedatnis {
 		}// if answer == -1
 		
 		switch(answer) {
+		// ---------------------------------------------------------------------------------------------- // case 0
 		case 0: 
 			if(pTeam.isEmpty()) {
 				JOptionPane.showMessageDialog(null, "You need atleast one pokemon in the team to fight!");
@@ -305,7 +305,7 @@ public class Pokedatnis {
 				// ------------------------------------------------------------------- // Enemy's turn. Now it is your turn	
 				
 				//num = selectPokemon();
-				String[] methodList = {"Attack", "Heal", "Revive", "Catch the enemy pokemon", "Run"};
+				String[] methodList = {"Attack", "Heal", "Boost", "Revive", "Catch the enemy pokemon", "Run"};
 				String hpShow = "|";
 				for(int i = 0; i < 10; i++) {
 					if(i * pTeam.get(num).getMaxHP() < pTeam.get(num).getHP() * 10) {
@@ -368,6 +368,12 @@ public class Pokedatnis {
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Heal
 			            case "Heal":
 			            	if(!pHPItem.isEmpty()) {
+				                int heal = selectHeal();
+				                if(heal == -1) break;
+				                	
+				                pHPItem.get(heal).effect(pTeam.get(num));
+				                pHPItem.remove(heal);
+			            	} else {
 			            		 JOptionPane.showMessageDialog(null, "There's no any item to heal the " + pTeam.get(num).getName() + " with!"
 			            				 						   , "Oh no!", JOptionPane.ERROR_MESSAGE);
 			            	}// if !isEmpty()
@@ -385,15 +391,34 @@ public class Pokedatnis {
 			            case "Revive":
 			            	if(!pRevivers.isEmpty()) {
 				            	int revive = selectRevive();
+				            	if(revive == -1) break;
 				                pRevivers.get(revive).effect(pTeam.get(num));
-				            	}
+				            } else {
+			            		 JOptionPane.showMessageDialog(null, "There's no any item to revive " + pTeam.get(num).getName() + "!"
+				 						   , "Oh no!", JOptionPane.ERROR_MESSAGE);
+				            }// if !isEmpty()
 			                break;	
 				        // -------------------------------------------------------------------------------------------------------------------------------------------- // Revive
 				        // -------------------------------------------------------------------------------------------------------------------------------------------- // Catch the enemy pokemon 
 			            case "Catch the enemy pokemon":
-			               if(!PokeBall.isEmpty()) {
+			               if(PokeBall.isEmpty()) {
 			            	   JOptionPane.showMessageDialog(null, "There's no any pokeball with you!", "Oh no!", JOptionPane.ERROR_MESSAGE);
 			               }// if !isEmpty()
+			               
+			               int numBall = selectPokeBall();
+			               double y;
+			               int r = rand.nextInt(100) + 1;
+			               y = PokeBall.get(numBall).catchThePokemon(enemy, 1);
+			               
+			               if(r < (y * 100)) {
+			            	   JOptionPane.showMessageDialog(null, enemy.getName() + " was catched!", "Oh yes!", JOptionPane.INFORMATION_MESSAGE);
+			            	   Pokemons pokemon = enemy;
+			            	   pObj.add(pokemon);
+			            	   enemy.setHP(0);
+			               } else {
+			            	  JOptionPane.showMessageDialog(null, "Catch wasn't successful!", "Oh no!", JOptionPane.ERROR_MESSAGE);
+			               }// if catch was successful
+			               
 			                break;
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Catch the enemy pokemon  
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Run
@@ -403,6 +428,22 @@ public class Pokedatnis {
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Run
 			        }// switch "method"
 				
+			        
+					String hpShow2 = "|";
+					for(int i = 0; i < 10; i++) {
+						if(i * pTeam.get(num).getMaxHP() < pTeam.get(num).getHP() * 10) {
+							hpShow += "=";
+						} else {
+							hpShow += " ";
+						}
+					}// i < 10
+					hpShow2 += "|";
+			        JOptionPane.showMessageDialog(
+				            null,
+				            enemy.getName() + " hp ===> " + enemy.getHP() + "/" + pTeam.get(num).getMaxHP() + "\n" + hpShow2,
+				            "Random Easter egg",
+				            JOptionPane.QUESTION_MESSAGE,
+				            enemy.getImage());
 			}// while enemy's hp > 0
 			if(enemy.getHP() <= 0) {
 				JOptionPane.showMessageDialog(null, enemy.getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
@@ -419,9 +460,18 @@ public class Pokedatnis {
 			}
 			
 			
+			for(int i =0; i < pTeam.size(); i++) {
+				if(pTeam.get(i).getHP() > (pTeam.get(i).getMaxHP() * 0.5)) {
+					pTeam.get(i).setFight(false);
+				} else {
+					pTeam.get(i).setFight(false);
+					pTeam.get(i).setImage("Despair" + pTeam.get(i).getName());
+				}
+			}// i < pTeam.size()
+			
 			WorldMap[rX][rY] = ' ';
 			break;
-			
+			// ---------------------------------------------------------------------------------------------- // case 1
 			case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); WorldMap[rX][rY] = ' '; break;
 		}// switch "answer"
 	}// fight
@@ -494,7 +544,7 @@ public class Pokedatnis {
 	    String[] methodList2 = {
 	        "W/A/S/D - Move",
 	        "Inventory",
-	        "Make a team",
+	        "My team",
 	        "Pokemons",
 	        "Quit"
 	    };
@@ -524,8 +574,21 @@ public class Pokedatnis {
 
 	            case "Inventory":
 	                inventory();
-	                break;	            
-
+	                break;	  
+	                
+	            case "My team":  
+	            	if(!pTeam.isEmpty()) {
+		            	String str = "";
+		            	for(int i = 0; i < pTeam.size(); i++) {
+		            		str += pTeam.get(i).getName() + " " + pTeam.get(i).getHP() + "/" + pTeam.get(i).getMaxHP() + " (" + pTeam.get(i).getType() + ")\n";
+		            		str += ("+").repeat(25);
+		            		str += "\n";
+		            	}// i < pTeam.size()
+		            	JOptionPane.showMessageDialog(null, str, "My team", JOptionPane.INFORMATION_MESSAGE);
+	            	} else {
+	            		JOptionPane.showMessageDialog(null, "No pokemon was added to your team yet!", "Oh no!", JOptionPane.WARNING_MESSAGE);
+	            	}// if there any pokemon in your team
+	            	break;
 				case "Pokemons":
 				
 				    if (!pObj.isEmpty()) {
@@ -564,11 +627,13 @@ public class Pokedatnis {
 				            case "Heal":
 				                int heal = selectHeal();
 				                pHPItem.get(heal).effect(pObj.get(num));
+				                pHPItem.remove(heal);
 				                break;				
 				            case "Revive":
 				            	if(!pRevivers.isEmpty()) {
 				            	int revive = selectRevive();
 				                pRevivers.get(revive).effect(pObj.get(num));
+				                pRevivers.remove(revive);
 				            	}
 				                break;	
 				            case "LVL Up":
@@ -583,7 +648,8 @@ public class Pokedatnis {
 				                if (pTeam.contains(pokemonChoose)) {
 				                    JOptionPane.showMessageDialog(null, "The same pokemon can not be added twice!", "Oh no!", JOptionPane.WARNING_MESSAGE);
 				                } else if (pTeam.size() >= 3) {
-				                    JOptionPane.showMessageDialog(null, "Not enough slots in the team!\nSlots: " + pTeam.size() + "/3");
+				                	int numTeam = selectTeam(); 
+				                    pTeam.set(numTeam, pokemonChoose);
 				                } else {
 				                    pTeam.add(pokemonChoose);
 				                    JOptionPane.showMessageDialog(null, pokemonChoose.getName() + " was added to the team! " + pTeam.size() + "/3", "Info", JOptionPane.INFORMATION_MESSAGE);
@@ -913,6 +979,39 @@ public class Pokedatnis {
 			 return 0;
 		}// selectPokemon
 		
+		
+		
+		// ========== selectPokeBall ========== //
+		public int selectPokeBall() {
+			 if (!pObj.isEmpty()) {
+			int num;
+			ArrayList<String> SMTH = new ArrayList<>();
+			
+	        for (int i = 0; i < pObj.size(); i++) {
+	            SMTH.add(PokeBall.get(i).getBallName() + " " + PokeBall.get(i).getChances() + "x chances for a successful catch");
+	        }
+	
+	        String answer = (String) JOptionPane.showInputDialog(
+	        	    null,
+	        	    "Which Pokemon will you select?",
+	        	    "Select a Pokemon",
+	        	    JOptionPane.QUESTION_MESSAGE,
+	        	    null,
+	        	    SMTH.toArray(),
+	        	    SMTH.get(0)
+	        	);
+	
+	        if (answer == null) {
+	           return -1;
+	        }
+	
+	        return num = SMTH.indexOf(answer);
+		}// if !is.Empty()
+			 return 0;
+		}// selectPokeBall
+		
+		
+		
 		// ========== selectTeam ========== //
 		public int selectTeam() {
 			 if (!pObj.isEmpty()) {
@@ -999,7 +1098,5 @@ public class Pokedatnis {
 	        return num = SMTH.indexOf(answer);
 		}// if !is.Empty()
 			 return 0;
-		}// selectRevive
-		
-		
+		}// selectRevive	
 }// class

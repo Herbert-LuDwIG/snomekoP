@@ -10,13 +10,15 @@ public class PokeBalls {
 	// ========== Attributes ========== //
 	private double ball_chances;		// 1 - 255
 	private ImageIcon image;			// Image for a PokeBall
+	private String name;				// Pokeball's name
 	
 	
 	
 	// ========== PokeBalls constructor ========== //
-	public PokeBalls(double chances, String way) {
+	public PokeBalls(double chances, String way, String name) {
 		ball_chances = chances;
 		image = makeAnImage(way);
+		this.name = name;
 	}// PokeBalls constructor
 	
 	
@@ -38,7 +40,7 @@ public class PokeBalls {
 		
 		
 	// ========== catchThePokemon ========== //
-	public  double catchThePokemon(Pokemons enemy, int times) {
+	public double catchThePokemon(Pokemons enemy, int times) {
 		double a = ((3.0 * enemy.getMaxHP() - 2.0 * enemy.getHP()) * getChances()) / (3.0 * enemy.getMaxHP());
 		double p = Math.pow((a / 225.0), 0.75);
 		
@@ -60,6 +62,8 @@ public class PokeBalls {
 	public double getChances() {return ball_chances;}	// getChances
 	// ========== getChances ========== //
 	public ImageIcon getImage() {return image;}	// getImage
+	// ========== getBallName ========== //
+	public String getBallName() {return name;}	// getBallName
 	
 		
 		

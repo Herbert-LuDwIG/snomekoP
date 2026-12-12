@@ -18,6 +18,9 @@ public class Potion extends HP_Item {
 		  if(pokemon.getHP() < pokemon.getMaxHP() && pokemon.getHP() > 0) {
 			int before = pokemon.getHP();
 		    pokemon.setHP(Math.min(pokemon.getMaxHP(), pokemon.getHP() + restHP));
+		    if(pokemon.getHP() > (pokemon.getMaxHP() * 0.5)) {
+		    	pokemon.setImage(pokemon.getName().toLowerCase());
+		    }// hp >= 50%
 		    JOptionPane.showMessageDialog(null, pokemon.getName() + " drunk " + MedName + "!\nA bit sour and sweet at the same time!\nRestored health points: " + (pokemon.getHP() - before), "A " + MedName + " was drunk!", JOptionPane.INFORMATION_MESSAGE); 
 		  } else {
 			  JOptionPane.showMessageDialog(null, pokemon.getName() + " doesn't need a medical attention!", "", JOptionPane.WARNING_MESSAGE);

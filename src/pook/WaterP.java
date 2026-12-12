@@ -22,17 +22,28 @@ public class WaterP extends Pokemons {
 	// ========== evolve ========== //
 	public void evolve(Pokemons pokemon) {
 		ImageIcon image2 = pokemon.makeAnImage("EvolutionW");
+		String name = pokemon.getName();
 		
-		switch (pokemon.getName().toLowerCase()) {
-	    case "squirtle":   if (pokemon.getLVL() >= 16) { pokemon.setImage("wartortle"); pokemon.setName("Wartortle"); } break;
+		if (pokemon.getName().equals("Wartortle") || pokemon.getName().equals("Marshtomp") || pokemon.getName().equals("Gyarados") || pokemon.getName().equals("Croconaw")) { 
+		    JOptionPane.showMessageDialog(null, name + " can't evolve");
+		    return;
+		}// if name.equals(name)
+		
+		switch (name) {
+	    case "Squirtle":   if (pokemon.getLVL() >= 16 && pokemon.getName().equals(name)) { pokemon.setImage("wartortle"); pokemon.setName("Wartortle"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 1st pokemon
-	    case "mudkip":     if (pokemon.getLVL() >= 16) { pokemon.setImage("marshtomp"); pokemon.setName("Marshtomp"); } break;
+	    case "Mudkip":     if (pokemon.getLVL() >= 16 && pokemon.getName().equals(name)) { pokemon.setImage("marshtomp"); pokemon.setName("Marshtomp"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 2nd pokemon
-	    case "magikarp":   if (pokemon.getLVL() >= 20) { pokemon.setImage("gyarados"); pokemon.setName("Gyarados"); } break;
+	    case "Magikarp":   if (pokemon.getLVL() >= 20 && pokemon.getName().equals(name)) { pokemon.setImage("gyarados"); pokemon.setName("Gyarados"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 3rd pokemon
-	    case "totodile":   if (pokemon.getLVL() >= 18) { pokemon.setImage("croconaw"); pokemon.setName("Croconaw"); } break;
+	    case "Totodile":   if (pokemon.getLVL() >= 18 && pokemon.getName().equals(name)) { pokemon.setImage("croconaw"); pokemon.setName("Croconaw"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 4th pokemon
 		} // switch "pokemon.getName()"
+		
+		if (pokemon.getName().equals(name)) { 
+		    JOptionPane.showMessageDialog(null, name + " can't evolve yet (level " + pokemon.getLVL() + ").");
+		    return;
+		}
 		
 		int hp = pokemon.getHP();
 		int maxhp = pokemon.getMaxHP();
@@ -43,7 +54,7 @@ public class WaterP extends Pokemons {
 		
 		pokemon.setMaxHP(pokemon.getMaxHP() * 2);   
 		pokemon.setHP(pokemon.getHP() * 2);
-		pokemon.setDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
+		pokemon.setDMG((int) Math.floor(pokemon.getDMG() * 1.75));
 		pokemon.setSpDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
 		pokemon.setDEF((int) Math.floor(pokemon.getDEF() * 1.25));
 		pokemon.setSpDEF((int) Math.floor(pokemon.getSpecialDEF() * 1.25));
@@ -55,7 +66,8 @@ public class WaterP extends Pokemons {
 		        + "\n" + dmg + " ---> " + pokemon.getDMG() + " (Damage)"
 		        + "\n" + sdmg + " ---> " + pokemon.getSpecialDMG() + " (Special damage)"
 		        + "\n" + def + " ---> " + pokemon.getDEF() + " (Defense)"
-		        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)",
+		        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)"
+		        +"\n" + name + " ---> " + pokemon.getName(),
 		        "Evolution!", JOptionPane.INFORMATION_MESSAGE, image2);
 	}// evolve
 	
@@ -111,7 +123,7 @@ public class WaterP extends Pokemons {
 		damageSound();
 	    int hpbefore = getHP();
 	    setHP((int) Math.floor(getHP() - (damage + x)));
-	    JOptionPane.showMessageDialog(null, getName() + " has lost " + (getHP() - hpbefore));
+	    JOptionPane.showMessageDialog(null, getName() + " has lost " + (hpbefore - getHP()));
 	    
 	    if(getHP() <= 0) {
 	    	setHP(0);

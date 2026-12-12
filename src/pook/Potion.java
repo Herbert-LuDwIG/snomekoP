@@ -13,7 +13,7 @@ public class Potion extends HP_Item {
 		MedName = name;
 	}// Potion construct
 
-	@Override
+	@Override // Applies the item's effect on the pokemon
 	public void effect(Pokemons pokemon) {
 		  if(pokemon.getHP() < pokemon.getMaxHP() && pokemon.getHP() > 0) {
 			int before = pokemon.getHP();
@@ -21,8 +21,12 @@ public class Potion extends HP_Item {
 		    JOptionPane.showMessageDialog(null, pokemon.getName() + " drunk " + MedName + "!\nA bit sour and sweet at the same time!\nRestored health points: " + (pokemon.getHP() - before), "A " + MedName + " was drunk!", JOptionPane.INFORMATION_MESSAGE); 
 		  } else {
 			  JOptionPane.showMessageDialog(null, pokemon.getName() + " doesn't need a medical attention!", "", JOptionPane.WARNING_MESSAGE);
-		  }
-		    
+		  }// if pokemon is in a demand of healing and not dead 
 		}// resoreHP
+
+	@Override // Shows item's healing effect
+	public String getEffect(HP_Item item) {
+		return Integer.toString(item.restore_hp);
+	}// getEffect
 
 }// class

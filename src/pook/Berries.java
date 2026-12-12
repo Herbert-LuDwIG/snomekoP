@@ -13,7 +13,7 @@ public class Berries extends HP_Item {
 		MedName = name;
 	}// Berries construct
 
-	@Override
+	@Override // Applies the item's effect on the pokemon
 	public void effect(Pokemons pokemon) {
 	  if(pokemon.getHP() < pokemon.getMaxHP() && pokemon.getHP() > 0) {
 		int before = pokemon.getHP();
@@ -28,5 +28,10 @@ public class Berries extends HP_Item {
 		  JOptionPane.showMessageDialog(null, pokemon.getName() + " needs a special item!", "Oh no!", JOptionPane.WARNING_MESSAGE);
 	  }
 	}// effect
+
+	@Override // Shows item's healing effect
+	public String getEffect(HP_Item item) {
+		return Integer.toString(item.restore_hp);
+	}// getEffect
 
 }// class

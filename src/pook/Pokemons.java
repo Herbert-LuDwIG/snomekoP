@@ -75,7 +75,7 @@ public abstract class Pokemons {
 				"Bye bye, "  + getName() + "!",
 				JOptionPane.INFORMATION_MESSAGE, getImage());
 	}// FreePokemon
-	
+	 
 	// ========== lvlUp ========== //
 	public void lvlUp(Pokemons pokemon) {
 		if(pokemon.getLVLpoints() >= Math.pow(LVL + 1, 3)) {
@@ -203,7 +203,14 @@ public abstract class Pokemons {
 	// ========== setStatus ========== //
 	public void setStatus(String status) {this.status = status;}     // setStatus
 	// ========== setHP ========== //
-	public void setHP(int hp) {this.hp = hp;} 					     // setHP
+	public void setHP(int hp) {
+		this.hp = hp;
+		if(this.hp <= 0) {
+			this.hp = 0;
+			setImage("Despair" + getName());
+		}// if <= 0
+	
+	} 					     										 // setHP
 	// ========== setHP ========== //
 	public void setMaxHP(int Maxhp) {this.Maxhp = Maxhp;} 		     // setMaxHP
 	// ========== setDEF ========== //

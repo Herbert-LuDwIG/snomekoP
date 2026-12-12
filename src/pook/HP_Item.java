@@ -6,7 +6,7 @@ import javax.sound.sampled.Clip;
 
 public abstract class HP_Item {
 	// ========== Attributes ========== //
-	private int restore_hp;		// How many health this item will restore
+	protected int restore_hp;		// How many health this item will restore
 	private String ItemName;	// Item's name
 	
 	
@@ -22,7 +22,7 @@ public abstract class HP_Item {
 	
 	// ========== Abstract method ========== //
 	public abstract void effect(Pokemons pokemon); // Applies item's effect on the pokemon  
-	
+	public abstract String getEffect(HP_Item item); 		   	   // getRestoreHP
 	
 	// Regular methods	
 	// ========== healSound ========== //
@@ -43,7 +43,4 @@ public abstract class HP_Item {
 		// get related methods
 		// ========== getMedName ========== //
 		public String getMedName() {return ItemName;}   // getMedName
-		// ========== getRestoreHP ========== //
-		public int getRestoreHP()  {return restore_hp;} // getRestoreHP
-		// ========== getDuration ========== //
 }// class

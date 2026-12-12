@@ -13,10 +13,10 @@ A small game about pokemons
 - [x] Fight with other pokemons
 - [x] Interact with pokemons of yours
   - [x] See the information
-  - [ ] Heal
+  - [x] Heal
   - [ ] Revive
-  - [ ] LVL Up
-  - [ ] Evolve
+  - [x] LVL Up
+  - [x] Evolve
   - [x] Free the pokemon
 
 

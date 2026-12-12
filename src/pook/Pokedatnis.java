@@ -19,6 +19,7 @@ public class Pokedatnis {
 	public ArrayList<Pokemons> 	       pObj = new ArrayList<>(); // ArrayList for a pokemons
 	public ArrayList<Pokemons>		  pTeam = new ArrayList<>(); // Array to make a team
 	public ArrayList<HP_Item> 	 	pHPItem = new ArrayList<>(); // ArrayList for a medical items
+	public ArrayList<HP_Item>     pRevivers = new ArrayList<>(); // ArrayList for a revivers
 	public ArrayList<DMG_Booster>  pDMGItem = new ArrayList<>(); // ArrayList for a damage items
 	public ArrayList<PokeBalls>    PokeBall = new ArrayList<>(); // ArrayList for a pokeballs
 	public static int credits = 1500;
@@ -46,12 +47,18 @@ public class Pokedatnis {
 		String[][] str = null;
 		String[] str2 = null;
 		*/
+		
 		int x = 0;
 		while(x < 3) {
 		Pokemons pokemon = makeAPokemon();
 		pObj.add(pokemon);
 		x++;
 		}
+		HP_Item rejuvenator = new Reviver("Rejuvenator", 100, 1.2, 1.1);
+		pRevivers.add(rejuvenator);
+		pHPItem.add(rejuvenator);
+		
+		
 		MapGenerating();
 		mapPrint(WorldMap);
 		ShowInfo();	
@@ -195,7 +202,7 @@ public class Pokedatnis {
 			    default:  System.out.println("Incorrect input");
 			}// switch
 			mapPrint(WorldMap);
-			}while(wasd != "x"); // do{}while					
+			}while(!wasd.equals("x")); // do{}while					
 		}//rCTRL
 		 
 		 
@@ -248,12 +255,17 @@ public class Pokedatnis {
 		
 		switch(answer) {
 		case 0: 
+			if(pTeam.isEmpty()) {
+				JOptionPane.showMessageDialog(null, "You need atleast one pokemon in the team to fight!");
+				break;
+			}
+			
 			enemy.setFight(true);
 			enemy.showInfo();
 			
 			int num ;
 			
-			num = selectPokemon();
+			num = selectTeam();
 			
 
 			if (num == -1) {
@@ -261,14 +273,15 @@ public class Pokedatnis {
 			    break;
 			}
 			
-			if(pObj.get(num).getHP() > 0) {
-			pObj.get(num).setFight(true);
-			pObj.get(num).setImage(pObj.get(num).getName() + "InFight");
+			if(pTeam.get(num).getHP() > 0) {
+				pTeam.get(num).setFight(true);
+				pTeam.get(num).setImage(pTeam.get(num).getName() + "InFight");
 			} else {
-				JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " has fallen!\nUse Reviver or Rejuvenator to bring him back!", "Oh no!", JOptionPane.ERROR_MESSAGE, pObj.get(num).getImage());
+				JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " has fallen!\nUse Reviver or Rejuvenator to bring him back!", "Oh no!", JOptionPane.ERROR_MESSAGE, pTeam.get(num).getImage());
+				break;
 			}// if hp > 0
 			
-			while(enemy.getHP() > 0 && pObj.get(num).getHP() > 0) {
+			while(enemy.getHP() > 0 && pTeam.get(num).getHP() > 0) {
 				int x = rand.nextInt(3);
 				JOptionPane.showMessageDialog(null, enemy.getName() + " attacks with " + enemy.getAbilities()[x][0], "ATTACK!", JOptionPane.WARNING_MESSAGE, enemy.getImage());
 			
@@ -277,16 +290,16 @@ public class Pokedatnis {
 				int def;
 				
 				if(enemyDamageType.equals("Physical")) {
-					def = pObj.get(num).getDEF();
+					def = pTeam.get(num).getDEF();
 				} else {
-					def = pObj.get(num).getSpecialDEF();
+					def = pTeam.get(num).getSpecialDEF();
 				}// if
 					
-				pObj.get(num).injured(enemy.attack(def, enemyDamage), enemyDamageType);
+				pTeam.get(num).injured(enemy.attack(def, enemyDamage), enemyDamageType);
 				
-				if(pObj.get(num).getHP() <= 0) {
-					JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
-					pObj.get(num).setFight(false);
+				if(pTeam.get(num).getHP() <= 0) {
+					JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
+					pTeam.get(num).setFight(false);
 					return;
 				}// if hp <= 0
 				// ------------------------------------------------------------------- // Enemy's turn. Now it is your turn	
@@ -295,7 +308,7 @@ public class Pokedatnis {
 				String[] methodList = {"Attack", "Heal", "Revive", "Catch the enemy pokemon", "Run"};
 				String hpShow = "|";
 				for(int i = 0; i < 10; i++) {
-					if(i * pObj.get(num).getMaxHP() < pObj.get(num).getHP() * 10) {
+					if(i * pTeam.get(num).getMaxHP() < pTeam.get(num).getHP() * 10) {
 						hpShow += "=";
 					} else {
 						hpShow += " ";
@@ -304,10 +317,10 @@ public class Pokedatnis {
 				hpShow += "|";
 		        String method = (String) JOptionPane.showInputDialog(
 			            null,
-			            pObj.get(num).getName() + " hp ===> " + pObj.get(num).getHP() + "/" + pObj.get(num).getMaxHP() + "\n" + hpShow,
+			            pTeam.get(num).getName() + " hp ===> " + pTeam.get(num).getHP() + "/" + pTeam.get(num).getMaxHP() + "\n" + hpShow,
 			            "Random Easter egg",
 			            JOptionPane.QUESTION_MESSAGE,
-			            pObj.get(num).getImage(),
+			            pTeam.get(num).getImage(),
 			            methodList,
 			            methodList[0]);
 			
@@ -322,7 +335,7 @@ public class Pokedatnis {
 			        			ArrayList<String> Attacks = new ArrayList<>();
 			        			
 			        	        for (int i = 0; i < 3; i++) {
-			        	        	Attacks.add(pObj.get(num).getAbilities()[i][0] + " " + pObj.get(num).getAbilities()[i][1] + "(" + pObj.get(num).getAbilitiesType()[i] + ")");	 // Ability damage (type)
+			        	        	Attacks.add(pTeam.get(num).getAbilities()[i][0] + " " + pTeam.get(num).getAbilities()[i][1] + "(" + pTeam.get(num).getAbilitiesType()[i] + ")");	 // Ability damage (type)
 			        	        }// i < pObj.get(num).getAbilities().length
 			        	
 			        	        String answerDMG = (String) JOptionPane.showInputDialog(
@@ -336,10 +349,10 @@ public class Pokedatnis {
 			        	        }// cancer button
 			   
 			        	         numDMG = Attacks.indexOf(answerDMG);
-			        	         JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " attacks with " + pObj.get(num).getAbilities()[numDMG][0], "ATTACK!", JOptionPane.INFORMATION_MESSAGE, pObj.get(num).getImage());
+			        	         JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " attacks with " + pTeam.get(num).getAbilities()[numDMG][0], "ATTACK!", JOptionPane.INFORMATION_MESSAGE, pTeam.get(num).getImage());
 			        	         
-			     				int yourDamage = Integer.parseInt(pObj.get(num).getAbilities()[numDMG][1]);
-			    				String yourDamageType = enemy.getAbilitiesType()[x];
+			     				int yourDamage = Integer.parseInt(pTeam.get(num).getAbilities()[numDMG][1]);
+			     				String yourDamageType = pTeam.get(num).getAbilitiesType()[numDMG];
 			    				int enemyDef;
 			    				
 			    				if(yourDamageType.equals("Physical")) {
@@ -348,29 +361,32 @@ public class Pokedatnis {
 			    					enemyDef = enemy.getSpecialDEF();
 			    				}// if
 			    					
-			    				enemy.injured(pObj.get(num).attack(enemyDef, yourDamage), yourDamageType);
+			    				enemy.injured(pTeam.get(num).attack(enemyDef, yourDamage), yourDamageType);
 			            	
 			                break;	
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Attack
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Heal
 			            case "Heal":
 			            	if(!pHPItem.isEmpty()) {
-			            		 JOptionPane.showMessageDialog(null, "There's no any item to heal the " + pObj.get(num).getName() + " with!"
+			            		 JOptionPane.showMessageDialog(null, "There's no any item to heal the " + pTeam.get(num).getName() + " with!"
 			            				 						   , "Oh no!", JOptionPane.ERROR_MESSAGE);
 			            	}// if !isEmpty()
 			            	
-			                if(pObj.get(num).getHP() <= 0) {
-			                	JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " can not be healed!\nA reviver is needed!", "Oh no!", JOptionPane.ERROR_MESSAGE);
+			                if(pTeam.get(num).getHP() <= 0) {
+			                	JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " can not be healed!\nA reviver is needed!", "Oh no!", JOptionPane.ERROR_MESSAGE);
 			                }// if can not be healed
 			                
-			                if(pObj.get(num).getHP() < pObj.get(num).getMaxHP()) {
+			                if(pTeam.get(num).getHP() < pTeam.get(num).getMaxHP()) {
 			                	// item choice
 			                }
 			                break;		
 			            // -------------------------------------------------------------------------------------------------------------------------------------------- // Heal
 					    // -------------------------------------------------------------------------------------------------------------------------------------------- // Revive
 			            case "Revive":
-			                // Revive selected Pokemon
+			            	if(!pRevivers.isEmpty()) {
+				            	int revive = selectRevive();
+				                pRevivers.get(revive).effect(pTeam.get(num));
+				            	}
 			                break;	
 				        // -------------------------------------------------------------------------------------------------------------------------------------------- // Revive
 				        // -------------------------------------------------------------------------------------------------------------------------------------------- // Catch the enemy pokemon 
@@ -391,11 +407,15 @@ public class Pokedatnis {
 			if(enemy.getHP() <= 0) {
 				JOptionPane.showMessageDialog(null, enemy.getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
 				int exp = rand.nextInt(100) + 10;	
-				JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " got " + exp + " experience points!");
-				pObj.get(num).setLVLPoints(exp);
-			} else if(pObj.get(num).getHP() <= 0){
-				JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
-				pObj.get(num).setFight(false);
+				JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " got " + exp + " experience points!");
+				pTeam.get(num).setLVLPoints(exp);
+				int x2 = rand.nextInt(2000) + 100;
+				credits += x2;
+				JOptionPane.showMessageDialog(null, "Credits in a reward: " + x2);
+				
+			} else if(pTeam.get(num).getHP() <= 0){
+				JOptionPane.showMessageDialog(null, pTeam.get(num).getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
+				pTeam.get(num).setFight(false);
 			}
 			
 			
@@ -475,7 +495,7 @@ public class Pokedatnis {
 	        "W/A/S/D - Move",
 	        "Inventory",
 	        "Make a team",
-	        "Pokemons actions",
+	        "Pokemons",
 	        "Quit"
 	    };
 
@@ -506,16 +526,20 @@ public class Pokedatnis {
 	                inventory();
 	                break;	            
 
-				case "Pokemons actions":
+				case "Pokemons":
 				
 				    if (!pObj.isEmpty()) {
 				
 				        int num = selectPokemon();
-				
+				        if (num == -1) 
+				        	break;
 				        String[] methodList = {
 				            "Information",
 				            "Heal",
+				            "LVL Up",
+				            "Evolve",
 				            "Revive",
+				            "Add to the team",
 				            "Free"
 				        };
 				
@@ -538,13 +562,36 @@ public class Pokedatnis {
 				                pObj.get(num).showInfo();
 				                break;				
 				            case "Heal":
-				                // Heal selected Pokemon
+				                int heal = selectHeal();
+				                pHPItem.get(heal).effect(pObj.get(num));
 				                break;				
 				            case "Revive":
-				                // Revive selected Pokemon
-				                break;			
+				            	if(!pRevivers.isEmpty()) {
+				            	int revive = selectRevive();
+				                pRevivers.get(revive).effect(pObj.get(num));
+				            	}
+				                break;	
+				            case "LVL Up":
+				            	pObj.get(num).lvlUp(pObj.get(num));
+				                break;
+				            case "Evolve":
+				            	pObj.get(num).evolve(pObj.get(num));
+				                break;
+				            case "Add to the team":
+				                Pokemons pokemonChoose = pObj.get(num);
+
+				                if (pTeam.contains(pokemonChoose)) {
+				                    JOptionPane.showMessageDialog(null, "The same pokemon can not be added twice!", "Oh no!", JOptionPane.WARNING_MESSAGE);
+				                } else if (pTeam.size() >= 3) {
+				                    JOptionPane.showMessageDialog(null, "Not enough slots in the team!\nSlots: " + pTeam.size() + "/3");
+				                } else {
+				                    pTeam.add(pokemonChoose);
+				                    JOptionPane.showMessageDialog(null, pokemonChoose.getName() + " was added to the team! " + pTeam.size() + "/3", "Info", JOptionPane.INFORMATION_MESSAGE);
+				                }// if player tries to add the same pokemon
+				                break;  
 				            case "Free":				
 				            	 pObj.get(num).FreePokemon();
+				            	 pTeam.remove(pObj.get(num));
 				                 pObj.remove(num);
 				                break;
 				        }// switch "method"
@@ -609,30 +656,24 @@ public class Pokedatnis {
 		
 		// ========== HealArray =========== //
 		public void HealArray() {
-			int green = 0, red = 0, reviver = 0, rejuvinator = 0, potion = 0, mPotion = 0, gPotion = 0, applePie = 0;
+			int green = 0, red = 0, potion = 0, mPotion = 0, gPotion = 0;
 
 			for (int i = 0; i < pHPItem.size(); i++) {
 			    switch (pHPItem.get(i).getMedName()) {
 			        case "Green Berrie":  green++; 		 break;
 			        case "Red Berrie":    red++;   		 break;
-			        case "Reviver":   	  reviver++;     break;
-			        case "Rejuvinator":   rejuvinator++; break;
 			        case "Small Potion":  potion++; 	 break;
 			        case "Great Potion":  gPotion++;	 break;
 			        case "Master Potion": mPotion++;     break;
-			        case "Apple Pie":     applePie++;	 break;
 			    }// switch "pHPItem.get(i).getMedName()"
 			}// i < pHPItem.size();
 
 			String str = "";
 			if (green > 0) 		 str += "Green Berrie: " + green + "x (+5 HP)\n";
 			if (red > 0) 		 str += "Red Berrie: " + red + "x (+10 HP)\n";
-			if (reviver > 0) 	 str += "Reviver: " + reviver + "x (revives pokemon)\n";
-			if (rejuvinator > 0) str += "Rejuvinator: " + rejuvinator + "x (revives pokemon +20% DMG, +10% DEF)\n";
 			if (potion > 0) 	 str += "Small Potion: " + potion + "x (+20 HP)\n";
 			if (gPotion > 0) 	 str += "Great Potion: " + gPotion + "x (+50 HP)\n";
 			if (mPotion > 0) 	 str += "Master Potion: " + mPotion + "x (+100 HP)\n";
-			if (applePie > 0) 	 str += "Apple Pie: " + applePie + "x (+30 HP)\n";
 
 		    if (str.isEmpty()) {
 		    	JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
@@ -642,10 +683,33 @@ public class Pokedatnis {
 		}// HealArray
 		
 		
+		// ========== ReviveArray =========== //
+				public void ReviveArray() {
+					int reviver = 0, rejuvenator = 0;
+
+					for (int i = 0; i < pRevivers.size(); i++) {
+					    switch (pRevivers.get(i).getMedName()) {
+					        case "Reviver":   	  reviver++;     break;
+					        case "Rejuvinator":   rejuvenator++; break;
+					    }// switch "pHPItem.get(i).getMedName()"
+					}// i < pHPItem.size();
+
+					String str = "";
+					if (reviver > 0) 	 str += "Reviver: " + reviver + "x (revives pokemon)\n";
+					if (rejuvenator > 0) str += "Rejuvenator: " + rejuvenator + "x (revives pokemon +20% DMG, +10% DEF)\n";
+
+				    if (str.isEmpty()) {
+				    	JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
+				    } else {
+				        JOptionPane.showMessageDialog(null, str, "Reviving items", JOptionPane.INFORMATION_MESSAGE);
+				    }// if.else
+				}// ReviveArray
+		
+		
 
 		// ========== DMGArray =========== //
 		public void DMGArray() {
-		    int spicyBerrie = 0, xAttack = 0, champCrown = 0, thunderShard = 0, tsunami = 0, fireTornado = 0, poisonedSpike = 0;
+		    int spicyBerrie = 0, xAttack = 0, champCrown = 0, thunderShard = 0, tsunami = 0, fireTornado = 0, poisonedSpike = 0, earthMover = 0;
 
 		    for (int i = 0; i < pDMGItem.size(); i++) {
 
@@ -654,9 +718,10 @@ public class Pokedatnis {
 		            case "X Attack":      xAttack++;      	break;
 		            case "Champ Crown":   champCrown++;   	break;
 		            case "Thunder Shard": thunderShard++; 	break;
-		            case "Earth Mover":   tsunami++;   	    break;
+		            case "Earth Mover":   earthMover++;   	break;
 		            case "Fire Tornado":  fireTornado++;    break;
-		            case "Poisoned Spike": poisonedSpike++; break;
+		            case "Poisoned Spike":poisonedSpike++;  break;
+		            case "Tsunami": 	  tsunami++; 		break;
 		        }// switch "pDMGItem.get(i).getDMGName()"
 
 		    }// i < pDMGItem.size();
@@ -669,7 +734,7 @@ public class Pokedatnis {
 		    if (tsunami > 0)       str += "Tsunami: " + tsunami + "x (+30 water DMG)\n";
 		    if (fireTornado > 0)   str += "Fire Tornado: " + fireTornado + "x (+20 fire DMG)\n";
 		    if (poisonedSpike > 0) str += "Poisoned Spike: " + poisonedSpike + "x (+10 grass DMG)\n";
-
+		    if (earthMover > 0)    str += "Earth Mover: " + earthMover + "x (+10 grass DMG +10 DMG)\n";
 		    
 		    if (str.isEmpty()) {
 		        JOptionPane.showMessageDialog(null, "¯\\_(ツ)_/¯");
@@ -715,7 +780,7 @@ public class Pokedatnis {
 			int lvl   = Pokedatnis.rand.nextInt(8)  +  1;   
 			int dmg   = Pokedatnis.rand.nextInt(21) + 40;  
 			int spDMG = Pokedatnis.rand.nextInt(26) + 40;  
-			int def   = Pokedatnis.rand.nextInt(5) + 10;  
+			int def   = Pokedatnis.rand.nextInt(5)  + 10;  
 			int spDEF = Pokedatnis.rand.nextInt(10) + 20;  
 			String[][] abilities;
 			String[]   abilitiesType;
@@ -819,7 +884,7 @@ public class Pokedatnis {
 			}//
 		}// radnomLVLUp
 		
-		
+		// ========== selectPokemon ========== //
 		public int selectPokemon() {
 			 if (!pObj.isEmpty()) {
 			int num;
@@ -846,5 +911,95 @@ public class Pokedatnis {
 	        return num = SMTH.indexOf(answer);
 		}// if !is.Empty()
 			 return 0;
-		}
+		}// selectPokemon
+		
+		// ========== selectTeam ========== //
+		public int selectTeam() {
+			 if (!pObj.isEmpty()) {
+			int num;
+			ArrayList<String> SMTH = new ArrayList<>();
+			
+	        for (int i = 0; i < pTeam.size(); i++) {
+	            SMTH.add(pTeam.get(i).getName() + " " + pTeam.get(i).getHP() + "/" + pTeam.get(i).getMaxHP() + " (" + pTeam.get(i).getType() + ")");
+	        }
+	
+	        String answer = (String) JOptionPane.showInputDialog(
+	        	    null,
+	        	    "Which Pokemon will you select?",
+	        	    "Select a Pokemon",
+	        	    JOptionPane.QUESTION_MESSAGE,
+	        	    null,
+	        	    SMTH.toArray(),
+	        	    SMTH.get(0)
+	        	);
+	
+	        if (answer == null) {
+	           return -1;
+	        }
+	
+	        return num = SMTH.indexOf(answer);
+		}// if !is.Empty()
+			 return 0;
+		}// selectTeam
+		
+		// ========== selectHeal ========== //
+		public int selectHeal() {
+			 if (!pObj.isEmpty()) {
+			int num;
+			ArrayList<String> SMTH = new ArrayList<>();
+			
+	        for (int i = 0; i < pHPItem.size(); i++) {
+	            SMTH.add(pHPItem.get(i).getMedName() + " (+" + pHPItem.get(i).getEffect(pHPItem.get(i)) + " HP)");
+	        }
+	
+	        String answer = (String) JOptionPane.showInputDialog(
+	        	    null,
+	        	    "Which heal item will you select?",
+	        	    "Select a healing item",
+	        	    JOptionPane.QUESTION_MESSAGE,
+	        	    null,
+	        	    SMTH.toArray(),
+	        	    SMTH.get(0)
+	        	);
+	
+	        if (answer == null) {
+	           return -1;
+	        }
+	
+	        return num = SMTH.indexOf(answer);
+		}// if !is.Empty()
+			 return 0;
+		}// selectHeal
+		
+		
+		// ========== selectRevive ========== //
+		public int selectRevive() {
+			 if (!pObj.isEmpty()) {
+			int num;
+			ArrayList<String> SMTH = new ArrayList<>();
+			
+	        for (int i = 0; i < pRevivers.size(); i++) {
+	            SMTH.add(pRevivers.get(i).getMedName() + " (+" + pRevivers.get(i).getEffect(pRevivers.get(i)) + " HP)");
+	        }
+	
+	        String answer = (String) JOptionPane.showInputDialog(
+	        	    null,
+	        	    "Which reviver will you select?",
+	        	    "Select a reviver",
+	        	    JOptionPane.QUESTION_MESSAGE,
+	        	    null,
+	        	    SMTH.toArray(),
+	        	    SMTH.get(0)
+	        	);
+	
+	        if (answer == null) {
+	           return -1;
+	        }
+	
+	        return num = SMTH.indexOf(answer);
+		}// if !is.Empty()
+			 return 0;
+		}// selectRevive
+		
+		
 }// class

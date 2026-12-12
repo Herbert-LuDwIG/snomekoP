@@ -20,17 +20,28 @@ public class FireP extends Pokemons {
 	@Override // Evolves the pokemon
 	public void evolve(Pokemons pokemon) {
 		ImageIcon image2 = pokemon.makeAnImage("EvolutionF");
+		String name = pokemon.getName();
+		
+		if (pokemon.getName().equals("Charmeleon") || pokemon.getName().equals("Quilava") || pokemon.getName().equals("Combusken") || pokemon.getName().equals("Ninetales")) { 
+		    JOptionPane.showMessageDialog(null, name + " can't evolve");
+		    return;
+		}// if name.equals(name)
 		
 		switch(pokemon.getName().toLowerCase()) {
-	    case "charmander": if (pokemon.getLVL() >= 16) { pokemon.setImage("charmeleon"); pokemon.setName("Charmeleon"); } break;
+	    case "charmander": if (pokemon.getLVL() >= 16 && pokemon.getName().equals("Charmander")) { pokemon.setImage("charmeleon"); pokemon.setName("Charmeleon"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 1st pokemon
-	    case "cyndaquil":  if (pokemon.getLVL() >= 14) { pokemon.setImage("quilava"); pokemon.setName("Quilava"); } break;
+	    case "cyndaquil":  if (pokemon.getLVL() >= 14 && pokemon.getName().equals("Cyndaquil")) { pokemon.setImage("quilava"); pokemon.setName("Quilava"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 2nd pokemon
-	    case "torchic":    if (pokemon.getLVL() >= 16) { pokemon.setImage("combusken"); pokemon.setName("Combusken"); } break;
+	    case "torchic":    if (pokemon.getLVL() >= 16 && pokemon.getName().equals("Torchic")) { pokemon.setImage("combusken"); pokemon.setName("Combusken"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 3rd pokemon
-	    case "vulpix":     if (pokemon.getLVL() >= 16) { pokemon.setImage("ninetales"); pokemon.setName("Ninetales"); } break;
+	    case "vulpix":     if (pokemon.getLVL() >= 16 && pokemon.getName().equals("Vulpix")) { pokemon.setImage("ninetales"); pokemon.setName("Ninetales"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 4th pokemon
 		}// switch "pokemon.getName()"
+		
+		if (pokemon.getName().equals(name)) { 
+		    JOptionPane.showMessageDialog(null, name + " can't evolve yet (level " + pokemon.getLVL() + ").");
+		    return;
+		}
 		
 		int hp = pokemon.getHP();
 		int maxhp = pokemon.getMaxHP();
@@ -41,19 +52,20 @@ public class FireP extends Pokemons {
 		
 		pokemon.setMaxHP(pokemon.getMaxHP() * 2);   
 		pokemon.setHP(pokemon.getHP() * 2);
-		pokemon.setDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
+		pokemon.setDMG((int) Math.floor(pokemon.getDMG() * 1.75));
 		pokemon.setSpDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
 		pokemon.setDEF((int) Math.floor(pokemon.getDEF() * 1.25));
 		pokemon.setSpDEF((int) Math.floor(pokemon.getSpecialDEF() * 1.25));
 		
 		JOptionPane.showMessageDialog(null,
-		        "A fire tornado is surrounding " + pokemon.getName()
+		        "Clouds are gathering above " + pokemon.getName()
 		        + "\n" + hp + " ---> " + pokemon.getHP() + " (HP)"
 		        + "\n" + maxhp + " ---> " + pokemon.getMaxHP() + " (Max HP)"
 		        + "\n" + dmg + " ---> " + pokemon.getDMG() + " (Damage)"
 		        + "\n" + sdmg + " ---> " + pokemon.getSpecialDMG() + " (Special damage)"
 		        + "\n" + def + " ---> " + pokemon.getDEF() + " (Defense)"
-		        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)",
+		        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)"
+		        +"\n" + name + " ---> " + pokemon.getName(),
 		        "Evolution!", JOptionPane.INFORMATION_MESSAGE, image2);
 	}// evolve
 
@@ -101,7 +113,7 @@ public class FireP extends Pokemons {
 		damageSound();
 	    int hpbefore = getHP();
 	    setHP((int) Math.floor(getHP() - (damage + x)));
-	    JOptionPane.showMessageDialog(null, getName() + " has lost " + (getHP() - hpbefore));
+	    JOptionPane.showMessageDialog(null, getName() + " has lost " + (hpbefore - getHP()));;
 	    
 	    if(getHP() <= 0) {
 	    	setHP(0);

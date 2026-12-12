@@ -18,17 +18,28 @@ public class GrassP extends Pokemons {
 	@Override // Evolves the pokemon
 	public void evolve(Pokemons pokemon) {
 		ImageIcon image2 = pokemon.makeAnImage("EvolutionG");
+		String name = pokemon.getName();
+		
+		if (pokemon.getName().equals("Ivysaur") || pokemon.getName().equals("Grovyle") || pokemon.getName().equals("Dartrix") || pokemon.getName().equals("Bayleef")) { 
+		    JOptionPane.showMessageDialog(null, name + " can't evolve");
+		    return;
+		}// if name.equals(name)
 		
 		switch(pokemon.getName().toLowerCase()) {
-	    case "bulbasaur":  if (pokemon.getLVL() >= 16) { pokemon.setImage("ivysaur"); pokemon.setName("Ivysaur"); } break;
+	    case "bulbasaur":  if (pokemon.getLVL() >= 16 && pokemon.getName().equals("Bulbasaur")) { pokemon.setImage("ivysaur"); pokemon.setName("Ivysaur"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 1st pokemon
-	    case "treecko":    if (pokemon.getLVL() >= 16) { pokemon.setImage("grovyle"); pokemon.setName("Grovyle"); } break;
+	    case "treecko":    if (pokemon.getLVL() >= 16 && pokemon.getName().equals("Treecko")) { pokemon.setImage("grovyle"); pokemon.setName("Grovyle"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 2nd pokemon
-	    case "rowlet":     if (pokemon.getLVL() >= 17) { pokemon.setImage("dartrix"); pokemon.setName("Dartrix"); } break;
+	    case "rowlet":     if (pokemon.getLVL() >= 17 && pokemon.getName().equals("Rowlet")) { pokemon.setImage("dartrix"); pokemon.setName("Dartrix"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 3rd pokemon
-	    case "chikorita":  if (pokemon.getLVL() >= 16) { pokemon.setImage("bayleef"); pokemon.setName("Bayleef"); } break;
+	    case "chikorita":  if (pokemon.getLVL() >= 16 && pokemon.getName().equals("Chikorita")) { pokemon.setImage("bayleef"); pokemon.setName("Bayleef"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 	    // ---------------------------------------------------------------------------------------------------------------------- // 4th pokemon
 		}// switch "pokemon.getName()"
+		
+		if (pokemon.getName().equals(name)) { 
+		    JOptionPane.showMessageDialog(null, name + " can't evolve yet (level " + pokemon.getLVL() + ").");
+		    return;
+		}
 		
 		int hp = pokemon.getHP();
 		int maxhp = pokemon.getMaxHP();
@@ -39,19 +50,20 @@ public class GrassP extends Pokemons {
 		
 		pokemon.setMaxHP(pokemon.getMaxHP() * 2);   
 		pokemon.setHP(pokemon.getHP() * 2);
-		pokemon.setDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
+		pokemon.setDMG((int) Math.floor(pokemon.getDMG() * 1.75));
 		pokemon.setSpDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
 		pokemon.setDEF((int) Math.floor(pokemon.getDEF() * 1.25));
 		pokemon.setSpDEF((int) Math.floor(pokemon.getSpecialDEF() * 1.25));
 		
 		JOptionPane.showMessageDialog(null,
-		        "More powerful acid is flowing in " + pokemon.getName()
+		        "Clouds are gathering above " + pokemon.getName()
 		        + "\n" + hp + " ---> " + pokemon.getHP() + " (HP)"
 		        + "\n" + maxhp + " ---> " + pokemon.getMaxHP() + " (Max HP)"
 		        + "\n" + dmg + " ---> " + pokemon.getDMG() + " (Damage)"
 		        + "\n" + sdmg + " ---> " + pokemon.getSpecialDMG() + " (Special damage)"
 		        + "\n" + def + " ---> " + pokemon.getDEF() + " (Defense)"
-		        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)",
+		        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)"
+		        +"\n" + name + " ---> " + pokemon.getName(),
 		        "Evolution!", JOptionPane.INFORMATION_MESSAGE, image2);
 	}// evolve
 
@@ -105,7 +117,7 @@ public class GrassP extends Pokemons {
 		damageSound();
 	    int hpbefore = getHP();
 	    setHP((int) Math.floor(getHP() - (damage + x)));
-	    JOptionPane.showMessageDialog(null, getName() + " has lost " + (getHP() - hpbefore));
+	    JOptionPane.showMessageDialog(null, getName() + " has lost " + (hpbefore - getHP()));
 	    
 	    
 	    if(getHP() <= 0) {

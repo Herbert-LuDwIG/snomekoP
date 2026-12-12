@@ -16,17 +16,29 @@ public class ElectricP extends Pokemons {
 		@Override // Evolves the pokemon
 		public void evolve(Pokemons pokemon) {
 			ImageIcon image2 = pokemon.makeAnImage("EvolutionE");
-
+			String name = pokemon.getName();
+			
+			if (pokemon.getName().equals("Raichu") || pokemon.getName().equals("Flaaffy") || pokemon.getName().equals("Luxio") || pokemon.getName().equals("Manectric")) { 
+			    JOptionPane.showMessageDialog(null, name + " can't evolve");
+			    return;
+			}// if name.equals(name)
+			
 			switch(pokemon.getName().toLowerCase()) {
-		    case "pikachu":    if (pokemon.getLVL() >= 15) pokemon.setImage("raichu");   pokemon.setName("Raichu");   break;
+		    case "pikachu":    if (pokemon.getLVL() >= 15 && pokemon.getName().equals("Pikachu")) { pokemon.setImage("raichu");   pokemon.setName("Raichu");} else { JOptionPane.showMessageDialog(null, "Not enough LVL");}   break;
 		    // -------------------------------------------------------------------------------- // 1st pokemon
-		    case "mareep":     if (pokemon.getLVL() >= 15) pokemon.setImage("flaaffy");  pokemon.setName("Flaaffy");  break;
+		    case "mareep":     if (pokemon.getLVL() >= 15 && pokemon.getName().equals("Mareep")) { pokemon.setImage("flaaffy");  pokemon.setName("Flaaffy"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 		    // -------------------------------------------------------------------------------- // 2nd pokemon
-		    case "shinx":      if (pokemon.getLVL() >= 15) pokemon.setImage("luxio"); 	 pokemon.setName("Luxio"); 	  break;
+		    case "shinx":      if (pokemon.getLVL() >= 15 && pokemon.getName().equals("Shinx")) { pokemon.setImage("luxio"); 	 pokemon.setName("Luxio"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");}	  break;
 		    // -------------------------------------------------------------------------------- // 3rd pokemon  
-		    case "electrike":  if (pokemon.getLVL() >= 26) pokemon.setImage("manectric");pokemon.setName("Manectric");break;
+		    case "electrike":  if (pokemon.getLVL() >= 26 && pokemon.getName().equals("Electrike")) { pokemon.setImage("manectric");pokemon.setName("Manectric"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 		    // -------------------------------------------------------------------------------- // 4th pokemon
+		    
 			}// switch "pokemon.getName()"
+			
+			if (pokemon.getName().equals(name)) { 
+			    JOptionPane.showMessageDialog(null, name + " can't evolve yet (level " + pokemon.getLVL() + ").");
+			    return;
+			}
 			
 			int hp = pokemon.getHP();
 			int maxhp = pokemon.getMaxHP();
@@ -37,19 +49,20 @@ public class ElectricP extends Pokemons {
 			
 			pokemon.setMaxHP(pokemon.getMaxHP() * 2);   
 			pokemon.setHP(pokemon.getHP() * 2);
-			pokemon.setDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
+			pokemon.setDMG((int) Math.floor(pokemon.getDMG() * 1.75));
 			pokemon.setSpDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
 			pokemon.setDEF((int) Math.floor(pokemon.getDEF() * 1.25));
 			pokemon.setSpDEF((int) Math.floor(pokemon.getSpecialDEF() * 1.25));
 			
 			JOptionPane.showMessageDialog(null,
-			        "Lightning bolts are coming out of " + pokemon.getName()
+			        "Clouds are gathering above " + pokemon.getName()
 			        + "\n" + hp + " ---> " + pokemon.getHP() + " (HP)"
 			        + "\n" + maxhp + " ---> " + pokemon.getMaxHP() + " (Max HP)"
 			        + "\n" + dmg + " ---> " + pokemon.getDMG() + " (Damage)"
 			        + "\n" + sdmg + " ---> " + pokemon.getSpecialDMG() + " (Special damage)"
 			        + "\n" + def + " ---> " + pokemon.getDEF() + " (Defense)"
-			        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)",
+			        + "\n" + sdef + " ---> " + pokemon.getSpecialDEF() + " (Special defense)"
+			        +"\n" + name + " ---> " + pokemon.getName(),
 			        "Evolution!", JOptionPane.INFORMATION_MESSAGE, image2);
 		}// evolve
 
@@ -99,7 +112,7 @@ public class ElectricP extends Pokemons {
 			damageSound();
 		    int hpbefore = getHP();
 		    setHP((int) Math.floor(getHP() - (damage + x)));
-		    JOptionPane.showMessageDialog(null, getName() + " has lost " + (getHP() - hpbefore));
+		    JOptionPane.showMessageDialog(null, getName() + " has lost " + (hpbefore - getHP()));
 		    
 		    if(getHP() <= 0) {
 		    	setHP(0);

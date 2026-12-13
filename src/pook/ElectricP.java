@@ -50,7 +50,7 @@ public class ElectricP extends Pokemons {
 			pokemon.setMaxHP(pokemon.getMaxHP() * 2);   
 			pokemon.setHP(pokemon.getHP() * 2);
 			pokemon.setDMG((int) Math.floor(pokemon.getDMG() * 1.75));
-			pokemon.setSpDMG((int) Math.floor(pokemon.getSpecialDEF() * 1.75));
+			pokemon.setSpDMG((int) Math.floor(pokemon.getSpecialDMG() * 1.75));
 			pokemon.setDEF((int) Math.floor(pokemon.getDEF() * 1.25));
 			pokemon.setSpDEF((int) Math.floor(pokemon.getSpecialDEF() * 1.25));
 			

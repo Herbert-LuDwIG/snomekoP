@@ -93,14 +93,12 @@ public abstract class Pokemons {
 				} else if (LVL >= 20) {
 				    Rarity = "Epic";
 				}// if
-				
+				JOptionPane.showMessageDialog(null, getName() + "'s LVL now is " + getLVL());
 			}// while()
 		} else {
-			double x = Math.pow(LVL, 3);
-			double x2 = Math.pow(LVL + 1, 3);
-			JOptionPane.showMessageDialog(null, "LVL points to level up " + LVL + " ===> " + (LVL+1) + ": \n" + (x2 - x), "Not enough points!", JOptionPane.ERROR_MESSAGE);
-		}// if 
-	}//lvlUp
+			JOptionPane.showMessageDialog(null, "LVL points to level up " + LVL + " ===> " + (LVL+1) + ": \n" + Math.pow(LVL + 1, 3) + "\nPoints still missing ===> " + (Math.pow(LVL + 1, 3) - pokemon.getLVLPoints()), "Not enough points!", JOptionPane.ERROR_MESSAGE);
+		}// if
+	}// lvlUp
 	
 	// ========== StatUp ========== //
 	public int StatUp(int base) {

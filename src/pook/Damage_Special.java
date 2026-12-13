@@ -47,4 +47,6 @@ public class Damage_Special extends DMG_Booster {
 		}// if...else if...else if...else if
 	}// effect
 
+	
+	
 }// class

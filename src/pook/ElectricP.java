@@ -30,7 +30,7 @@ public class ElectricP extends Pokemons {
 		    // -------------------------------------------------------------------------------- // 2nd pokemon
 		    case "shinx":      if (pokemon.getLVL() >= 15 && pokemon.getName().equals("Shinx")) { pokemon.setImage("luxio"); 	 pokemon.setName("Luxio"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");}	  break;
 		    // -------------------------------------------------------------------------------- // 3rd pokemon  
-		    case "electrike":  if (pokemon.getLVL() >= 26 && pokemon.getName().equals("Electrike")) { pokemon.setImage("manectric");pokemon.setName("Manectric"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
+		    case "electrike":  if (pokemon.getLVL() >= 16 && pokemon.getName().equals("Electrike")) { pokemon.setImage("manectric");pokemon.setName("Manectric"); } else { JOptionPane.showMessageDialog(null, "Not enough LVL");} break;
 		    // -------------------------------------------------------------------------------- // 4th pokemon
 		    
 			}// switch "pokemon.getName()"

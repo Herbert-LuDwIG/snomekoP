@@ -138,10 +138,6 @@ public class WaterP extends Pokemons {
 	@Override
 	// ========== showInfo ========== //
 	public void showInfo() {
-		System.out.println(getVuln());
-		System.out.println(getVuln2());
-		System.out.println(getUnVuln());
-		System.out.println(getUnVuln2());
 		JOptionPane.showMessageDialog(null, "|===== Pokemon statistics =====|\n" + 
 											"\n Name: " + getName() + 
 											"\n ----------------------------" +

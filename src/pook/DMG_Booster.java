@@ -4,6 +4,7 @@ public abstract class DMG_Booster {
 	// ========== Attributes ========== //
 	private double bonus;  	 // Item's multiplying booster
 	private String ItemName; // Item's name
+	private String type;	 // Item's type
 	
 	// ========== DMG_Booster constructor ========== //
 	public DMG_Booster(String name, double mult) {
@@ -23,7 +24,8 @@ public abstract class DMG_Booster {
 		public String getDMGName() {return ItemName;}   // getDMGName
 		// ========== getBonus ========== //
 		public double getBonus()   {return bonus;} 		// getBonus
-	
+		// ========== getType ========== //
+		public String getType() {return type;}		// getType
 		
 		
 }// class

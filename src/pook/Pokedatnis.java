@@ -39,7 +39,11 @@ public class Pokedatnis {
 		pokemon.showInfo();
 		pokemon.injured(30, "Electrical");
 		pokemon.showInfo();
-		
+		int x = 0;
+		while(x < 4) {
+		pObj.add(makeAPokemon());
+		x++;
+		}
 		
 		pokemon.showInfo();
 		pokemon.setLVLPoints(122222);
@@ -50,15 +54,13 @@ public class Pokedatnis {
 		String[] str2 = null;
 		*/
 		
-		int x = 0;
-		while(x < 4) {
-		pObj.add(makeAPokemon());
-		x++;
-		}
+		
 		
 		
 		MapGenerating();
 		mapPrint(WorldMap);
+		pObj.add(makeAPokemon());
+		JOptionPane.showMessageDialog(null, "You got " + pObj.getFirst().getName() + " as your 1st pokemon!\nCheck out \"Pokemons\" to add him to the team!");
 		ShowInfo();	
 		
 		
@@ -233,8 +235,7 @@ public class Pokedatnis {
 	// ========== fight ========== // Starts the battle between the pokemons 
 	public void fight() {
 		String[] options = {"Fight", "Avoid"};
-		Pokemons enemy;
-		enemy = makeAPokemon();
+		Pokemons enemy = makeAPokemon();
 		int answer = JOptionPane.showOptionDialog(null,enemy.getName() + " is attacking you!\n----------------", "Fight!",JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,enemy.getImage(), options, options[0]);
 		boolean Alive = false;
 		boolean caught = false;
@@ -411,7 +412,7 @@ public class Pokedatnis {
 				}// while{} turn
 				
 				if(caught) break;			// fight is over
-				if(!attacked) continue;		// choose again, enemy does not attack
+				if(!attacked) continue;		// choose again
 				
 				String hpShow2 = "|";
 				for(int i = 0; i < 25; i++) {
@@ -491,7 +492,7 @@ public class Pokedatnis {
 			}// if the player did not leave
 			break;
 			// ---------------------------------------------------------------------------------------------- // case 1
-			case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); WorldMap[rX][rY] = ' '; break;
+			case 1: JOptionPane.showMessageDialog(null, "You escaped the fight!"); break;
 		}// switch "answer"
 	}// fight	
 	
@@ -652,26 +653,41 @@ public class Pokedatnis {
 	
 	// ========== randomEvent ========== // Initialize a random event
 	public void randomEvent() {
+		String[] options = {"Search for items", "Leave"};
+		int answer = JOptionPane.showOptionDialog(null, "You found the place that looks like it may give you something", "Fight!",JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+		
+		switch(answer) {
+		case 0:
 			int x = rand.nextInt(2) + 1; 
-				
 			switch(x) {
-			case 1: if((rand.nextInt(25) + 1) == 16) {JOptionPane.showMessageDialog(null, "A magical item was found!");
+			case 1: if((rand.nextInt(25) + 1) == 16 && !pObj.isEmpty()) {JOptionPane.showMessageDialog(null, "A magical item was found!");
 														randomLVLUp();
+														WorldMap[rX][rY] = ' ';
 														break;
+														
 														} else {
 															JOptionPane.showMessageDialog(null, "You looked up the place, but found nothing");
+															WorldMap[rX][rY] = ' ';
 															break;
 														}// if lucky enough
 			
 			case 2:	if((rand.nextInt(25) + 1) == 17) {JOptionPane.showMessageDialog(null, "You found the pokemon egg!");
 														pObj.add(makeAPokemon());
 														pObj.getLast().showInfo();
+														WorldMap[rX][rY] = ' ';
 														break;
 														} else {
 															JOptionPane.showMessageDialog(null, "You looked up the place, but found nothing");
+															WorldMap[rX][rY] = ' ';
 															break;
 														}// if lucky enough
 			}// switch "x"
+			break;
+		case 1:
+			JOptionPane.showMessageDialog(null, "You decided that it doesn't worth it");
+			break;
+		}
+	
 					
 	}// randomEvent
 	
@@ -1091,7 +1107,7 @@ public class Pokedatnis {
 		public void randomLVLUp(){
 			if(!pObj.isEmpty()) {
 				int x = rand.nextInt(pObj.size());
-				pObj.get(x).lvlUp(pObj.get(x));
+				pObj.get(x).setLVL((pObj.get(x).getLVL() + 1));
 				JOptionPane.showMessageDialog(null, pObj.get(x).getName() + "'s level was increased by 1!");
 			}//
 		}// radnomLVLUp

@@ -209,6 +209,8 @@ public abstract class Pokemons {
 	public void setMaxHP(int Maxhp) {this.Maxhp = Maxhp;} 		     // setMaxHP
 	// ========== setDEF ========== //
 	public void setDEF(int DEF) {this.DEF = DEF;} 		 	 	     // setDEF
+	// ========== setLVL ========== //
+	public void setLVL(int lvl) {LVL = lvl;} 		 	 	    	 // setLVL
 	// ========== setSpDEF ========== //
 	public void setSpDEF(int sDEF) {this.SpecialDEF = sDEF;} 	     // setSpDEF
 	// ========== setDMG ========== //

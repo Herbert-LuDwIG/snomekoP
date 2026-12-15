@@ -367,7 +367,7 @@ public class Pokedatnis {
 								pObj.add(enemy);
 								caught = true;
 							} else {
-								JOptionPane.showMessageDialog(null, "Catch wasn't successful!\nChances: " + df1.format((y * 100)), "Oh no!", JOptionPane.ERROR_MESSAGE);
+								JOptionPane.showMessageDialog(null, "Catch wasn't successful!\nChances: " + df1.format((y * 100)) + "%", "Oh no!", JOptionPane.ERROR_MESSAGE);
 							}// if catch was successful
 							PokeBall.remove(numBall);
 							break;

@@ -363,7 +363,7 @@ public class Pokedatnis {
 							y = PokeBall.get(numBall).catchThePokemon(enemy, 1);
 							
 							if(r <= (y * 100)) {
-								JOptionPane.showMessageDialog(null, enemy.getName() + " was catched!\nChances: " + (y * 100), "Oh yes!", JOptionPane.INFORMATION_MESSAGE);
+								JOptionPane.showMessageDialog(null, enemy.getName() + " was catched!\nChances: " + (y * 100) + "%", "Oh yes!", JOptionPane.INFORMATION_MESSAGE);
 								pObj.add(enemy);
 								caught = true;
 							} else {

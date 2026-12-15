@@ -85,16 +85,16 @@ public abstract class Pokemons {
 				pokemon.setHP(pokemon.getMaxHP());
 				pokemon.setDMG(pokemon.getDMG() + StatUp(BasedmgOutput));
 				pokemon.setSpDMG(pokemon.getSpecialDMG() + StatUp(BaseSpecialdmgOutput));
-				pokemon.setDEF(pokemon.getDEF() + StatUp(BaseDEF / 17));
-				pokemon.setSpDEF(pokemon.getSpecialDEF() + StatUp(BaseSpecialDEF / 17));
+				pokemon.setDEF(pokemon.getDEF() + StatUp(BaseDEF));
+				pokemon.setSpDEF(pokemon.getSpecialDEF() + StatUp(BaseSpecialDEF));
 				pokemon.setUltimate(pokemon.getSpecialDMG() * 2);
 				if (LVL >= 40) {
 				    Rarity = "Legendary";
 				} else if (LVL >= 20) {
 				    Rarity = "Epic";
-				}// if
-				JOptionPane.showMessageDialog(null, getName() + "'s LVL now is " + getLVL());
+				}// if				
 			}// while()
+			JOptionPane.showMessageDialog(null, getName() + "'s LVL now is " + getLVL());
 		} else {
 			JOptionPane.showMessageDialog(null, "LVL points to level up " + LVL + " ===> " + (LVL+1) + ": \n" + Math.pow(LVL + 1, 3) + "\nPoints still missing ===> " + (Math.pow(LVL + 1, 3) - pokemon.getLVLPoints()), "Not enough points!", JOptionPane.ERROR_MESSAGE);
 		}// if

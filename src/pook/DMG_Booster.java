@@ -4,12 +4,13 @@ public abstract class DMG_Booster {
 	// ========== Attributes ========== //
 	private double bonus;  	 // Item's multiplying booster
 	private String ItemName; // Item's name
-	private String type;	 // Item's type
+	private String type; 	 // Item's type of multiplying damage (Electrical, Grass, Fire, Water, Universal)
 	
 	// ========== DMG_Booster constructor ========== //
-	public DMG_Booster(String name, double mult) {
+	public DMG_Booster(String name, double mult, String type) {
 		ItemName = name;
 		bonus = mult;
+		this.type = type;
 	}// DMG_Booster constructor
 
 	

@@ -6,14 +6,12 @@ public class Damage_Item_Simple extends DMG_Booster {
 	// ========== Attributes ========== //
 	private double bonus;  	 // Item's multiplying booster
 	private String ItemName; // Item's name
-	private String type; 	 // Item's type
 	
 	// =========== Damage_Item_Simple constructor ========== //
 	public Damage_Item_Simple(String name, double mult, String type) {
-		super(name, mult);
+		super(name, mult, type);
 		bonus = mult;
 		ItemName = name;
-		this.type = type;
 	}// Damage_Item_Simple constructor
 
 	

@@ -44,14 +44,11 @@ public class PokeBalls {
 		double a = ((3.0 * enemy.getMaxHP() - 2.0 * enemy.getHP()) * getChances()) / (3.0 * enemy.getMaxHP());
 		double p = Math.pow((a / 225.0), 0.75);
 		
-		if(a >= 255.0) {
-			System.out.println("odd: 1.0");
+		if (ball_chances >= 255) { 
 			return 1.0;
 		}
 		
 		double odd = 1.0 - Math.pow(1.0 - p, times);
-		System.out.println(Pokedatnis.df1.format(odd));
-		System.out.println("odd: " + odd);
 		return odd;
 	}// catchThePokemon
 		

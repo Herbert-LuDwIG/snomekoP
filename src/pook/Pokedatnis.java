@@ -23,7 +23,6 @@ public class Pokedatnis {
 	public ArrayList<DMG_Booster>  pDMGItem = new ArrayList<>(); // ArrayList for a damage items
 	public ArrayList<PokeBalls>    PokeBall = new ArrayList<>(); // ArrayList for a pokeballs
 	public static int credits = 1500;
-	
 	// ========== main ========== //
 	public void main(String[] args) {
 		/*
@@ -45,6 +44,8 @@ public class Pokedatnis {
 		x++;
 		}
 		
+		pObj.add(makeAPokemon());
+		pObj.get(1).setLVLPoints(10000);
 		pokemon.showInfo();
 		pokemon.setLVLPoints(122222);
 		pokemon.lvlUp(pokemon);
@@ -58,9 +59,12 @@ public class Pokedatnis {
 		
 		
 		MapGenerating();
+		PokeBall.add(new PokeBalls(255, "masterball", "Master Ball"));
 		mapPrint(WorldMap);
-		pObj.add(makeAPokemon());
-		JOptionPane.showMessageDialog(null, "You got " + pObj.getFirst().getName() + " as your 1st pokemon!\nCheck out \"Pokemons\" to add him to the team!");
+		Pokemons Startpokemon = makeAPokemon();
+		pObj.add(Startpokemon);
+		pTeam.add(Startpokemon);
+		JOptionPane.showMessageDialog(null, "You got " + pObj.getFirst().getName() + " as your 1st pokemon!\nCheck out \"My team\"!");
 		ShowInfo();	
 		
 		
@@ -237,8 +241,8 @@ public class Pokedatnis {
 		String[] options = {"Fight", "Avoid"};
 		Pokemons enemy = makeAPokemon();
 		int answer = JOptionPane.showOptionDialog(null,enemy.getName() + " is attacking you!\n----------------", "Fight!",JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,enemy.getImage(), options, options[0]);
-		boolean Alive = false;
-		boolean caught = false;
+		boolean Alive = false;	// to check if there's any alive pokemon or reviver
+		boolean caught = false;	// if enemy was cought via pokeball
 		
 		
 		if(answer == -1) {
@@ -274,11 +278,10 @@ public class Pokedatnis {
 				
 				if(pTeam.get(num).getHP() > 0) {
 					pTeam.get(num).setFight(true);
-					pTeam.get(num).setImage(pTeam.get(num).getName() + "InFight");
 				}// if hp > 0
 				
-				boolean attacked = false;
-				// ------------------------------------------------------------------- // Tour turn	
+				boolean attacked = false; //
+				// ------------------------------------------------------------------- // Your turn	
 				while(!attacked && !caught) {
 					String[] methodList = {"Attack", "Heal", "Boost", "Revive", "Catch the enemy pokemon", "Back"};
 					String hpShow = "|";
@@ -288,7 +291,7 @@ public class Pokedatnis {
 						} else {
 							hpShow += "-";
 						}
-					}// i < 25
+					}// i < 10
 					hpShow += "|";
 					String method = (String) JOptionPane.showInputDialog(
 				            null,
@@ -299,7 +302,7 @@ public class Pokedatnis {
 				            methodList,
 				            methodList[0]);
 					
-					if (method == null || method.equals("Back")) // back to team selection
+					if (method == null || method.equals("Back")) // returns to the team selection
 						break;
 					
 					switch (method) {
@@ -407,11 +410,11 @@ public class Pokedatnis {
 							y = PokeBall.get(numBall).catchThePokemon(enemy, 1);
 							
 							if(r <= (y * 100)) {
-								JOptionPane.showMessageDialog(null, enemy.getName() + " was catched!", "Oh yes!", JOptionPane.INFORMATION_MESSAGE);
+								JOptionPane.showMessageDialog(null, enemy.getName() + " was catched!\nChances: " + (y * 100), "Oh yes!", JOptionPane.INFORMATION_MESSAGE);
 								pObj.add(enemy);
 								caught = true;
 							} else {
-								JOptionPane.showMessageDialog(null, "Catch wasn't successful!", "Oh no!", JOptionPane.ERROR_MESSAGE);
+								JOptionPane.showMessageDialog(null, "Catch wasn't successful!\nChances: " + df1.format((y * 100)), "Oh no!", JOptionPane.ERROR_MESSAGE);
 							}// if catch was successful
 							PokeBall.remove(numBall);
 							break;
@@ -428,7 +431,7 @@ public class Pokedatnis {
 					} else {
 						hpShow2 += "-";
 					}
-				}// i < 25
+				}// i < 10
 				hpShow2 += "|";
 				JOptionPane.showMessageDialog(
 			            null,
@@ -471,12 +474,11 @@ public class Pokedatnis {
 			}// while enemy's hp > 0
 			
 			if(caught) {
-				enemy.setFight(false);
-				pObj.add(enemy);
+				
 			} else if(enemy.getHP() <= 0) {
 				JOptionPane.showMessageDialog(null, enemy.getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
 				
-				int exp = rand.nextInt(200) + 10;	
+				int exp = rand.nextInt(20) + 10;	
 				exp /= pTeam.size();
 				JOptionPane.showMessageDialog(null, "Every pokemon in the team got " + exp + " experience points!");
 				
@@ -510,7 +512,7 @@ public class Pokedatnis {
 	
 	// ========== store ========== // Shows the store menu
 	public void store() {
-			var products = new String[16][2];
+			String[][] products = new String[16][2];
 			// product names
 			products[0][0]  = "Small Potion";
 			products[1][0]  = "Great Potion";
@@ -550,7 +552,7 @@ public class Pokedatnis {
 			String purchase;
 			int x;
 			for(int i = 0; i < 5; i++) {
-				x = rand.nextInt(16); 
+				x = rand.nextInt(products.length); 
 				items[i][0] = products[x][0];
 				items[i][1] = products[x][1];
 			}// i < 5
@@ -611,7 +613,7 @@ public class Pokedatnis {
 			// pokeballs
 			case "PokeBall":        PokeBall.add(new PokeBalls(1, "pokeball", name));   break;
 			case "PokeBall Ultra":  PokeBall.add(new PokeBalls(2, "greatball", name));   break;
-			case "PokeBall Master": PokeBall.add(new PokeBalls(255, "masterball", name)); break;
+			case "PokeBall Master": PokeBall.add(new PokeBalls(2555, "masterball", name)); break;
 			// Pokemon
 			case "Pokemon egg":		pObj.add(makeAPokemon());
 		}// switch "name"
@@ -718,7 +720,7 @@ public class Pokedatnis {
 	        String method2 = (String) JOptionPane.showInputDialog(
 	            null,
 	              "========================================\n"
-	            + "						POKEMON GAME & STUFF\n"
+	            + "						POKEMON GAME & STUFF\nCredits: " + credits + "\n"
 	            + "========================================",
 	            "Main Menu",
 	            JOptionPane.QUESTION_MESSAGE,
@@ -851,6 +853,7 @@ public class Pokedatnis {
 		public void inventory() {
 			    String[] methodList2 = {
 			        "Healing items",
+			        "Revivers",
 			        "Damage boosters",
 			        "PokeBalls",
 			        "Quit"
@@ -878,6 +881,10 @@ public class Pokedatnis {
 			                HealArray();
 			                break;
 
+			            case "Revivers":
+			                ReviveArray();
+			                break;
+			                
 			            case "Damage boosters":
 			                DMGArray();
 			                break;	
@@ -990,7 +997,7 @@ public class Pokedatnis {
 		        switch (PokeBall.get(i).getBallName()) {
 		            case "PokeBall":  		ball++;  		break;
 		            case "PokeBall Ultra":  ballGreat++;  break;
-		            case "PokeBall Master": masterBall++; break;
+		            case "Master Ball": masterBall++; break;
 		        }// switch "pDMGItem.get(i).getDMGName()"
 
 		    }// i < pDMGItem.size();

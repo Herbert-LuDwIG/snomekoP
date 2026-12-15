@@ -25,7 +25,7 @@ public class WaterP extends Pokemons {
 		String name = pokemon.getName();
 		
 		if (pokemon.getName().equals("Wartortle") || pokemon.getName().equals("Marshtomp") || pokemon.getName().equals("Gyarados") || pokemon.getName().equals("Croconaw")) { 
-		    JOptionPane.showMessageDialog(null, name + " can't evolve");
+		   // JOptionPane.showMessageDialog(null, name + " can't evolve");
 		    return;
 		}// if name.equals(name)
 		

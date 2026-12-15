@@ -59,7 +59,9 @@ public class Pokedatnis {
 		
 		
 		MapGenerating();
-		PokeBall.add(new PokeBalls(255, "masterball", "Master Ball"));
+		PokeBall.add(new PokeBalls(255, "masterball", "Pokeball Master"));
+		PokeBall.add(new PokeBalls(2, "greatball", "Pokeball Ultra"));
+		PokeBall.add(new PokeBalls(1, "pokeball", "Pokeball"));
 		mapPrint(WorldMap);
 		Pokemons Startpokemon = makeAPokemon();
 		pObj.add(Startpokemon);
@@ -474,7 +476,7 @@ public class Pokedatnis {
 			}// while enemy's hp > 0
 			
 			if(caught) {
-				
+				enemy.setFight(false);
 			} else if(enemy.getHP() <= 0) {
 				JOptionPane.showMessageDialog(null, enemy.getName() + " defeated!", "Yeah!", JOptionPane.INFORMATION_MESSAGE);
 				
@@ -609,11 +611,11 @@ public class Pokedatnis {
 			case "Tsunami":			pDMGItem.add(new Damage_Special(name, 1.3, "Water")); break;
 			case "Fire Tornado":	pDMGItem.add(new Damage_Special(name, 1.2, "Fire")); break;
 			case "Poisoned Spike":	pDMGItem.add(new Damage_Special(name, 1.1, "Grass")); break;
-			case "Earth Mover":     pDMGItem.add(new Damage_Special(name, 1.1, 1.1, "Universal")); break;
+			case "Earth Mover":     pDMGItem.add(new Damage_Special(name, 1.1, 1.1, "Grass")); break;
 			// pokeballs
 			case "PokeBall":        PokeBall.add(new PokeBalls(1, "pokeball", name));   break;
 			case "PokeBall Ultra":  PokeBall.add(new PokeBalls(2, "greatball", name));   break;
-			case "PokeBall Master": PokeBall.add(new PokeBalls(2555, "masterball", name)); break;
+			case "PokeBall Master": PokeBall.add(new PokeBalls(255, "masterball", name)); break;
 			// Pokemon
 			case "Pokemon egg":		pObj.add(makeAPokemon());
 		}// switch "name"
@@ -716,7 +718,7 @@ public class Pokedatnis {
 	        "Quit"
 	    };
 
-	    while(!methodList2.equals("W/A/S/D - Move")) {
+	    while(true) {
 	        String method2 = (String) JOptionPane.showInputDialog(
 	            null,
 	              "========================================\n"
@@ -772,7 +774,7 @@ public class Pokedatnis {
 				            "Add to the team",
 				            "Free"
 				        };
-				
+				        while(true) {
 				        String method = (String) JOptionPane.showInputDialog(
 				            null,
 				            "Choose an action",
@@ -804,10 +806,11 @@ public class Pokedatnis {
 				            case "Revive":
 				            	if(!pRevivers.isEmpty()) {
 				            	int revive = selectRevive();
-				            		if (revive == -1) break;
+				            	if (revive == -1) break;
 				                pRevivers.get(revive).effect(pObj.get(num));
 				                pRevivers.remove(revive);
 				            	}
+				            	JOptionPane.showMessageDialog(null, "No revivers!");
 				                break;	
 				            case "LVL Up":
 				            	pObj.get(num).lvlUp(pObj.get(num));
@@ -835,7 +838,7 @@ public class Pokedatnis {
 				                 pObj.remove(num);
 				                break;
 				        }// switch "method"
-				
+				      }
 				    } else {
 				    	JOptionPane.showMessageDialog(null, "There's no any pokemon with you", "Oh no!", JOptionPane.ERROR_MESSAGE);
 				    }// if !pObj.isEmpty()
@@ -859,7 +862,7 @@ public class Pokedatnis {
 			        "Quit"
 			    };
 
-			    while(!methodList2.equals("Quit")) {
+			    while(true) {
 			        String method2 = (String) JOptionPane.showInputDialog(
 			            null,
 			              "========================================\n"
@@ -997,7 +1000,7 @@ public class Pokedatnis {
 		        switch (PokeBall.get(i).getBallName()) {
 		            case "PokeBall":  		ball++;  		break;
 		            case "PokeBall Ultra":  ballGreat++;  break;
-		            case "Master Ball": masterBall++; break;
+		            case "PokeBall Master": masterBall++; break;
 		        }// switch "pDMGItem.get(i).getDMGName()"
 
 		    }// i < pDMGItem.size();

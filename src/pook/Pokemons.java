@@ -81,7 +81,7 @@ public abstract class Pokemons {
 		if(pokemon.getLVLpoints() >= Math.pow(LVL + 1, 3)) {
 			while(pokemon.getLVLpoints() >= Math.pow(LVL + 1, 3)) {
 				LVL++;
-				pokemon.setMaxHP((pokemon.getMaxHP() + StatUp(Basehp) / 4));
+				pokemon.setMaxHP((pokemon.getMaxHP() + StatUp(Basehp)));
 				pokemon.setHP(pokemon.getMaxHP());
 				pokemon.setDMG(pokemon.getDMG() + StatUp(BasedmgOutput));
 				pokemon.setSpDMG(pokemon.getSpecialDMG() + StatUp(BaseSpecialdmgOutput));

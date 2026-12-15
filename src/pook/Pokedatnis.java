@@ -55,7 +55,20 @@ public class Pokedatnis {
 		String[] str2 = null;
 		*/
 		
-		
+	pHPItem.add(new Berries("Small Potion", 20)); 
+	pHPItem.add(new Berries("Great Potion", 50)); 
+	pHPItem.add(new Berries("Master Potion", 100)); 
+	// revivers
+	pRevivers.add(new Reviver("Reviver", 100)); 
+	pRevivers.add(new Reviver("Rejuvenator", 100, 1.2, 1.1));
+	// damage boosters
+	pDMGItem.add(new Damage_Item_Simple("X Attack", 1.2, "Universal")); 
+	pDMGItem.add(new Damage_Special("Champ Crown", 1.5, 1.3, "Universal")); 
+	pDMGItem.add(new Damage_Special("Thunder Shard", 1.2, "Electrical"));  
+	pDMGItem.add(new Damage_Special("Tsunami", 1.3, "Water")); 
+	pDMGItem.add(new Damage_Special("Fire Tornado", 1.2, "Fire")); 
+	pDMGItem.add(new Damage_Special("Poisoned Spike", 1.1, "Grass")); 
+	pDMGItem.add(new Damage_Special("Earth Mover", 1.1, 1.1, "Grass")); 
 		
 		
 		MapGenerating();
@@ -595,33 +608,35 @@ public class Pokedatnis {
 			JOptionPane.showMessageDialog(null, "Not enough credits! You have " + credits + ", you need " + cost);
 			return;
 		}// if not enough credits
-		
-		switch(name) {
-			// healing items
-			case "Small Potion":    pHPItem.add(new Berries(name, 20));  break;
-			case "Great Potion":    pHPItem.add(new Berries(name, 50));  break;
-			case "Master Potion":   pHPItem.add(new Berries(name, 100)); break;
-			// revivers
-			case "Reviver":         pRevivers.add(new Reviver(name, 100)); break;
-			case "Rejuvenator":     pRevivers.add(new Reviver(name, 100, 1.2, 1.1)); break;
-			// damage boosters
-			case "X Attack":        pDMGItem.add(new Damage_Item_Simple(name, 1.2, "Universal")); break;
-			case "Champ Crown":     pDMGItem.add(new Damage_Special(name, 1.5, 1.3, "Universal")); break;
-			case "Thunder Shard":	pDMGItem.add(new Damage_Special(name, 1.2, "Electrical")); break; 
-			case "Tsunami":			pDMGItem.add(new Damage_Special(name, 1.3, "Water")); break;
-			case "Fire Tornado":	pDMGItem.add(new Damage_Special(name, 1.2, "Fire")); break;
-			case "Poisoned Spike":	pDMGItem.add(new Damage_Special(name, 1.1, "Grass")); break;
-			case "Earth Mover":     pDMGItem.add(new Damage_Special(name, 1.1, 1.1, "Grass")); break;
-			// pokeballs
-			case "PokeBall":        PokeBall.add(new PokeBalls(1, "pokeball", name));   break;
-			case "PokeBall Ultra":  PokeBall.add(new PokeBalls(2, "greatball", name));   break;
-			case "PokeBall Master": PokeBall.add(new PokeBalls(255, "masterball", name)); break;
-			// Pokemon
-			case "Pokemon egg":		pObj.add(makeAPokemon());
-		}// switch "name"
-		
+		while(true) {
+			switch(name) {
+				// healing items
+				case "Small Potion":    pHPItem.add(new Berries(name, 20));  break;
+				case "Great Potion":    pHPItem.add(new Berries(name, 50));  break;
+				case "Master Potion":   pHPItem.add(new Berries(name, 100)); break;
+				// revivers
+				case "Reviver":         pRevivers.add(new Reviver(name, 100)); break;
+				case "Rejuvenator":     pRevivers.add(new Reviver(name, 100, 1.2, 1.1)); break;
+				// damage boosters
+				case "X Attack":        pDMGItem.add(new Damage_Item_Simple(name, 1.2, "Universal")); break;
+				case "Champ Crown":     pDMGItem.add(new Damage_Special(name, 1.5, 1.3, "Universal")); break;
+				case "Thunder Shard":	pDMGItem.add(new Damage_Special(name, 1.2, "Electrical")); break; 
+				case "Tsunami":			pDMGItem.add(new Damage_Special(name, 1.3, "Water")); break;
+				case "Fire Tornado":	pDMGItem.add(new Damage_Special(name, 1.2, "Fire")); break;
+				case "Poisoned Spike":	pDMGItem.add(new Damage_Special(name, 1.1, "Grass")); break;
+				case "Earth Mover":     pDMGItem.add(new Damage_Special(name, 1.1, 1.1, "Grass")); break;
+				// pokeballs
+				case "PokeBall":        PokeBall.add(new PokeBalls(1, "pokeball", name));   break;
+				case "PokeBall Ultra":  PokeBall.add(new PokeBalls(2, "greatball", name));   break;
+				case "PokeBall Master": PokeBall.add(new PokeBalls(255, "masterball", name)); break;
+				// Pokemon
+				case "Pokemon egg":		pObj.add(makeAPokemon());
+			}// switch "name"
 		credits -= cost;
 		JOptionPane.showMessageDialog(null, "You bought " + name + "!\nCredits left: " + credits);
+		}
+		
+		
 	}// PurchaseCheck
 	
 	
@@ -1290,7 +1305,7 @@ public class Pokedatnis {
 			ArrayList<String> SMTH = new ArrayList<>();
 			
 	        for (int i = 0; i < pDMGItem.size(); i++) {
-	            SMTH.add(pDMGItem.get(i).getDMGName() + " (+" + pDMGItem.get(i).getBonus() + "DMG)");
+	            SMTH.add(pDMGItem.get(i).getDMGName() + " (+" + pDMGItem.get(i).getBonus() + "DMG " + pDMGItem.get(i).getType() + ")");
 	        }
 	
 	        String answer = (String) JOptionPane.showInputDialog(

@@ -26,7 +26,12 @@ public class Damage_Special extends DMG_Booster {
 
 	@Override
 	public void effect(Pokemons pokemon) {
-		if(pokemon.getFight() && getType().equals(pokemon.getType())){// if getFight == true
+		if(pokemon.getFight() && getType().equals("Universal")){
+			pokemon.setDMG((int) Math.ceil(pokemon.getDMG() * bonus));
+			pokemon.setSpDMG((int) Math.ceil(pokemon.getSpecialDMG() * bonus2));
+			JOptionPane.showMessageDialog(null, pokemon.getName() + "'s power is growing up!", ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE);
+		// ---------------------------------------------------------------------------------------------------------------------------------------------- // if pokemon.getFight() && type.equals("Universal") 
+		} else if(pokemon.getFight() && getType().equals(pokemon.getType())){// if getFight == true
 			pokemon.setSpDMG((int) Math.ceil(pokemon.getSpecialDMG() * bonus));
 			JOptionPane.showMessageDialog(null, pokemon.getName() + "'s power is growing up!", ItemName + " was used!", JOptionPane.INFORMATION_MESSAGE);
 		// ---------------------------------------------------------------------------------------------------------------------------------------------- // if pokemon.getFight() && type.equals(pokemon.getType()) 
@@ -35,10 +40,6 @@ public class Damage_Special extends DMG_Booster {
 												ItemName + " (" + getType() + ") | " + pokemon.getName() + " (" + pokemon.getType() + ")",
 												"Warning", JOptionPane.WARNING_MESSAGE);
 		// ---------------------------------------------------------------------------------------------------------------------------------------------- // if pokemon.getFight() && !type.equals(pokemon.getType())
-		} else if(pokemon.getFight() && getType().equals("Universal")){
-			pokemon.setDMG((int) Math.ceil(pokemon.getDMG() * bonus));
-			pokemon.setSpDMG((int) Math.ceil(pokemon.getSpecialDMG() * bonus2));
-		// ---------------------------------------------------------------------------------------------------------------------------------------------- // if pokemon.getFight() && type.equals("Universal")
 		} else if(!pokemon.getFight()){
 			JOptionPane.showMessageDialog(null, pokemon.getName() + " is not in a fight at the moment!", "Warning", JOptionPane.WARNING_MESSAGE);
 		}// if...else if...else if...else if

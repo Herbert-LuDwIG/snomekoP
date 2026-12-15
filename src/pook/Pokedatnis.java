@@ -24,76 +24,14 @@ public class Pokedatnis {
 	public ArrayList<PokeBalls>    PokeBall = new ArrayList<>(); // ArrayList for a pokeballs
 	public static int credits = 1500;
 	// ========== main ========== //
-	public void main(String[] args) {
-		/*
-		HP_Item berrie = new Berries("Green Berrie", 5); 
-		berrie.healSound();
-		
-
-		HP_Item rejuvenator = new Reviver("Rejuvenator", 100, 1.2, 1.1);
-		pRevivers.add(rejuvenator);
-		
-
-		pokemon.injured(30, "Electrical");
-		pokemon.showInfo();
-		pokemon.injured(30, "Electrical");
-		pokemon.showInfo();
-		int x = 0;
-		while(x < 4) {
-		pObj.add(makeAPokemon());
-		x++;
-		}
-		
-		pObj.add(makeAPokemon());
-		pObj.get(1).setLVLPoints(10000);
-		pokemon.showInfo();
-		pokemon.setLVLPoints(122222);
-		pokemon.lvlUp(pokemon);
-		System.out.println(pokemon.getAbilities()[1][1]);
-		pokemon.showInfo();
-		String[][] str = null;
-		String[] str2 = null;
-		*/
-		
-	pHPItem.add(new Berries("Small Potion", 20)); 
-	pHPItem.add(new Berries("Great Potion", 50)); 
-	pHPItem.add(new Berries("Master Potion", 100)); 
-	// revivers
-	pRevivers.add(new Reviver("Reviver", 100)); 
-	pRevivers.add(new Reviver("Rejuvenator", 100, 1.2, 1.1));
-	// damage boosters
-	pDMGItem.add(new Damage_Item_Simple("X Attack", 1.2, "Universal")); 
-	pDMGItem.add(new Damage_Special("Champ Crown", 1.5, 1.3, "Universal")); 
-	pDMGItem.add(new Damage_Special("Thunder Shard", 1.2, "Electrical"));  
-	pDMGItem.add(new Damage_Special("Tsunami", 1.3, "Water")); 
-	pDMGItem.add(new Damage_Special("Fire Tornado", 1.2, "Fire")); 
-	pDMGItem.add(new Damage_Special("Poisoned Spike", 1.1, "Grass")); 
-	pDMGItem.add(new Damage_Special("Earth Mover", 1.1, 1.1, "Grass")); 
-		
-		
+	public void main(String[] args) {	
 		MapGenerating();
-		PokeBall.add(new PokeBalls(255, "masterball", "Pokeball Master"));
-		PokeBall.add(new PokeBalls(2, "greatball", "Pokeball Ultra"));
-		PokeBall.add(new PokeBalls(1, "pokeball", "Pokeball"));
 		mapPrint(WorldMap);
 		Pokemons Startpokemon = makeAPokemon();
 		pObj.add(Startpokemon);
 		pTeam.add(Startpokemon);
 		JOptionPane.showMessageDialog(null, "You got " + pObj.getFirst().getName() + " as your 1st pokemon!\nCheck out \"My team\"!");
 		ShowInfo();	
-		
-		
-		
-//		pokemon.lvlUp(pokemon);
-//		pokemon.setLVLPoints(8000);
-//		System.out.println(pokemon.getLVLPoints());
-//		pokemon.lvlUp(pokemon);
-//		pokemon.showInfo();
-//		pokemon.evolve(pokemon);
-//		pokemon.showInfo();
-		//pokemon.evolve(pokemon);
-		//pokemon.showInfo();
-	
 	}// main
 
 	
@@ -812,28 +750,59 @@ public class Pokedatnis {
 				            	if(!pHPItem.isEmpty()) {
 				            	int heal = selectHeal();
 				            	  if (heal == -1) break;
-				                pHPItem.get(heal).effect(pObj.get(num));
-				                pHPItem.remove(heal);
-				                break;	
-				            	}
+				            	  
+				            	  if(pObj.get(num).getHP() < pObj.get(num).getMaxHP() && pObj.get(num).getHP() > 0) {
+				            		 pHPItem.get(heal).effect(pObj.get(num));
+					                 pHPItem.remove(heal);
+					                 break;
+				            	  } else if(pObj.get(num).getHP() == pObj.get(num).getMaxHP()) {
+				            		  JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " doesn't need a medical attention!");
+				            	  } else {
+				            		  JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " fainted!\nUse the reviver!");
+				            	  }
+				                	
+				            	}// if not empty
 				                JOptionPane.showMessageDialog(null, "No healing items!");
 				            	break;
 				            case "Revive":
 				            	if(!pRevivers.isEmpty()) {
 				            	int revive = selectRevive();
 				            	if (revive == -1) break;
-				                pRevivers.get(revive).effect(pObj.get(num));
-				                pRevivers.remove(revive);
-				            	}
+					            	if(pObj.get(num).getHP() <= 0) {
+					            	pRevivers.get(revive).effect(pObj.get(num));
+					                pRevivers.remove(revive);
+					                break;
+					            	} else {
+					            		JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " still alive!");
+					            		break;
+					            	}// is the pokemon still alive		           
+				            	}// if not empty
 				            	JOptionPane.showMessageDialog(null, "No revivers!");
 				                break;	
 				            case "LVL Up":
+				            	if(pObj.get(num).getHP() > 0) {
 				            	pObj.get(num).lvlUp(pObj.get(num));
-				                break;
+				                break;	
+				            	} else {
+				            	  JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " is dead!\nUse the reviver!");	
+				            	  break;
+				            	}
+				            	
 				            case "Evolve":
-				            	pObj.get(num).evolve(pObj.get(num));
-				                break;
+				            	if(pObj.get(num).getHP() > 0) {
+				            		pObj.get(num).evolve(pObj.get(num));
+					                break;
+					            	} else {
+					            	  JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " is dead!\nUse the reviver!");	
+					            	  break;
+					            	}
+				            	
 				            case "Add to the team":
+				            	if(pObj.get(num).getHP() <= 0) {
+				            		JOptionPane.showMessageDialog(null, pObj.get(num).getName() + " is dead!\nUse the reviver!");	
+					                break;	
+					            }
+				            	
 				                Pokemons pokemonChoose = pObj.get(num);
 
 				                if (pTeam.contains(pokemonChoose)) {
